@@ -13,13 +13,11 @@ export default function App() {
     <MotionConfig reducedMotion="user" transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}>
       <main className="portfolio-app">
         <Canvas shadows dpr={[1, 1.6]} camera={{ position: [1, 2.3, 9], fov: 42 }} gl={{ antialias: true, alpha: false }}>
-          <Suspense fallback={null}>
-            <ScrollControls pages={3} damping={0.22}>
-              <ScrollManager section={section} onSectionChange={setSection} />
-              <Scroll><Experience section={section} /></Scroll>
-              <Scroll html><Interface section={section} setSection={setSection} /></Scroll>
-            </ScrollControls>
-          </Suspense>
+          <ScrollControls pages={3} damping={0.22}>
+            <ScrollManager section={section} onSectionChange={setSection} />
+            <Scroll><Suspense fallback={null}><Experience section={section} /></Suspense></Scroll>
+            <Scroll html><Interface section={section} setSection={setSection} /></Scroll>
+          </ScrollControls>
         </Canvas>
       </main>
     </MotionConfig>
