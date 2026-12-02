@@ -840,3 +840,26 @@
   .portfolio-loader-name text{animation:none;stroke-dashoffset:0;fill:#e7e2d5;stroke:rgba(184,208,168,.35)}
   .portfolio-loader-track span{transition:none}
 }
+
+
+/* Accessible intro sound control */
+.portfolio-loader-sound{
+  position:absolute;top:clamp(22px,4vh,42px);right:clamp(20px,5vw,64px);
+  z-index:2;display:inline-flex;align-items:center;gap:9px;
+  padding:10px 12px;border:1px solid rgba(231,226,213,.2);border-radius:999px;
+  background:rgba(231,226,213,.035);color:#a5aa9d;
+  font:9px var(--mono);letter-spacing:.14em;cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.portfolio-loader-sound:hover,.portfolio-loader-sound:focus-visible{
+  color:#e7e2d5;border-color:rgba(184,208,168,.65);outline:none;
+  background:rgba(184,208,168,.07);
+}
+.sound-indicator{width:6px;height:6px;border-radius:50%;background:#788078;transition:background .2s ease,box-shadow .2s ease}
+.sound-indicator.is-on{background:#b8d0a8;box-shadow:0 0 10px rgba(184,208,168,.65)}
+@media(max-width:600px){
+  .portfolio-loader-sound{top:18px;right:18px;padding:9px 10px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-loader-sound,.sound-indicator{transition:none}
+}
