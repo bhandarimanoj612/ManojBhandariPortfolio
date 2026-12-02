@@ -1,4 +1,6 @@
-import { Scroll, useScroll } from "@react-three/drei";
+import { useScroll } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
+import { createRoot } from "react-dom/client";
 import { useFrame } from "@react-three/fiber";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -23,6 +25,44 @@ const textStagger = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } }
 };
+
+
+function SafeScrollHtml({ children }) {
+  const scroll = useScroll();
+  const { width, height } = useThree((state) => state.size);
+  const group = useRef(null);
+  const [root, setRoot] = useState(null);
+
+  useEffect(() => {
+    const nextRoot = createRoot(scroll.fixed);
+    setRoot(nextRoot);
+    return () => {
+      nextRoot.unmount();
+    };
+  }, [scroll.fixed]);
+
+  useEffect(() => {
+    if (!root) return;
+    root.render(
+      <div
+        ref={group}
+        className="paper-html-layer"
+        style={{ position: "absolute", top: 0, left: 0, willChange: "transform" }}
+      >
+        {children}
+      </div>
+    );
+  }, [root, children]);
+
+  useFrame(() => {
+    if (!group.current || scroll.delta <= scroll.eps) return;
+    const x = scroll.horizontal ? -width * (scroll.pages - 1) * scroll.offset : 0;
+    const y = scroll.horizontal ? 0 : height * (scroll.pages - 1) * -scroll.offset;
+    group.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  });
+
+  return null;
+}
 
 function TypewriterHeading() {
   const fullText = "Hi, I am Manoj Bhandari.";
@@ -163,7 +203,7 @@ export function PaperStory() {
   });
 
   return (
-    <Scroll html>
+    <SafeScrollHtml>
       <div className="paper-html-layer">
         <div className="paper-scroll-progress" ref={progress} />
         <div className="paper-story">
@@ -267,6 +307,6 @@ export function PaperStory() {
           </Chapter>
         </div>
       </div>
-    </Scroll>
+    </SafeScrollHtml>
   );
 }
