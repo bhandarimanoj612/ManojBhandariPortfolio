@@ -84,16 +84,20 @@ export function PaperWorld(){
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#39483d"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#303e38"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#514438"/>
   <mesh geometry={road} receiveShadow><meshStandardMaterial color="#65513d" roughness={1} flatShading/></mesh>
-  {/* Mountain pass: timber ribs, dark rock lining and a clearly readable tunnel mouth along the winding trail. */}
-  {Array.from({length:9},(_,i)=>{const u=.365+i*.027;const p=path.getPointAt(u);const tangent=path.getTangentAt(u);return <group key={i} position={[p.x,p.y+1.03,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
-   <mesh castShadow><torusGeometry args={[1.13,.105,7,18,Math.PI]}/><meshStandardMaterial color={i%2?"#80634f":"#967354"} roughness={1} flatShading/></mesh>
-   <mesh position={[-1.08,-.48,0]} castShadow><boxGeometry args={[.18,1.12,.2]}/><meshStandardMaterial color="#65503e" roughness={1} flatShading/></mesh>
-   <mesh position={[1.08,-.48,0]} castShadow><boxGeometry args={[.18,1.12,.2]}/><meshStandardMaterial color="#65503e" roughness={1} flatShading/></mesh>
-   <mesh position={[0,.96,0]}><boxGeometry args={[2.12,.12,.22]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh>
+  {/* Natural mountain cave: rough stone arches and boulders form a rocky passage around the winding trail. */}
+  {Array.from({length:11},(_,i)=>{const u=.345+i*.023;const p=path.getPointAt(u);const tangent=path.getTangentAt(u);return <group key={i} position={[p.x,p.y+1.02,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
+   <mesh castShadow receiveShadow><torusGeometry args={[1.16,.34,7,13,Math.PI]}/><meshStandardMaterial color={i%2?"#626c68":"#737b75"} roughness={1} flatShading/></mesh>
+   {[-1,1].map((side,j)=><group key={side} position={[side*1.05,-.42,0]}>
+    <mesh castShadow receiveShadow scale={[.42,.72,.52]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?"#59645f":"#69736c"} roughness={1} flatShading/></mesh>
+    <mesh position={[side*.08,.48,.08]} castShadow scale={[.34,.38,.42]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#7e857b" roughness={1} flatShading/></mesh>
+   </group>)}
+   {[-.72,-.25,.38,.82].map((x,j)=><mesh key={j} position={[x,1.12+(j%2)*.12,.04]} castShadow scale={[.38,.3,.42]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j%2?"#626d67":"#7b8278"} roughness={1} flatShading/></mesh>)}
   </group>;})}
-  {[-1,1].map(side=><mesh key={side} position={[side*1.08,.28,-8.9]} castShadow><boxGeometry args={[.34,1.8,5.8]}/><meshStandardMaterial color="#354039" roughness={1} flatShading/></mesh>)}
-  <mesh position={[0,1.18,-8.9]} castShadow><boxGeometry args={[2.25,.24,5.8]}/><meshStandardMaterial color="#303a34" roughness={1} flatShading/></mesh>
-  <mesh position={[0,.75,-6.02]} rotation={[0,0,0]}><planeGeometry args={[2.05,1.7]}/><meshBasicMaterial color="#101713" side={THREE.DoubleSide}/></mesh>
+  {/* Dark depth at the far end makes the opening read as a passage cut through solid mountain. */}
+  <mesh position={[0,.82,-9.15]}><planeGeometry args={[2.05,1.65]}/><meshBasicMaterial color="#111915" side={THREE.DoubleSide}/></mesh>
+  <mesh position={[-1.42,.9,-8.95]} rotation={[0,0,-.12]}><boxGeometry args={[.42,2.35,6.8]}/><meshStandardMaterial color="#3c4741" roughness={1} flatShading/></mesh>
+  <mesh position={[1.42,.9,-8.95]} rotation={[0,0,.12]}><boxGeometry args={[.42,2.35,6.8]}/><meshStandardMaterial color="#3c4741" roughness={1} flatShading/></mesh>
+  <mesh position={[0,2.02,-8.95]}><boxGeometry args={[2.75,.42,6.8]}/><meshStandardMaterial color="#414b45" roughness={1} flatShading/></mesh>
   {Array.from({length:18},(_,i)=><Tree key={i} position={[Math.sin(i*2.4)*5.3,-.1,-i*1.2+2]} scale={.65+(i%3)*.18} tone={i%2?"#536d5a":"#64775d"}/>)}
   <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/>
   <Float speed={1.1} rotationIntensity={.08} floatIntensity={.16}><mesh position={[-3.4,1.9,-2]}><dodecahedronGeometry args={[.52,0]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh></Float>
