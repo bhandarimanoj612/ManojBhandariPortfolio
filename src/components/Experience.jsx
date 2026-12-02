@@ -8,16 +8,16 @@ import { ProjectGallery3D } from "./ProjectGallery3D";
 
 export function Experience({ section }) {
   const { camera } = useThree();
-  const lookTarget = useRef(new THREE.Vector3(0, 0, 0));
+  const lookTarget = useRef(new THREE.Vector3(1, -3.8, -58));
 
   useFrame((state, delta) => {
+    // Keep the original office camera framing; the original scene is a large,
+    // pre-built GLTF environment with its own coordinate system.
     const targetPosition = section === 0
-      ? new THREE.Vector3(1, 3.2, 12)
-      : section === 1
-        ? new THREE.Vector3(0, 0.5, 10)
-        : new THREE.Vector3(0, 0.2, 10.5);
+      ? new THREE.Vector3(1, 2.3, 9)
+      : new THREE.Vector3(0, 0.2, 10.5);
     const targetLook = section === 0
-      ? new THREE.Vector3(0, 1.1, 0)
+      ? new THREE.Vector3(1, -3.8, -58)
       : new THREE.Vector3(0, 0, 0);
     camera.position.lerp(targetPosition, 1 - Math.exp(-delta * 2.1));
     lookTarget.current.lerp(targetLook, 1 - Math.exp(-delta * 2.1));
@@ -34,7 +34,14 @@ export function Experience({ section }) {
       <pointLight position={[6, -2, -2]} color="#66e3d2" intensity={10} distance={16} />
       <Stars radius={70} depth={35} count={900} factor={2.4} saturation={0} fade speed={0.35} />
       <Environment preset="city" />
-      <group visible={section === 0} position={[0, -1.8, -2.2]} scale={0.82}><Office /></group>
+      <group
+        visible={section === 0}
+        position={[1.5, 3, 2.9]}
+        scale={[1.05, 0.81, 0.9]}
+        rotation-y={-Math.PI / 2}
+      >
+        <Office />
+      </group>
       <group visible={section === 1}><TechOrbit /></group>
       <group visible={section === 2}><ProjectGallery3D /></group>
       <Float speed={0.45} rotationIntensity={0.05} floatIntensity={0.08}>
