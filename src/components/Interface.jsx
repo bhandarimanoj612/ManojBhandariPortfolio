@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { experience, profile, projects } from "../data/portfolio";
 
 const ease = [0.22, 1, 0.36, 1];
@@ -71,9 +71,10 @@ function ProjectsSection() {
   );
 }
 
-export function Interface({ setSection }) {
+export function Interface({ section, setSection }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(0);
+  const [activeSection, setActiveSection] = useState(section);
+  useEffect(() => setActiveSection(section), [section]);
   const navigate = (index) => { setActiveSection(index); setSection(index); setMenuOpen(false); };
   return (
     <div className="interface-shell">
