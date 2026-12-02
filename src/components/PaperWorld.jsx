@@ -1,10 +1,12 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Float, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 
 function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0}) {
  const forestRef=useRef();
+ const [leafVariant,setLeafVariant]=useState(0);
+ const leafTone=leafVariant===0?tone:leafVariant===1?"#78964c":"#a36d49";
  const scroll=useScroll();
  useFrame(()=>{
   if(!forestRef.current)return;
@@ -12,11 +14,11 @@ function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0}) {
   const distance=Math.abs(scroll.offset-pathT);
   forestRef.current.visible=distance>.052;
  });
- return <group ref={forestRef} position={position} scale={scale}>
+ return <group ref={forestRef} position={position} scale={scale} onClick={(e)=>{e.stopPropagation();setLeafVariant(v=>(v+1)%3)}} onPointerOver={(e)=>{e.stopPropagation();e.object?.parent?.scale?.setScalar(scale*1.06)}} onPointerOut={()=>forestRef.current?.scale?.setScalar(scale)}>
  <mesh position={[0,.92,0]} castShadow><cylinderGeometry args={[.1,.18,1.85,7]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[-.28,1.45,0]} rotation={[0,0,-.48]}><cylinderGeometry args={[.045,.065,.92,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[.3,1.55,.02]} rotation={[0,0,.42]}><cylinderGeometry args={[.04,.06,.86,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
- <mesh position={[0,2.05,0]} castShadow><icosahedronGeometry args={[.82,1]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh>
+ <mesh position={[0,2.05,0]} castShadow><icosahedronGeometry args={[.82,1]}/><meshStandardMaterial color={leafTone} roughness={1} flatShading/></mesh>
  <mesh position={[-.48,1.88,.12]} castShadow scale={[.78,.72,.76]}><icosahedronGeometry args={[.68,1]}/><meshStandardMaterial color="#36764b" roughness={1} flatShading/></mesh>
  <mesh position={[.47,1.93,-.06]} castShadow scale={[.8,.76,.78]}><icosahedronGeometry args={[.7,1]}/><meshStandardMaterial color="#23583c" roughness={1} flatShading/></mesh>
  <mesh position={[.04,2.57,-.02]} castShadow scale={[.68,.65,.68]}><icosahedronGeometry args={[.62,1]}/><meshStandardMaterial color="#43814e" roughness={1} flatShading/></mesh>
@@ -61,7 +63,10 @@ function makeTrailGeometry(curve,width=.56){
  return geometry;
 }
 function Traveller(){
- const ref=useRef(),sash=useRef(),sashFront=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
+ const ref=useRef(),sash=useRef(),sashFront=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),kurta=useRef(),trousers=useRef();
+ const [frontView,setFrontView]=useState(false);
+ const [outfitIndex,setOutfitIndex]=useState(0);
+ const outfits=[{sash:"#9b3541",topi:"#542d35",kurta:"#e2d5b9",trousers:"#343d32"},{sash:"#35684b",topi:"#a13d38",kurta:"#d7c49b",trousers:"#263a32"},{sash:"#bd8543",topi:"#315b49",kurta:"#eee4ce",trousers:"#4a3930"}];
  const scroll=useScroll();
  const stages=[
   {at:0,sash:"#9b3541",topi:"#542d35"},
@@ -78,22 +83,26 @@ function Traveller(){
  };
  useFrame(()=>{
   const t=scroll.offset,gait=Math.sin(t*Math.PI*2*28);
-  if(ref.current){ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.014;ref.current.position.y=Math.abs(gait)*.03;}
+  if(ref.current){ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.014;ref.current.position.y=Math.abs(gait)*.03;ref.current.rotation.y=THREE.MathUtils.damp(ref.current.rotation.y,frontView?Math.PI:0,5,1/60);}
+  const outfit=outfits[outfitIndex];
+  if(kurta.current)kurta.current.color.set(outfit.kurta);
+  if(trousers.current)trousers.current.color.set(outfit.trousers);
+  if(sash.current)sash.current.color.set(outfit.sash);
+  if(sashFront.current)sashFront.current.color.set(outfit.sash);
+  if(topi.current)topi.current.color.set(outfit.topi);
   if(leftLeg.current)leftLeg.current.rotation.x=gait*.34;
   if(rightLeg.current)rightLeg.current.rotation.x=-gait*.34;
   if(leftArm.current)leftArm.current.rotation.x=-gait*.2;
   if(rightArm.current)rightArm.current.rotation.x=gait*.2;
-  if(sash.current)sash.current.color.copy(sample(t,"sash"));
-  if(sashFront.current)sashFront.current.color.copy(sample(t,"sash"));
-  if(topi.current)topi.current.color.copy(sample(t,"topi"));
+  if(outfitIndex===0){if(sash.current)sash.current.color.copy(sample(t,"sash"));if(sashFront.current)sashFront.current.color.copy(sample(t,"sash"));if(topi.current)topi.current.color.copy(sample(t,"topi"));}
  });
- return <group ref={ref} scale={1.03}>
+ return <group ref={ref} scale={1.03} onClick={(e)=>{e.stopPropagation();setFrontView(v=>!v);setOutfitIndex(v=>(v+1)%outfits.length)}} onPointerOver={(e)=>{e.stopPropagation();}} onPointerOut={()=>{}}>
   {/* A muted paper sun behind the traveller gives the light kurta clear contrast in deep forest. */}
   <mesh position={[0,.78,-.42]}><circleGeometry args={[.91,24]}/><meshBasicMaterial color="#c6a36b" transparent opacity={.2} depthWrite={false} side={THREE.DoubleSide}/></mesh>
   <mesh position={[0,.78,-.405]}><ringGeometry args={[.91,.965,24]}/><meshBasicMaterial color="#d9bd83" transparent opacity={.3} depthWrite={false} side={THREE.DoubleSide}/></mesh>
   {/* Dark suruwal trousers and sturdy trekking shoes */}
   <group ref={leftLeg} position={[-.145,.24,0]}>
-   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color="#343d32" roughness={1}/></mesh>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial ref={trousers} color="#343d32" roughness={1}/></mesh>
    <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
   </group>
   <group ref={rightLeg} position={[.145,.24,0]}>
@@ -102,7 +111,7 @@ function Traveller(){
   </group>
 
   {/* Off-white daura/kurta tunic with crossover front and stitched edging */}
-  <mesh position={[0,.62,0]} castShadow><cylinderGeometry args={[.285,.34,.68,9]}/><meshStandardMaterial color="#e2d5b9" roughness={1} flatShading/></mesh>
+  <mesh position={[0,.62,0]} castShadow><cylinderGeometry args={[.285,.34,.68,9]}/><meshStandardMaterial ref={kurta} color="#e2d5b9" roughness={1} flatShading/></mesh>
   <mesh position={[0,.315,.015]}><cylinderGeometry args={[.345,.35,.12,9]}/><meshStandardMaterial color="#d2c19e" roughness={1}/></mesh>
   <mesh position={[-.075,.75,.285]} rotation={[0,0,-.42]}><boxGeometry args={[.045,.37,.025]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
   <mesh position={[.075,.75,.285]} rotation={[0,0,.42]}><boxGeometry args={[.045,.37,.025]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
