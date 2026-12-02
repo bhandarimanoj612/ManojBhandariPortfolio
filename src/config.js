@@ -1,7 +1,7 @@
 export const framerMotionConfig = {
   type: "spring",
-  mass: 5,
-  stiffness: 550,
-  damping: 50,
-  restDelta: 0.0001,
+  mass: 1.15,
+  stiffness: 125,
+  damping: 25,
+  restDelta: 0.001,
 };
