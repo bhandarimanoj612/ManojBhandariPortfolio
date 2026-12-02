@@ -332,3 +332,33 @@
 @media (pointer:coarse), (prefers-reduced-motion:reduce){
   .paper-cursor{display:none}
 }
+
+
+/* Slower, tactile cursor feedback */
+.paper-cursor{transition:color .35s ease,filter .35s ease;will-change:transform}
+.paper-cursor-orbit{transition:inset .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease}
+.paper-cursor-star{transition:color .35s ease,transform .35s ease}
+.paper-cursor.is-interactive{color:#e3a27e}
+.paper-cursor.is-interactive .paper-cursor-orbit{inset:-3px;border-color:rgba(227,154,112,.9);background:rgba(227,154,112,.08);box-shadow:0 0 24px rgba(227,154,112,.2)}
+.paper-cursor.is-interactive .paper-cursor-star{color:#b8d0a8;transform:scale(1.25)}
+.paper-cursor.is-pressed .paper-cursor-orbit{inset:4px;background:rgba(184,208,168,.18)}
+.paper-cursor.is-pressed .paper-cursor-core{transform:scale(1.8)}
+.paper-cursor-core{transition:transform .25s ease}
+
+/* A calmer, clearer first impression */
+.paper-hero .paper-chapter-inner{max-width:780px;padding:clamp(32px,5vw,58px);border-radius:3px}
+.paper-hero .paper-overline{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#d9a181}
+.paper-hero .paper-overline span{color:#b8d0a8}
+.paper-hero h1{font-size:clamp(66px,8.6vw,116px);line-height:.94;letter-spacing:-.065em;max-width:720px}
+.paper-hero h1 em{color:#b8d0a8;font-style:italic}
+.paper-hero .paper-intro{max-width:510px;margin-top:25px;color:#d4d8ce;font-size:clamp(14px,1.15vw,16px);line-height:1.85}
+.paper-hero-actions{margin-top:30px;gap:30px}
+.paper-hero-actions a{transition:color .25s ease,border-color .25s ease,transform .25s ease}
+.paper-hero-actions a:hover{color:#b8d0a8;border-color:#b8d0a8;transform:translateY(-2px)}
+@media(max-width:760px){
+  .paper-hero .paper-chapter-inner{padding:28px 24px}
+  .paper-hero h1{font-size:clamp(58px,15vw,88px)}
+  .paper-hero .paper-intro{font-size:14px;line-height:1.75}
+  .paper-hero-actions{flex-wrap:wrap;gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.paper-cursor,.paper-cursor *{transition:none!important}}
