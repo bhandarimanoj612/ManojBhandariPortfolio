@@ -99,112 +99,95 @@ function PortfolioLoader() {
 
 
 function AmbientSound() {
-  const [enabled, setEnabled] = useState(true);
-  const contextRef = useRef(null);
-  const voicesRef = useRef([]);
-  const masterRef = useRef(null);
-  const startedRef = useRef(false);
-  const chordIndexRef = useRef(0);
-  const chords = [
-    [110, 164.81, 220, 329.63],
-    [98, 146.83, 196, 293.66],
-    [130.81, 196, 261.63, 392],
-    [87.31, 130.81, 174.61, 261.63],
-  ];
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+  const fadeTimerRef = useRef(null);
+  const playingRef = useRef(false);
 
-  const startAmbient = async () => {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    try {
-      const context = contextRef.current || new AudioContextClass();
-      contextRef.current = context;
-      await context.resume();
-      if (startedRef.current) {
-        masterRef.current?.gain.setTargetAtTime(0.16, context.currentTime, 1.8);
-        return;
+  const fadeTo = (target, onComplete) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (fadeTimerRef.current) window.clearInterval(fadeTimerRef.current);
+    const step = 0.035;
+    fadeTimerRef.current = window.setInterval(() => {
+      const next = audio.volume + (target > audio.volume ? step : -step);
+      const reached = target > audio.volume ? next >= target : next <= target;
+      audio.volume = reached ? target : Math.max(0, Math.min(1, next));
+      if (reached) {
+        window.clearInterval(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+        onComplete?.();
       }
-      const master = context.createGain();
-      master.gain.setValueAtTime(0.0001, context.currentTime);
-      master.connect(context.destination);
-      masterRef.current = master;
-      const filter = context.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.value = 720;
-      filter.Q.value = 0.35;
-      filter.connect(master);
+    }, 45);
+  };
 
-      const frequencies = chords[0];
-      voicesRef.current = frequencies.map((frequency, index) => {
-        const oscillator = context.createOscillator();
-        const voiceGain = context.createGain();
-        oscillator.type = index === 0 ? "sine" : "triangle";
-        oscillator.frequency.value = frequency;
-        oscillator.detune.value = index % 2 ? -4 : 4;
-        voiceGain.gain.value = index === 0 ? 0.24 : 0.075;
-        oscillator.connect(voiceGain);
-        voiceGain.connect(filter);
-        oscillator.start();
-        return { oscillator, voiceGain };
-      });
-      startedRef.current = true;
-      master.gain.setTargetAtTime(0.16, context.currentTime, 3.5);
-
-      const progression = window.setInterval(() => {
-        if (!contextRef.current || context.state !== "running") return;
-        chordIndexRef.current = (chordIndexRef.current + 1) % chords.length;
-        const next = chords[chordIndexRef.current];
-        voicesRef.current.forEach(({ oscillator }, index) => {
-          oscillator.frequency.setTargetAtTime(next[index], context.currentTime, 3.2);
-        });
-      }, 9000);
-      context.__portfolioProgression = progression;
+  const startTrack = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    try {
+      audio.loop = true;
+      audio.volume = 0;
+      await audio.play();
+      playingRef.current = true;
+      setIsPlaying(true);
+      fadeTo(0.28);
     } catch {
-      // Audio is an enhancement; the portfolio remains fully usable without it.
+      // Browsers can block autoplay until the visitor interacts with the page.
+      playingRef.current = false;
+      setIsPlaying(false);
     }
   };
 
-  const toggle = async () => {
-    if (enabled) {
-      setEnabled(false);
-      if (contextRef.current && masterRef.current) {
-        masterRef.current.gain.setTargetAtTime(0.0001, contextRef.current.currentTime, 0.7);
-      }
+  const stopTrack = () => {
+    const audio = audioRef.current;
+    playingRef.current = false;
+    setIsPlaying(false);
+    fadeTo(0, () => audio?.pause());
+  };
+
+  const toggle = () => {
+    if (playingRef.current) {
+      stopTrack();
     } else {
-      setEnabled(true);
-      await startAmbient();
+      startTrack();
     }
   };
 
   useEffect(() => {
-    const unlock = () => {
-      if (enabled) startAmbient();
+    const audio = audioRef.current;
+    const unlockAudio = (event) => {
+      if (event.target?.closest?.(".paper-sound-toggle")) return;
+      if (!playingRef.current) startTrack();
     };
-    window.addEventListener("pointerdown", unlock, { once: true });
-    window.addEventListener("keydown", unlock, { once: true });
-    // Attempt autoplay; browsers may defer playback until the first gesture.
-    startAmbient();
+
+    // Attempt autoplay; if the browser blocks it, the first page interaction starts it.
+    startTrack();
+    window.addEventListener("pointerdown", unlockAudio);
+    window.addEventListener("keydown", unlockAudio);
+
     return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-      if (contextRef.current?.__portfolioProgression) {
-        window.clearInterval(contextRef.current.__portfolioProgression);
-      }
-      contextRef.current?.close();
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+      if (fadeTimerRef.current) window.clearInterval(fadeTimerRef.current);
+      audio?.pause();
     };
   }, []);
 
   return (
-    <button
-      className={`paper-sound-toggle${enabled ? " is-on" : ""}`}
-      type="button"
-      onClick={toggle}
-      aria-pressed={enabled}
-      aria-label={enabled ? "Turn ambient music off" : "Turn ambient music on"}
-      title={enabled ? "Turn ambient music off" : "Turn ambient music on"}
-    >
-      <span className="paper-sound-bars" aria-hidden="true"><i/><i/><i/><i/></span>
-      <span>{enabled ? "AMBIENCE ON" : "SOUND OFF"}</span>
-    </button>
+    <>
+      <audio ref={audioRef} src="/audio/jungle.mp3" preload="auto" loop />
+      <button
+        className={`paper-sound-toggle${isPlaying ? " is-on" : ""}`}
+        type="button"
+        onClick={toggle}
+        aria-pressed={isPlaying}
+        aria-label={isPlaying ? "Turn safari music off" : "Turn safari music on"}
+        title={isPlaying ? "Turn safari music off" : "Turn safari music on"}
+      >
+        <span className="paper-sound-bars" aria-hidden="true"><i/><i/><i/><i/></span>
+        <span>{isPlaying ? "SAFARI SOUND ON" : "SOUND OFF"}</span>
+      </button>
+    </>
   );
 }
 
