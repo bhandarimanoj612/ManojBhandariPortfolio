@@ -196,13 +196,13 @@ export function PaperWorld(){
     <mesh position={[-side*.28,.22,.38]} castShadow scale={[.42,.38,.48]}><icosahedronGeometry args={[1,0]}/><meshStandardMaterial color="#4b5b53" roughness={1} flatShading/></mesh>
    </group>)}
   </group>;})}
-  {/* Nepali subtropical forest: sal-like broadleaf trees and bamboo, kept clear of the trail centre. */}
-  {Array.from({length:23},(_,i)=>{const u=.025+i*.041,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
-   {[-1,1].map((sign,j)=><Tree key={sign} pathT={u} position={[p.x+side.x*sign*(3.75+(i%4)*.48),-.12,p.z+side.z*sign*(3.75+(i%4)*.48)]} scale={.9+((i+j)%4)*.16} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
-   {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?6.1:-6.1),-.12,p.z+side.z*(i%2?6.1:-6.1)]} scale={.72+(i%3)*.1}/>}
+  {/* Lush Nepali forest stays dense at the edges, with a wide open sightline through the middle. */}
+  {Array.from({length:15},(_,i)=>{const u=.035+i*.066,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
+   {[-1,1].map((sign,j)=><Tree key={sign} pathT={u} position={[p.x+side.x*sign*(4.45+(i%3)*.42),-.12,p.z+side.z*sign*(4.45+(i%3)*.42)]} scale={.72+((i+j)%3)*.12} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
+   {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?6.8:-6.8),-.12,p.z+side.z*(i%2?6.8:-6.8)]} scale={.58+(i%3)*.08}/>}
   </group>;})}
-  {/* Ferns and low tropical undergrowth frame the path without hiding the traveller. */}
-  {Array.from({length:18},(_,i)=>{const u=.035+i*.052,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <Fern key={i} position={[p.x+side.x*sign*1.12,.0,p.z+side.z*sign*1.12]} scale={.48+(i%4)*.09}/>;})}
+  {/* Low ferns are fewer, smaller and farther off the walking line so they don't cover the boy. */}
+  {Array.from({length:10},(_,i)=>{const u=.045+i*.095,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <Fern key={i} position={[p.x+side.x*sign*1.75,.0,p.z+side.z*sign*1.75]} scale={.32+(i%3)*.055}/>;})}
 
   {/* Small trail-edge stones make the route read as a footpath rather than a tube. */}
   {Array.from({length:34},(_,i)=>{const u=.035+i*.027,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <mesh key={i} position={[p.x+side.x*sign*.63,p.y+.045,p.z+side.z*sign*.63]} rotation={[.08,i*.7,.12]} scale={[.15+(i%3)*.035,.075,.12+(i%2)*.025]} castShadow><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color={i%2?"#786f5c":"#94836a"} roughness={1} flatShading/></mesh>;})}
