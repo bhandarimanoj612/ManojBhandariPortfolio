@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Float, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 
-function Tree({position,scale=1,tone="#286044"}){return <group position={position} scale={scale}>
+function Tree({position,scale=1,tone="#286044",flowering=false}){return <group position={position} scale={scale}>
  <mesh position={[0,.92,0]} castShadow><cylinderGeometry args={[.1,.18,1.85,7]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[-.28,1.45,0]} rotation={[0,0,-.48]}><cylinderGeometry args={[.045,.065,.92,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[.3,1.55,.02]} rotation={[0,0,.42]}><cylinderGeometry args={[.04,.06,.86,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
@@ -11,6 +11,7 @@ function Tree({position,scale=1,tone="#286044"}){return <group position={positio
  <mesh position={[-.48,1.88,.12]} castShadow scale={[.78,.72,.76]}><icosahedronGeometry args={[.68,1]}/><meshStandardMaterial color="#36764b" roughness={1} flatShading/></mesh>
  <mesh position={[.47,1.93,-.06]} castShadow scale={[.8,.76,.78]}><icosahedronGeometry args={[.7,1]}/><meshStandardMaterial color="#23583c" roughness={1} flatShading/></mesh>
  <mesh position={[.04,2.57,-.02]} castShadow scale={[.68,.65,.68]}><icosahedronGeometry args={[.62,1]}/><meshStandardMaterial color="#43814e" roughness={1} flatShading/></mesh>
+ {flowering&&[[.48,2.18,.2],[-.42,2.3,.18],[.12,2.62,.28],[-.2,1.92,.48]].map((p,i)=><mesh key={i} position={p} castShadow><sphereGeometry args={[.13,7,6]}/><meshStandardMaterial color={i%2?"#d95c65":"#c84d5a"} roughness={1} flatShading/></mesh>)}
 </group>}
 function Bamboo({position,scale=1}){return <group position={position} scale={scale}>
  {Array.from({length:5},(_,i)=><group key={i} position={[(i-2)*.16,0,(i%2)*.12]} rotation={[0,0,(i-2)*.055]}>
@@ -21,7 +22,7 @@ function Bamboo({position,scale=1}){return <group position={position} scale={sca
  </group>)}
 </group>}
 function Fern({position,scale=1}){return <group position={position} scale={scale}>
- {Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return <group key={i} rotation={[0,a,0]}>
+ {Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;return <group key={i} rotation={[0,a,0]}>
   <mesh position={[0,.28,.2]} rotation={[-.48,0,0]}><cylinderGeometry args={[.012,.02,.55,5]}/><meshStandardMaterial color="#477447" roughness={1}/></mesh>
   <mesh position={[0,.43,.34]} rotation={[-.12,0,0]} scale={[.16,.48,.09]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={i%2?"#4c8a50":"#367342"} roughness={1} flatShading/></mesh>
   <mesh position={[.11,.34,.16]} rotation={[0,0,-.7]} scale={[.12,.29,.07]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color="#5c9654" roughness={1} flatShading/></mesh>
@@ -51,7 +52,7 @@ function makeTrailGeometry(curve,width=.56){
  return geometry;
 }
 function Traveller(){
- const ref=useRef(),sash=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
+ const ref=useRef(),sash=useRef(),sashFront=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
  const scroll=useScroll();
  const stages=[
   {at:0,sash:"#9b3541",topi:"#542d35"},
@@ -74,6 +75,7 @@ function Traveller(){
   if(leftArm.current)leftArm.current.rotation.x=-gait*.2;
   if(rightArm.current)rightArm.current.rotation.x=gait*.2;
   if(sash.current)sash.current.color.copy(sample(t,"sash"));
+  if(sashFront.current)sashFront.current.color.copy(sample(t,"sash"));
   if(topi.current)topi.current.color.copy(sample(t,"topi"));
  });
  return <group ref={ref} scale={1.03}>
@@ -108,7 +110,7 @@ function Traveller(){
 
   {/* Patuka sash, tied at the waist, with a hanging end */}
   <mesh position={[0,.39,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.3,.065,6,14]}/><meshStandardMaterial ref={sash} color="#9b3541" roughness={1} flatShading/></mesh>
-  <mesh position={[.12,.36,.33]} rotation={[0,0,-.18]}><boxGeometry args={[.42,.11,.035]}/><meshStandardMaterial ref={sash} color="#9b3541" roughness={1}/></mesh>
+  <mesh position={[.12,.36,.33]} rotation={[0,0,-.18]}><boxGeometry args={[.42,.11,.035]}/><meshStandardMaterial ref={sashFront} color="#9b3541" roughness={1}/></mesh>
   <mesh position={[-.23,.2,.24]} rotation={[0,0,.22]}><boxGeometry args={[.12,.31,.055]}/><meshStandardMaterial color="#9b3541" roughness={1}/></mesh>
 
   {/* Human face, dark hair and a small patterned Nepali Dhaka topi */}
@@ -173,11 +175,11 @@ export function PaperWorld(){
   </group>;})}
   {/* Nepali subtropical forest: sal-like broadleaf trees and bamboo, kept clear of the trail centre. */}
   {Array.from({length:23},(_,i)=>{const u=.025+i*.041,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
-   {[-1,1].map((sign,j)=><Tree key={sign} position={[p.x+side.x*sign*(3.35+(i%4)*.48),-.12,p.z+side.z*sign*(3.35+(i%4)*.48)]} scale={.9+((i+j)%4)*.16} tone={(i+j)%2?"#286044":"#347449"}/>)}
+   {[-1,1].map((sign,j)=><Tree key={sign} position={[p.x+side.x*sign*(3.35+(i%4)*.48),-.12,p.z+side.z*sign*(3.35+(i%4)*.48)]} scale={.9+((i+j)%4)*.16} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
    {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?5.35:-5.35),-.12,p.z+side.z*(i%2?5.35:-5.35)]} scale={.72+(i%3)*.1}/>}
   </group>;})}
   {/* Ferns and low tropical undergrowth frame the path without hiding the traveller. */}
-  {Array.from({length:24},(_,i)=>{const u=.035+i*.039,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <Fern key={i} position={[p.x+side.x*sign*1.12,.0,p.z+side.z*sign*1.12]} scale={.48+(i%4)*.09}/>;})}
+  {Array.from({length:18},(_,i)=>{const u=.035+i*.052,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <Fern key={i} position={[p.x+side.x*sign*1.12,.0,p.z+side.z*sign*1.12]} scale={.48+(i%4)*.09}/>;})}
 
   {/* Small trail-edge stones make the route read as a footpath rather than a tube. */}
   {Array.from({length:34},(_,i)=>{const u=.035+i*.027,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <mesh key={i} position={[p.x+side.x*sign*.63,p.y+.045,p.z+side.z*sign*.63]} rotation={[.08,i*.7,.12]} scale={[.15+(i%3)*.035,.075,.12+(i%2)*.025]} castShadow><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color={i%2?"#786f5c":"#94836a"} roughness={1} flatShading/></mesh>;})}
