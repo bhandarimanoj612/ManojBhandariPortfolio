@@ -47,72 +47,6 @@ function PaperCursor() {
 
 function PortfolioLoader() {
   const [progress, setProgress] = useState(0);
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const audioContextRef = useRef(null);
-
-  const playChime = (context, startAt = context.currentTime) => {
-    [[523.25, 0], [659.25, 0.16], [783.99, 0.32]].forEach(([frequency, offset]) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.setValueAtTime(frequency, startAt + offset);
-      gain.gain.setValueAtTime(0.0001, startAt + offset);
-      gain.gain.exponentialRampToValueAtTime(0.045, startAt + offset + 0.035);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + offset + 0.75);
-      oscillator.connect(gain);
-      gain.connect(context.destination);
-      oscillator.start(startAt + offset);
-      oscillator.stop(startAt + offset + 0.8);
-    });
-  };
-
-  const enableSound = async () => {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return false;
-    try {
-      const context = audioContextRef.current || new AudioContextClass();
-      audioContextRef.current = context;
-      await context.resume();
-      if (context.state === "running") {
-        playChime(context);
-        return true;
-      }
-    } catch {
-      return false;
-    }
-    return false;
-  };
-
-  const toggleSound = async () => {
-    if (soundEnabled) {
-      const context = audioContextRef.current;
-      // Browsers may block autoplay until the first interaction.
-      if (!context || context.state !== "running") {
-        await enableSound();
-        return;
-      }
-      setSoundEnabled(false);
-      return;
-    }
-    const enabled = await enableSound();
-    if (enabled) setSoundEnabled(true);
-  };
-
-  useEffect(() => {
-    // Start enabled by default; the browser may require a user gesture
-    // before it allows audio playback.
-    enableSound();
-    return () => {
-      audioContextRef.current?.close();
-      audioContextRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (progress >= 100 && soundEnabled && audioContextRef.current) {
-      playChime(audioContextRef.current, audioContextRef.current.currentTime + 0.12);
-    }
-  }, [progress, soundEnabled]);
   const [finished, setFinished] = useState(false);
   const [visible, setVisible] = useState(true);
 
@@ -158,18 +92,119 @@ function PortfolioLoader() {
         <div className="portfolio-loader-track"><span style={{ width: `${Math.max(4, progress)}%` }} /></div>
         <span className="portfolio-loader-location">SCOTLAND · UNITED KINGDOM</span>
       </div>
-      <button
-        className="portfolio-loader-sound"
-        type="button"
-        onClick={toggleSound}
-        aria-pressed={soundEnabled}
-        aria-label={soundEnabled ? "Turn intro sound off" : "Turn intro sound on"}
-      >
-        <span className={soundEnabled ? "sound-indicator is-on" : "sound-indicator"} />
-        SOUND {soundEnabled ? "ON" : "OFF"}
-      </button>
       <span className="portfolio-loader-mark">MB<span>✳</span></span>
     </motion.div>
+  );
+}
+
+
+function AmbientSound() {
+  const [enabled, setEnabled] = useState(true);
+  const contextRef = useRef(null);
+  const voicesRef = useRef([]);
+  const masterRef = useRef(null);
+  const startedRef = useRef(false);
+  const chordIndexRef = useRef(0);
+  const chords = [
+    [110, 164.81, 220, 329.63],
+    [98, 146.83, 196, 293.66],
+    [130.81, 196, 261.63, 392],
+    [87.31, 130.81, 174.61, 261.63],
+  ];
+
+  const startAmbient = async () => {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      const context = contextRef.current || new AudioContextClass();
+      contextRef.current = context;
+      await context.resume();
+      if (startedRef.current) {
+        masterRef.current?.gain.setTargetAtTime(0.16, context.currentTime, 1.8);
+        return;
+      }
+      const master = context.createGain();
+      master.gain.setValueAtTime(0.0001, context.currentTime);
+      master.connect(context.destination);
+      masterRef.current = master;
+      const filter = context.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = 720;
+      filter.Q.value = 0.35;
+      filter.connect(master);
+
+      const frequencies = chords[0];
+      voicesRef.current = frequencies.map((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const voiceGain = context.createGain();
+        oscillator.type = index === 0 ? "sine" : "triangle";
+        oscillator.frequency.value = frequency;
+        oscillator.detune.value = index % 2 ? -4 : 4;
+        voiceGain.gain.value = index === 0 ? 0.24 : 0.075;
+        oscillator.connect(voiceGain);
+        voiceGain.connect(filter);
+        oscillator.start();
+        return { oscillator, voiceGain };
+      });
+      startedRef.current = true;
+      master.gain.setTargetAtTime(0.16, context.currentTime, 3.5);
+
+      const progression = window.setInterval(() => {
+        if (!contextRef.current || context.state !== "running") return;
+        chordIndexRef.current = (chordIndexRef.current + 1) % chords.length;
+        const next = chords[chordIndexRef.current];
+        voicesRef.current.forEach(({ oscillator }, index) => {
+          oscillator.frequency.setTargetAtTime(next[index], context.currentTime, 3.2);
+        });
+      }, 9000);
+      context.__portfolioProgression = progression;
+    } catch {
+      // Audio is an enhancement; the portfolio remains fully usable without it.
+    }
+  };
+
+  const toggle = async () => {
+    if (enabled) {
+      setEnabled(false);
+      if (contextRef.current && masterRef.current) {
+        masterRef.current.gain.setTargetAtTime(0.0001, contextRef.current.currentTime, 0.7);
+      }
+    } else {
+      setEnabled(true);
+      await startAmbient();
+    }
+  };
+
+  useEffect(() => {
+    const unlock = () => {
+      if (enabled) startAmbient();
+    };
+    window.addEventListener("pointerdown", unlock, { once: true });
+    window.addEventListener("keydown", unlock, { once: true });
+    // Attempt autoplay; browsers may defer playback until the first gesture.
+    startAmbient();
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+      if (contextRef.current?.__portfolioProgression) {
+        window.clearInterval(contextRef.current.__portfolioProgression);
+      }
+      contextRef.current?.close();
+    };
+  }, []);
+
+  return (
+    <button
+      className={`paper-sound-toggle${enabled ? " is-on" : ""}`}
+      type="button"
+      onClick={toggle}
+      aria-pressed={enabled}
+      aria-label={enabled ? "Turn ambient music off" : "Turn ambient music on"}
+      title={enabled ? "Turn ambient music off" : "Turn ambient music on"}
+    >
+      <span className="paper-sound-bars" aria-hidden="true"><i/><i/><i/><i/></span>
+      <span>{enabled ? "AMBIENCE ON" : "SOUND OFF"}</span>
+    </button>
   );
 }
 
@@ -186,6 +221,7 @@ export default function App() {
         MB<span>✳</span>
       </motion.a>
       <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>
+      <div className="paper-nav-actions"><AmbientSound/>
       <motion.a
         className="paper-contact"
         href="mailto:bhandarimanoj612@gmail.com"
@@ -193,7 +229,7 @@ export default function App() {
         whileTap={{ scale: 0.96 }}
       >
         LET'S TALK <span>↗</span>
-      </motion.a>
+      </motion.a></div>
     </motion.header>
     <div className="paper-scene"><Canvas shadows dpr={[1,1.6]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
       <color attach="background" args={["#171c1a"]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
