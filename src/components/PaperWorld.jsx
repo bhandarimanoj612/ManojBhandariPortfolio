@@ -63,7 +63,7 @@ function makeTrailGeometry(curve,width=.56){
  return geometry;
 }
 function Traveller(){
- const ref=useRef(),sash=useRef(),sashTail=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),tunic=useRef(),vest=useRef(),hoverTarget=useRef(0),waveTarget=useRef(0);
+ const ref=useRef(),sash=useRef(),sashTail=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),tunic=useRef(),vest=useRef();
  const [frontView,setFrontView]=useState(false);
  const [outfitIndex,setOutfitIndex]=useState(0);
  const [hovered,setHovered]=useState(false);
@@ -79,7 +79,7 @@ function Traveller(){
   const t=scroll.offset,gait=Math.sin(t*Math.PI*2*28),outfit=outfits[outfitIndex];
   if(ref.current){
    ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.014;
-   ref.current.position.y=Math.abs(gait)*.03 + (hovered?.055:0);
+   ref.current.position.y=Math.abs(gait)*.03 + ((hovered ? 0.055 : 0));
    ref.current.rotation.y=THREE.MathUtils.damp(ref.current.rotation.y,frontView?Math.PI:0,5,delta);
    const targetScale=hovered?1.09:1;
    ref.current.scale.setScalar(THREE.MathUtils.damp(ref.current.scale.x,targetScale,8,delta));
