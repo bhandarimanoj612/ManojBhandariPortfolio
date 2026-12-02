@@ -7,8 +7,6 @@ import { useRef } from "react";
 import {
   FaGithub,
   FaLinkedin,
-  FaFacebook,
-  FaPhone,
   FaEnvelope,
 } from "react-icons/fa";
 import { useAtom } from "jotai";
@@ -77,25 +75,10 @@ const Website = () => {
         <FaLinkedin size={18} />
       </a>
       <a
-        href="https://www.facebook.com/profile.php?id=100012957270586"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-white hover:text-red-500"
-      >
-        <FaFacebook size={18} />
-      </a>
-
-      <a
         href="mailto:bhandarimanoj612@gmail.com" // Add your Gmail address here
         className="text-white hover:text-red-500"
       >
         <FaEnvelope size={18} />
-      </a>
-      <a
-        href="tel:+9779819093071" // Add your phone number here
-        className="text-white hover:text-red-500"
-      >
-        <FaPhone size={18} />
       </a>
     </div>
   );
@@ -104,10 +87,9 @@ const Website = () => {
 const AboutSection = (props) => {
   const { setSection } = props;
   const motivationalQuotes = [
-    "I am motivated software developer with passion.",
-    "I love creating beautiful user experiences.",
-    "I am a full stack developer",
-    "I am a Frontend developer",
+    "Full-stack developer focused on useful web and mobile products.",
+    "Building React interfaces and Java backend services.",
+    "Turning practical problems into working software.",
   ];
 
   const getRandomQuestion = () => {
@@ -169,6 +151,8 @@ const AboutSection = (props) => {
         <span className="bg-red-600 px-1 italic font-bold rounded-md">
           Manoj Bhandari
         </span>
+        <br />
+        <span className="text-lg font-semibold text-white">Full-Stack Developer</span>
       </h1>
       <motion.p
         className="text-sm text-white mt-4"
@@ -177,6 +161,10 @@ const AboutSection = (props) => {
         transition={{ duration: 1, delay: 1.5 }}
       >
         "{getRandomQuestion()}"
+        <br />
+        MSc Information Technology with Web Development · University of the West of Scotland
+        <br />
+        Based in Scotland, UK · Previously Frontend Developer at Sitoula Tech Solution
         <br />
       </motion.p>
       <motion.button
@@ -214,15 +202,15 @@ const AboutSection = (props) => {
 };
 
 const skills = [
-  { title: "React/React Native/Tailwind CSS", level: 90 },
-  { title: "Asp Dotnet Core", level: 90 },
-  { title: "Microsoft sql server", level: 80 },
-  { title: "Figma", level: 90 },
-  { title: "Git", level: 90 },
-  { title: "Threejs / React Three Fiber", level: 40 },
   { title: "JavaScript", level: 90 },
-  { title: "CSharp", level: 90 },
-  { title: "TypeScript", level: 30 },
+  { title: "TypeScript", level: 78 },
+  { title: "React / React Native", level: 86 },
+  { title: "Expo / Tailwind CSS", level: 82 },
+  { title: "Java / Spring Boot", level: 72 },
+  { title: "REST APIs / PostgreSQL", level: 72 },
+  { title: "C# / ASP.NET Core", level: 68 },
+  { title: "Zustand / React Query", level: 75 },
+  { title: "Git / GitHub", level: 82 },
 ];
 
 const languages = [
