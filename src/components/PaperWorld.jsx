@@ -3,13 +3,37 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Float, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 
-function Tree({position,scale=1,tone="#536d5a"}){return <group position={position} scale={scale}><mesh position={[0,.48,0]} castShadow><cylinderGeometry args={[.07,.11,.95,5]}/><meshStandardMaterial color="#80634f" roughness={1}/></mesh><mesh position={[0,1.12,0]} castShadow><coneGeometry args={[.62,1.15,6]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh><mesh position={[0,1.55,.02]}><coneGeometry args={[.43,.88,6]}/><meshStandardMaterial color="#647c68" roughness={1} flatShading/></mesh></group>}
+function Tree({position,scale=1,tone="#286044"}){return <group position={position} scale={scale}>
+ <mesh position={[0,.92,0]} castShadow><cylinderGeometry args={[.1,.18,1.85,7]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
+ <mesh position={[-.28,1.45,0]} rotation={[0,0,-.48]}><cylinderGeometry args={[.045,.065,.92,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
+ <mesh position={[.3,1.55,.02]} rotation={[0,0,.42]}><cylinderGeometry args={[.04,.06,.86,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
+ <mesh position={[0,2.05,0]} castShadow><icosahedronGeometry args={[.82,1]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh>
+ <mesh position={[-.48,1.88,.12]} castShadow scale={[.78,.72,.76]}><icosahedronGeometry args={[.68,1]}/><meshStandardMaterial color="#36764b" roughness={1} flatShading/></mesh>
+ <mesh position={[.47,1.93,-.06]} castShadow scale={[.8,.76,.78]}><icosahedronGeometry args={[.7,1]}/><meshStandardMaterial color="#23583c" roughness={1} flatShading/></mesh>
+ <mesh position={[.04,2.57,-.02]} castShadow scale={[.68,.65,.68]}><icosahedronGeometry args={[.62,1]}/><meshStandardMaterial color="#43814e" roughness={1} flatShading/></mesh>
+</group>}
+function Bamboo({position,scale=1}){return <group position={position} scale={scale}>
+ {Array.from({length:5},(_,i)=><group key={i} position={[(i-2)*.16,0,(i%2)*.12]} rotation={[0,0,(i-2)*.055]}>
+  <mesh position={[0,1.12,0]} castShadow><cylinderGeometry args={[.035,.05,2.25,6]}/><meshStandardMaterial color="#68784a" roughness={1}/></mesh>
+  {[.35,.88,1.42,1.96].map((y,j)=><mesh key={j} position={[0,y,0]}><cylinderGeometry args={[.051,.051,.035,6]}/><meshStandardMaterial color="#a2a36a" roughness={1}/></mesh>)}
+  <mesh position={[.16,1.78,.02]} rotation={[0,0,-.9]}><coneGeometry args={[.1,.66,5]}/><meshStandardMaterial color="#39764a" roughness={1} flatShading/></mesh>
+  <mesh position={[-.15,1.94,-.02]} rotation={[0,0,.82]}><coneGeometry args={[.09,.6,5]}/><meshStandardMaterial color="#4d8750" roughness={1} flatShading/></mesh>
+ </group>)}
+</group>}
+function Fern({position,scale=1}){return <group position={position} scale={scale}>
+ {Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return <group key={i} rotation={[0,a,0]}>
+  <mesh position={[0,.28,.2]} rotation={[-.48,0,0]}><cylinderGeometry args={[.012,.02,.55,5]}/><meshStandardMaterial color="#477447" roughness={1}/></mesh>
+  <mesh position={[0,.43,.34]} rotation={[-.12,0,0]} scale={[.16,.48,.09]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={i%2?"#4c8a50":"#367342"} roughness={1} flatShading/></mesh>
+  <mesh position={[.11,.34,.16]} rotation={[0,0,-.7]} scale={[.12,.29,.07]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color="#5c9654" roughness={1} flatShading/></mesh>
+ </group>;})}
+</group>}
 function Hill({position,scale,color}){return <mesh position={position} scale={scale} castShadow receiveShadow><sphereGeometry args={[1,8,6]}/><meshStandardMaterial color={color} roughness={1} flatShading/></mesh>}
 function Cloud({position,scale=1}){return <group position={position} scale={scale}>{[[0,0,0],[-.42,-.06,0],[.4,-.04,0],[.1,.2,0]].map((p,i)=><mesh key={i} position={p}><sphereGeometry args={[.38,8,6]}/><meshStandardMaterial color="#aeb8a8" roughness={1} flatShading/></mesh>)}</group>}
-function MountainPeak({position,scale=1,tone="#43564c"}){return <group position={position} scale={scale}>
- <mesh position={[0,1.05,0]} castShadow receiveShadow><coneGeometry args={[2.25,3.9,5]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh>
- <mesh position={[-1.12,.58,.28]} castShadow receiveShadow><coneGeometry args={[1.45,2.65,5]}/><meshStandardMaterial color="#526457" roughness={1} flatShading/></mesh>
- <mesh position={[0,2.58,.015]} castShadow><coneGeometry args={[.82,1.12,5]}/><meshStandardMaterial color="#c9d0c2" roughness={1} flatShading/></mesh>
+function MountainPeak({position,scale=1,tone="#315b42"}){return <group position={position} scale={scale}>
+ <mesh position={[0,1.05,0]} castShadow receiveShadow><coneGeometry args={[2.25,3.9,6]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh>
+ <mesh position={[-1.12,.58,.28]} castShadow receiveShadow><coneGeometry args={[1.45,2.65,6]}/><meshStandardMaterial color="#3b6848" roughness={1} flatShading/></mesh>
+ <mesh position={[.88,.48,-.18]} castShadow receiveShadow><coneGeometry args={[1.22,2.3,6]}/><meshStandardMaterial color="#47764c" roughness={1} flatShading/></mesh>
+ <mesh position={[0,.28,.82]} castShadow scale={[1.2,.42,.55]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color="#27573b" roughness={1} flatShading/></mesh>
 </group>}
 function makeTrailGeometry(curve,width=.56){
  const segments=260,positions=[],indices=[];
@@ -27,14 +51,14 @@ function makeTrailGeometry(curve,width=.56){
  return geometry;
 }
 function Traveller(){
- const ref=useRef(),coat=useRef(),scarf=useRef(),scarfTail=useRef(),pack=useRef(),hat=useRef(),pole=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
+ const ref=useRef(),sash=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
  const scroll=useScroll();
  const stages=[
-  {at:0,coat:"#657b68",scarf:"#d58a55",pack:"#9a7952",hat:"#39483d"},
-  {at:.24,coat:"#536b60",scarf:"#d9b36e",pack:"#80634f",hat:"#39483d"},
-  {at:.48,coat:"#68765b",scarf:"#c47d57",pack:"#a66f50",hat:"#4b5947"},
-  {at:.72,coat:"#765c4b",scarf:"#a9bd94",pack:"#8d654d",hat:"#39483d"},
-  {at:1,coat:"#536b60",scarf:"#d58a55",pack:"#9a7952",hat:"#39483d"}
+  {at:0,sash:"#9b3541",topi:"#542d35"},
+  {at:.24,sash:"#bd8543",topi:"#49313a"},
+  {at:.48,sash:"#35684b",topi:"#62313b"},
+  {at:.72,sash:"#9b3541",topi:"#49313a"},
+  {at:1,sash:"#9b3541",topi:"#542d35"}
  ];
  const sample=(t,key)=>{
   let a=stages[0],b=stages[stages.length-1];
@@ -43,52 +67,74 @@ function Traveller(){
   return new THREE.Color(a[key]).lerp(new THREE.Color(b[key]),k);
  };
  useFrame(()=>{
-  const t=scroll.offset;
-  const gait=Math.sin(t*Math.PI*2*28);
-  if(ref.current){ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.018;ref.current.position.y=Math.abs(gait)*.035;}
-  if(leftLeg.current)leftLeg.current.rotation.x=gait*.32;
-  if(rightLeg.current)rightLeg.current.rotation.x=-gait*.32;
+  const t=scroll.offset,gait=Math.sin(t*Math.PI*2*28);
+  if(ref.current){ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.014;ref.current.position.y=Math.abs(gait)*.03;}
+  if(leftLeg.current)leftLeg.current.rotation.x=gait*.34;
+  if(rightLeg.current)rightLeg.current.rotation.x=-gait*.34;
   if(leftArm.current)leftArm.current.rotation.x=-gait*.2;
   if(rightArm.current)rightArm.current.rotation.x=gait*.2;
-  if(coat.current)coat.current.color.copy(sample(t,"coat"));
-  if(scarf.current)scarf.current.color.copy(sample(t,"scarf"));
-  if(scarfTail.current)scarfTail.current.color.copy(sample(t,"scarf"));
-  if(pack.current)pack.current.color.copy(sample(t,"pack"));
-  if(hat.current)hat.current.color.copy(sample(t,"hat"));
-  if(pole.current){pole.current.visible=t>.12&&t<.94;pole.current.rotation.z=Math.sin(t*Math.PI*2*14)*.05;}
+  if(sash.current)sash.current.color.copy(sample(t,"sash"));
+  if(topi.current)topi.current.color.copy(sample(t,"topi"));
  });
- return <group ref={ref}>
-  {/* Snow body with a padded trekking jacket layered over it */}
-  <mesh position={[0,.34,0]} castShadow><sphereGeometry args={[.34,10,8]}/><meshStandardMaterial color="#e5e4d9" roughness={1} flatShading/></mesh>
-  <mesh position={[0,.35,.015]} castShadow><cylinderGeometry args={[.285,.34,.52,8]}/><meshStandardMaterial ref={coat} color="#657b68" roughness={1} flatShading/></mesh>
-  <mesh position={[0,.82,0]} castShadow><sphereGeometry args={[.245,10,8]}/><meshStandardMaterial color="#f0eee3" roughness={1} flatShading/></mesh>
-  {/* A long knitted scarf with a loose end that moves as he walks */}
-  <mesh position={[0,.66,.015]} rotation={[0,0,-.08]} castShadow><torusGeometry args={[.255,.075,6,12]}/><meshStandardMaterial ref={scarf} color="#d58a55" roughness={1} flatShading/></mesh>
-  <mesh position={[.19,.49,.13]} rotation={[0,0,-.18]} castShadow><boxGeometry args={[.105,.38,.055]}/><meshStandardMaterial ref={scarfTail} color="#d58a55" roughness={1} flatShading/></mesh>
-  <mesh position={[0,1.18,0]} castShadow><cylinderGeometry args={[.19,.19,.12,8]}/><meshStandardMaterial color="#a66f50" roughness={1} flatShading/></mesh>
-  {/* Folded hiking beanie */}
-  <mesh position={[0,1.34,0]} castShadow><sphereGeometry args={[.18,8,6,0,Math.PI*2,0,Math.PI*.55]}/><meshStandardMaterial ref={hat} color="#39483d" roughness={1} flatShading/></mesh>
-  <mesh position={[0,1.27,0]} castShadow><cylinderGeometry args={[.17,.17,.07,8]}/><meshStandardMaterial color="#d8d0bb" roughness={1} flatShading/></mesh>
-  {/* Eyes and carrot nose */}
-  <mesh position={[-.085,.86,.205]}><sphereGeometry args={[.025,6,6]}/><meshBasicMaterial color="#242a26"/></mesh>
-  <mesh position={[.085,.86,.205]}><sphereGeometry args={[.025,6,6]}/><meshBasicMaterial color="#242a26"/></mesh>
-  <mesh position={[0,.82,.25]} rotation={[Math.PI/2,0,0]}><coneGeometry args={[.065,.25,6]}/><meshStandardMaterial color="#d58a55" roughness={1} flatShading/></mesh>
-  {/* Backpack, straps and rolled sleeping mat */}
-  <mesh position={[0,.39,-.29]} castShadow><boxGeometry args={[.34,.46,.2]}/><meshStandardMaterial ref={pack} color="#9a7952" roughness={1} flatShading/></mesh>
-  <mesh position={[0,.65,-.31]} castShadow><cylinderGeometry args={[.075,.075,.42,8]}/><meshStandardMaterial color="#b8a17b" roughness={1} flatShading/></mesh>
-  <mesh position={[-.19,.39,.02]} rotation={[0,0,-.18]}><boxGeometry args={[.055,.43,.07]}/><meshStandardMaterial color="#c6b99e" roughness={1}/></mesh>
-  <mesh position={[.19,.39,.02]} rotation={[0,0,.18]}><boxGeometry args={[.055,.43,.07]}/><meshStandardMaterial color="#c6b99e" roughness={1}/></mesh>
-  {/* Hinged legs and boots: the alternating swing makes each step readable. */}
-  <group ref={leftLeg} position={[-.15,.18,0]}><mesh position={[0,-.07,0]}><cylinderGeometry args={[.085,.09,.24,7]}/><meshStandardMaterial color="#596b59" roughness={1}/></mesh><mesh position={[0,-.18,.09]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#9a7952" roughness={1}/></mesh></group>
-  <group ref={rightLeg} position={[.15,.18,0]}><mesh position={[0,-.07,0]}><cylinderGeometry args={[.085,.09,.24,7]}/><meshStandardMaterial color="#596b59" roughness={1}/></mesh><mesh position={[0,-.18,.09]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#9a7952" roughness={1}/></mesh></group>
-  {/* Arms swing opposite to the legs. */}
-  <group ref={leftArm} position={[-.29,.52,0]}><mesh position={[0,-.13,0]} rotation={[0,0,-.2]}><capsuleGeometry args={[.07,.25,4,6]}/><meshStandardMaterial color="#657b68" roughness={1}/></mesh></group>
-  <group ref={rightArm} position={[.29,.52,0]}><mesh position={[0,-.13,0]} rotation={[0,0,.2]}><capsuleGeometry args={[.07,.25,4,6]}/><meshStandardMaterial color="#657b68" roughness={1}/></mesh></group>
-  {/* Trekking pole becomes visible as the journey gets underway */}
-  <group ref={pole} position={[.43,.36,.04]} rotation={[0,0,-.16]}>
-   <mesh position={[0,-.12,0]}><cylinderGeometry args={[.018,.025,.78,6]}/><meshStandardMaterial color="#d8c7a4" roughness={1}/></mesh>
-   <mesh position={[0,.31,0]}><cylinderGeometry args={[.025,.025,.12,6]}/><meshStandardMaterial color="#39483d" roughness={1}/></mesh>
-   <mesh position={[0,-.53,0]}><coneGeometry args={[.035,.12,6]}/><meshStandardMaterial color="#b8a17b" roughness={1}/></mesh>
+ return <group ref={ref} scale={1.03}>
+  {/* Dark suruwal trousers and sturdy trekking shoes */}
+  <group ref={leftLeg} position={[-.145,.24,0]}>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color="#343d32" roughness={1}/></mesh>
+   <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
+  </group>
+  <group ref={rightLeg} position={[.145,.24,0]}>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color="#343d32" roughness={1}/></mesh>
+   <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
+  </group>
+
+  {/* Off-white daura/kurta tunic with crossover front and stitched edging */}
+  <mesh position={[0,.62,0]} castShadow><cylinderGeometry args={[.285,.34,.68,9]}/><meshStandardMaterial color="#e2d5b9" roughness={1} flatShading/></mesh>
+  <mesh position={[0,.315,.015]}><cylinderGeometry args={[.345,.35,.12,9]}/><meshStandardMaterial color="#d2c19e" roughness={1}/></mesh>
+  <mesh position={[-.075,.75,.285]} rotation={[0,0,-.42]}><boxGeometry args={[.045,.37,.025]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
+  <mesh position={[.075,.75,.285]} rotation={[0,0,.42]}><boxGeometry args={[.045,.37,.025]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
+  {[.68,.57,.46].map((y,i)=><mesh key={i} position={[.02,y,.305]}><sphereGeometry args={[.018,6,6]}/><meshStandardMaterial color="#a17b45" metalness={.25} roughness={.55}/></mesh>)}
+
+  {/* Sleeves and hands swing in time with the walking steps */}
+  <group ref={leftArm} position={[-.31,.81,0]}>
+   <mesh position={[0,-.16,0]} rotation={[0,0,-.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e2d5b9" roughness={1}/></mesh>
+   <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+   <mesh position={[0,-.02,.015]}><torusGeometry args={[.083,.018,5,8]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
+  </group>
+  <group ref={rightArm} position={[.31,.81,0]}>
+   <mesh position={[0,-.16,0]} rotation={[0,0,.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e2d5b9" roughness={1}/></mesh>
+   <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+   <mesh position={[0,-.02,.015]}><torusGeometry args={[.083,.018,5,8]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
+  </group>
+
+  {/* Patuka sash, tied at the waist, with a hanging end */}
+  <mesh position={[0,.39,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.3,.065,6,14]}/><meshStandardMaterial ref={sash} color="#9b3541" roughness={1} flatShading/></mesh>
+  <mesh position={[.12,.36,.33]} rotation={[0,0,-.18]}><boxGeometry args={[.42,.11,.035]}/><meshStandardMaterial ref={sash} color="#9b3541" roughness={1}/></mesh>
+  <mesh position={[-.23,.2,.24]} rotation={[0,0,.22]}><boxGeometry args={[.12,.31,.055]}/><meshStandardMaterial color="#9b3541" roughness={1}/></mesh>
+
+  {/* Human face, dark hair and a small patterned Nepali Dhaka topi */}
+  <mesh position={[0,1.12,0]} castShadow><sphereGeometry args={[.225,12,10]}/><meshStandardMaterial color="#b97852" roughness={1} flatShading/></mesh>
+  <mesh position={[-.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+  <mesh position={[.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+  <mesh position={[-.078,1.14,.194]}><sphereGeometry args={[.022,6,6]}/><meshBasicMaterial color="#20251f"/></mesh>
+  <mesh position={[.078,1.14,.194]}><sphereGeometry args={[.022,6,6]}/><meshBasicMaterial color="#20251f"/></mesh>
+  <mesh position={[0,1.075,.218]} rotation={[Math.PI/2,0,0]}><coneGeometry args={[.035,.105,6]}/><meshStandardMaterial color="#a96646" roughness={1}/></mesh>
+  <mesh position={[0,1.015,.203]}><boxGeometry args={[.075,.012,.014]}/><meshBasicMaterial color="#633d32"/></mesh>
+  <mesh position={[0,1.31,0]}><sphereGeometry args={[.19,9,7,0,Math.PI*2,0,Math.PI*.56]}/><meshStandardMaterial color="#242a23" roughness={1}/></mesh>
+  <mesh position={[0,1.405,0]} rotation={[0,0,-.13]}><cylinderGeometry args={[.105,.178,.18,8]}/><meshStandardMaterial ref={topi} color="#542d35" roughness={1} flatShading/></mesh>
+  <mesh position={[0,1.32,0]}><cylinderGeometry args={[.182,.182,.045,8]}/><meshStandardMaterial color="#b48b50" roughness={1}/></mesh>
+  <mesh position={[0,1.43,.13]} rotation={[0,0,-.13]}><boxGeometry args={[.23,.035,.018]}/><meshStandardMaterial color="#d1a65e" roughness={1}/></mesh>
+  <mesh position={[0,1.43,.145]} rotation={[0,0,-.13]}><boxGeometry args={[.12,.018,.02]}/><meshStandardMaterial color="#47734d" roughness={1}/></mesh>
+
+  {/* Small woven shoulder satchel for the forest trek */}
+  <mesh position={[-.29,.48,-.18]} rotation={[0,0,.12]}><boxGeometry args={[.22,.32,.16]}/><meshStandardMaterial color="#586346" roughness={1}/></mesh>
+  <mesh position={[-.27,.68,-.11]} rotation={[0,0,-.38]}><boxGeometry args={[.055,.62,.035]}/><meshStandardMaterial color="#74583b" roughness={1}/></mesh>
+
+  {/* A sheathed Gorkha khukuri sits safely at the waist as part of the traditional kit. */}
+  <group position={[.34,.47,.18]} rotation={[0,0,-.28]}>
+   <mesh position={[0,.12,0]}><cylinderGeometry args={[.035,.035,.19,8]}/><meshStandardMaterial color="#69482f" roughness={1}/></mesh>
+   <mesh position={[0,.22,0]}><cylinderGeometry args={[.045,.045,.035,8]}/><meshStandardMaterial color="#c29a55" metalness={.28} roughness={.5}/></mesh>
+   <mesh><tubeGeometry args={[new THREE.CatmullRomCurve3([new THREE.Vector3(0,.025,0),new THREE.Vector3(.025,-.09,0),new THREE.Vector3(.11,-.19,0),new THREE.Vector3(.16,-.3,0),new THREE.Vector3(.09,-.42,0)]),20,.045,7,false]}/><meshStandardMaterial color="#3c3028" roughness={1}/></mesh>
+   <mesh position={[0,-.05,.036]}><sphereGeometry args={[.018,6,6]}/><meshStandardMaterial color="#c29a55" metalness={.35} roughness={.45}/></mesh>
   </group>
  </group>
 }
@@ -110,29 +156,32 @@ export function PaperWorld(){
  });
  return <group ref={mouseRig} position={[size.width < 760 ? 1.15 : 3.8,0,0]}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
-  <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#39483d"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#303e38"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#514438"/>
+  <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#284f37"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#244b36"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#31583b"/>
   {/* Layered paper-cut mountain peaks sit behind the trail, keeping the original palette. */}
-  <MountainPeak position={[-6.8,-.65,-8.2]} scale={[1.6,1.15,1.35]} tone="#435449"/>
-  <MountainPeak position={[5.5,-.72,-11.8]} scale={[1.9,1.35,1.55]} tone="#3d5147"/>
-  <MountainPeak position={[-5.4,-.78,-17.5]} scale={[2.05,1.45,1.7]} tone="#4b594b"/>
-  <MountainPeak position={[5.9,-.8,-19.2]} scale={[2.2,1.5,1.8]} tone="#465649"/>
-  <mesh geometry={trail} receiveShadow><meshStandardMaterial color="#8b6b4b" roughness={1} side={THREE.DoubleSide} flatShading/></mesh>
+  <MountainPeak position={[-6.8,-.65,-8.2]} scale={[1.6,1.15,1.35]} tone="#28553a"/>
+  <MountainPeak position={[5.5,-.72,-11.8]} scale={[1.9,1.35,1.55]} tone="#2e6040"/>
+  <MountainPeak position={[-5.4,-.78,-17.5]} scale={[2.05,1.45,1.7]} tone="#315c3d"/>
+  <MountainPeak position={[5.9,-.8,-19.2]} scale={[2.2,1.5,1.8]} tone="#28533a"/>
+  <mesh geometry={trail} receiveShadow><meshStandardMaterial color="#95724c" roughness={1} side={THREE.DoubleSide} flatShading/></mesh>
   {/* Exposed mountain trail: rock faces flank the path, with no arch, roof, or tunnel. */}
   {Array.from({length:22},(_,i)=>{const u=.12+i*.035;const p=path.getPointAt(Math.min(.98,u));const tangent=path.getTangentAt(Math.min(.98,u));return <group key={i} position={[p.x,p.y,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
-   {[-1,1].map((side,j)=><group key={side} position={[side*(1.65+(i%3)*.12),-.08,0]}>
-    <mesh position={[0,.55,0]} castShadow receiveShadow scale={[.72+(i%2)*.16,1.05+(i%3)*.18,.82]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?(i%2?"#56645d":"#68766b"):(i%2?"#747b70":"#626e66")} roughness={1} flatShading/></mesh>
-    <mesh position={[side*.35,1.18,-.12]} castShadow scale={[.48,.66,.58]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#85877a" roughness={1} flatShading/></mesh>
+   {[-1,1].map((side,j)=><group key={side} position={[side*(2.05+(i%3)*.12),-.08,0]}>
+    <mesh position={[0,.55,0]} castShadow receiveShadow scale={[.52+(i%2)*.1,.52+(i%3)*.08,.62]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?(i%2?"#345c40":"#467049"):(i%2?"#52764b":"#3b6847")} roughness={1} flatShading/></mesh>
+    <mesh position={[side*.35,1.18,-.12]} castShadow scale={[.32,.38,.42]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#648050" roughness={1} flatShading/></mesh>
     <mesh position={[-side*.28,.22,.38]} castShadow scale={[.42,.38,.48]}><icosahedronGeometry args={[1,0]}/><meshStandardMaterial color="#4b5b53" roughness={1} flatShading/></mesh>
    </group>)}
   </group>;})}
-  {/* Dense conifers follow both sides of the winding path like a mountain forest. */}
-  {Array.from({length:27},(_,i)=>{const u=.025+i*.035,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
-   {[-1,1].map((sign,j)=><Tree key={sign} position={[p.x+side.x*sign*(2.75+(i%4)*.42),-.1,p.z+side.z*sign*(2.75+(i%4)*.42)]} scale={.72+((i+j)%4)*.16} tone={(i+j)%2?"#536d5a":"#64775d"}/>)}
-   {i%3===0&&<Tree position={[p.x+side.x*(i%2?4.65:-4.65),-.12,p.z+side.z*(i%2?4.65:-4.65)]} scale={.62+(i%4)*.12} tone="#536d5a"/>}
+  {/* Nepali subtropical forest: sal-like broadleaf trees and bamboo, kept clear of the trail centre. */}
+  {Array.from({length:23},(_,i)=>{const u=.025+i*.041,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
+   {[-1,1].map((sign,j)=><Tree key={sign} position={[p.x+side.x*sign*(3.35+(i%4)*.48),-.12,p.z+side.z*sign*(3.35+(i%4)*.48)]} scale={.9+((i+j)%4)*.16} tone={(i+j)%2?"#286044":"#347449"}/>)}
+   {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?5.35:-5.35),-.12,p.z+side.z*(i%2?5.35:-5.35)]} scale={.72+(i%3)*.1}/>}
   </group>;})}
+  {/* Ferns and low tropical undergrowth frame the path without hiding the traveller. */}
+  {Array.from({length:24},(_,i)=>{const u=.035+i*.039,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <Fern key={i} position={[p.x+side.x*sign*1.12,.0,p.z+side.z*sign*1.12]} scale={.48+(i%4)*.09}/>;})}
+
   {/* Small trail-edge stones make the route read as a footpath rather than a tube. */}
   {Array.from({length:34},(_,i)=>{const u=.035+i*.027,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <mesh key={i} position={[p.x+side.x*sign*.63,p.y+.045,p.z+side.z*sign*.63]} rotation={[.08,i*.7,.12]} scale={[.15+(i%3)*.035,.075,.12+(i%2)*.025]} castShadow><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color={i%2?"#786f5c":"#94836a"} roughness={1} flatShading/></mesh>;})}
-  <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/>
+  <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/><Cloud position={[6,3.2,-21]} scale={1.5}/>
   <Float speed={1.1} rotationIntensity={.08} floatIntensity={.16}><mesh position={[-3.4,1.9,-2]}><dodecahedronGeometry args={[.52,0]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh></Float>
   <group ref={traveller}><Traveller/></group><Hill position={[0,-.7,-24]} scale={[12,2.8,7]} color="#35443a"/>
  </group>
