@@ -45,6 +45,7 @@ export const skills = [
 export const projects = [
   {
     number: "01",
+    image: "/images/sajilo-cover.svg",
     name: "Sajilo Tayaar",
     type: "MSc Dissertation · SaaS Platform",
     summary: "A multi-tenant repair-service management platform connecting electronics shops, customers and technicians.",
@@ -55,6 +56,7 @@ export const projects = [
   },
   {
     number: "02",
+    image: "/images/gym-udaan-cover.svg",
     name: "Gym Udaan",
     type: "Mobile App · Product Contribution",
     summary: "Contributed to a React Native and Expo mobile application for a gym-management platform used by 25+ gyms.",
@@ -65,6 +67,7 @@ export const projects = [
   },
   {
     number: "03",
+    image: "/images/sitoula-cover.svg",
     name: "Sitoula Restaurant Software",
     type: "Professional Experience · 2023–2025",
     summary: "Frontend development contributions to restaurant-management software and customer-facing interfaces.",
