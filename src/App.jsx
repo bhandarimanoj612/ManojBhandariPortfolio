@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls } from "@react-three/drei";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PaperWorld } from "./components/PaperWorld";
 import { PaperStory } from "./components/PaperStory";
 
@@ -47,6 +47,47 @@ function PaperCursor() {
 
 function PortfolioLoader() {
   const [progress, setProgress] = useState(0);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+  const audioContextRef = useRef(null);
+
+  const playChime = (context, startAt = context.currentTime) => {
+    [[523.25, 0], [659.25, 0.16], [783.99, 0.32]].forEach(([frequency, offset]) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, startAt + offset);
+      gain.gain.setValueAtTime(0.0001, startAt + offset);
+      gain.gain.exponentialRampToValueAtTime(0.045, startAt + offset + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + offset + 0.75);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(startAt + offset);
+      oscillator.stop(startAt + offset + 0.8);
+    });
+  };
+
+  const toggleSound = async () => {
+    if (soundEnabled) {
+      setSoundEnabled(false);
+      return;
+    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    try {
+      const context = audioContextRef.current || new AudioContextClass();
+      audioContextRef.current = context;
+      await context.resume();
+      playChime(context);
+      setSoundEnabled(true);
+    } catch {
+      setSoundEnabled(false);
+    }
+  };
+
+  useEffect(() => () => {
+    audioContextRef.current?.close();
+    audioContextRef.current = null;
+  }, []);
   const [finished, setFinished] = useState(false);
   const [visible, setVisible] = useState(true);
 
@@ -92,6 +133,16 @@ function PortfolioLoader() {
         <div className="portfolio-loader-track"><span style={{ width: `${Math.max(4, progress)}%` }} /></div>
         <span className="portfolio-loader-location">SCOTLAND · UNITED KINGDOM</span>
       </div>
+      <button
+        className="portfolio-loader-sound"
+        type="button"
+        onClick={toggleSound}
+        aria-pressed={soundEnabled}
+        aria-label={soundEnabled ? "Turn intro sound off" : "Turn intro sound on"}
+      >
+        <span className={soundEnabled ? "sound-indicator is-on" : "sound-indicator"} />
+        SOUND {soundEnabled ? "ON" : "OFF"}
+      </button>
       <span className="portfolio-loader-mark">MB<span>✳</span></span>
     </motion.div>
   );
