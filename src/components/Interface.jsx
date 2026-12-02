@@ -40,12 +40,11 @@ const Section = (props) => {
   );
 };
 
-export const Interface = (props) => {
-  const { setSection } = props;
+export const Interface = () => {
   return (
     <div className="flex flex-col items-center w-screen md:left-32">
       <div className="mt-40 md:mt-0">
-        <AboutSection setSection={setSection} />
+        <AboutSection />
       </div>
 
       <SkillsSection />
@@ -84,8 +83,7 @@ const Website = () => {
   );
 };
 
-const AboutSection = (props) => {
-  const { setSection } = props;
+const AboutSection = () => {
   const motivationalQuotes = [
     "Full-stack developer focused on useful web and mobile products.",
     "Building React interfaces and Java backend services.",
@@ -103,7 +101,6 @@ const AboutSection = (props) => {
       `https://drive.google.com/file/d/1VzovtgFOG89xgrv4dOZkyh-L9pcNCJ63/view`,
       "_blank"
     );
-    setSection(3);
   };
 
   // for adding music
