@@ -20,7 +20,7 @@ function PaperCursor() {
     const move = (event) => {
       pointerX.set(event.clientX);
       pointerY.set(event.clientY);
-      setIsInteractive(Boolean(event.target?.closest?.("a, button, input, textarea, select, [role='button']")));
+      setIsInteractive(Boolean(event.target?.closest?.("a, button, input, textarea, select, [role='button'], .project-paper, .skill-tile, .paper-note, .paper-doodle")));
     };
     const down = () => setIsPressed(true);
     const up = () => setIsPressed(false);
