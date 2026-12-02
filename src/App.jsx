@@ -33,7 +33,8 @@ function PaperCursor() {
 }
 
 export default function App() {
-  return <main className="paper-app">\n    <PaperCursor/>
+  return <main className="paper-app">
+    <PaperCursor/>
     <motion.header
       className="paper-nav"
       initial={{ y: -28, opacity: 0 }}
