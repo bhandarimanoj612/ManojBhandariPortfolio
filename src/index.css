@@ -362,3 +362,31 @@
   .paper-hero-actions{flex-wrap:wrap;gap:20px}
 }
 @media(prefers-reduced-motion:reduce){.paper-cursor,.paper-cursor *{transition:none!important}}
+
+
+/* Split hero composition: introduction left, animated paper world right */
+.paper-hero{
+  padding-left:6vw;
+  padding-right:4vw;
+}
+.paper-hero .paper-chapter-inner{
+  width:min(650px,48vw);
+  max-width:650px;
+  padding:clamp(28px,3.4vw,48px);
+}
+.paper-hero h1{
+  font-size:clamp(62px,7.6vw,108px);
+}
+.paper-hero .paper-intro{
+  max-width:470px;
+}
+@media(max-width:760px){
+  .paper-hero{
+    padding-left:28px;
+    padding-right:28px;
+  }
+  .paper-hero .paper-chapter-inner{
+    width:100%;
+    max-width:100%;
+  }
+}
