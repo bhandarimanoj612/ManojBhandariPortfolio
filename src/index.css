@@ -13,3 +13,56 @@
 .paper-contact-chapter{padding-left:17vw;justify-content:flex-start}.paper-contact-chapter h2{font-size:clamp(66px,9vw,118px)}.paper-big-link{display:inline-block;margin-top:32px;color:var(--green);font-size:12px}.paper-socials{display:flex;gap:24px;margin-top:42px}.paper-socials a,.paper-copyright{font:9px var(--mono);letter-spacing:.1em;color:#a5aa9d}.paper-socials a:hover{color:var(--orange)}.paper-copyright{display:block;margin-top:58px}
 @media(max-width:760px){.paper-nav{height:68px;padding:0 20px}.paper-nav-meta{display:none}.paper-contact{padding:10px 12px;font-size:9px}.paper-scroll-progress{top:67px}.paper-chapter{min-height:720px;padding:100px 25px 70px}.paper-hero,.paper-contact-chapter{padding-left:28px}.paper-hero h1{font-size:clamp(68px,19vw,105px)}.paper-doodle{right:0;top:12%;font-size:62px}.paper-intro{font-size:13px;max-width:340px}.paper-about{padding-left:28px}.paper-note{padding:38px 28px 32px}.paper-note h2,.paper-chapter h2{font-size:44px}.paper-side-label{display:none}.paper-skills{padding-left:28px}.paper-skill-grid{grid-template-columns:1fr}.paper-skill-grid>div{padding:14px 0}.paper-work{padding:100px 20px 90px}.paper-work-heading{display:block}.paper-work-heading>p{margin-top:16px}.paper-project-grid{grid-template-columns:1fr;gap:20px}.project-paper:nth-child(even){margin-top:0}.project-paper{min-height:0;padding:21px 18px}.project-paper-top{font-size:7px}.project-paper-body{grid-template-columns:42px 1fr;gap:12px}.project-stamp{width:40px;height:40px;font-size:13px}.project-paper h3{font-size:23px}.paper-fixed-note{right:20px;bottom:20px;font-size:7px}.paper-progress{left:20px;bottom:20px;font-size:7px}.paper-chapter-index{right:12px;font-size:8px}.paper-contact-chapter h2{font-size:76px}.paper-socials{flex-wrap:wrap;gap:14px}.paper-copyright{margin-top:42px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Clearer editorial hierarchy: keep the 3D world atmospheric, not dominant. */
+.paper-scene canvas{filter:brightness(.68) saturate(.72)}
+.paper-hero .paper-chapter-inner,
+.paper-contact-chapter .paper-chapter-inner{
+  width:min(760px,100%);
+  padding:clamp(28px,4vw,48px);
+  background:linear-gradient(135deg,rgba(20,27,23,.94),rgba(27,35,30,.86));
+  border:1px solid rgba(220,230,214,.16);
+  border-left:3px solid var(--green);
+  box-shadow:0 24px 70px rgba(0,0,0,.34);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.paper-hero h1,.paper-contact-chapter h2{
+  color:#f4f2e9;
+  text-shadow:0 3px 24px rgba(0,0,0,.3);
+  line-height:.94;
+}
+.paper-hero h1 em,.paper-contact-chapter h2 em{color:#b8d0a8}
+.paper-intro{color:#d0d5ca;max-width:460px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.paper-overline{color:#f0b18b}
+.paper-skills .paper-chapter-inner{
+  width:min(850px,100%);
+  padding:clamp(26px,3.5vw,42px);
+  background:rgba(21,29,25,.88);
+  border:1px solid rgba(220,230,214,.14);
+  box-shadow:0 22px 60px rgba(0,0,0,.3);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.paper-skills h2,.paper-note h2,.paper-work-heading h2{color:#f0eee4}
+.paper-skill-grid{border-top-color:rgba(231,226,213,.26)}
+.paper-skill-grid>div{border-bottom-color:rgba(231,226,213,.22)}
+.paper-skill-grid p,.paper-note>p:not(.paper-overline){color:#d0d5ca}
+.paper-note{background:linear-gradient(145deg,#29342e,#222c27);border:1px solid rgba(220,230,214,.12)}
+.project-paper{background:linear-gradient(145deg,#2b352f,#222b26);border:1px solid rgba(220,230,214,.1)}
+.project-lead{color:#e1e4d9}
+.project-detail,.project-paper-top{color:#b9c1b5}
+.paper-tags span{background:#3a473e;color:#e0e9d8;border:1px solid rgba(184,208,168,.18)}
+.paper-chapter-index{color:rgba(231,226,213,.55)}
+.paper-hero-actions a,.paper-big-link{color:#f0eee4}
+.paper-hero-actions a:hover,.paper-big-link:hover,.paper-project-links a:hover{color:#f0b18b}
+.paper-doodle{opacity:.38}
+@media(max-width:760px){
+  .paper-scene canvas{filter:brightness(.58) saturate(.68)}
+  .paper-hero .paper-chapter-inner,.paper-contact-chapter .paper-chapter-inner{
+    width:100%;padding:28px 22px;background:rgba(20,27,23,.94)
+  }
+  .paper-skills .paper-chapter-inner{padding:26px 22px;background:rgba(21,29,25,.94)}
+  .paper-hero h1{font-size:clamp(58px,15vw,88px);line-height:.98}
+  .paper-intro{color:#d9ded3}
+}
