@@ -13,28 +13,29 @@ export const projects = [
     initials: "ST",
     accent: "#7c3aed",
     description:
-      "Repair workflows for shops, customers and technicians: bookings, estimates, tracking, invoicing and stock.",
-    stack: "React · Spring Boot · PostgreSQL",
+      "Multi-tenant repair management for shops, customers and technicians, covering bookings, estimates, repair tracking, invoicing and stock.",
+    stack: "Java · Spring Boot · React · PostgreSQL",
   },
   {
     title: "Gym Udaan",
-    category: "MOBILE APP · CONTRIBUTION",
+    category: "MOBILE APP · DEVELOPMENT CONTRIBUTION",
     url: "https://udaantechsolution.com/",
+    linkLabel: "COMPANY WEBSITE ↗",
     initials: "GU",
     accent: "#2563eb",
     description:
-      "React Native and Expo mobile application for a multi-gym management platform. Company website opens on selection.",
-    stack: "React Native · Expo · Zustand",
+      "React Native and Expo mobile app contribution for a gym-management platform supporting 25+ gyms.",
+    stack: "JavaScript · React Native · Expo · Zustand",
   },
   {
     title: "Sitoula Restaurant",
-    category: "PROFESSIONAL PRODUCT",
+    category: "PROFESSIONAL EXPERIENCE · 2023–2025",
     url: null,
     initials: "SR",
     accent: "#ea580c",
     description:
-      "Frontend development contribution to restaurant management software used by businesses in Nepal.",
-    stack: "React · React Native · TypeScript",
+      "Frontend Developer at Sitoula Tech Solution, contributing to restaurant-management software and customer-facing product interfaces.",
+    stack: "JavaScript · React · React Native · TypeScript",
   },
   {
     title: "SahajYatri",
@@ -177,7 +178,7 @@ const Project = (props) => {
           anchorY="top"
           color="#fde68a"
         >
-          OPEN PROJECT ↗
+          {project.linkLabel || "OPEN PROJECT ↗"}
         </Text>
       )}
     </group>
