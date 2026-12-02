@@ -3,7 +3,7 @@ name: Portfolio build
 on:
   push:
     branches:
-      - portfolio/immersive-rebuild
+      - portfolio/clean-codebase
   pull_request:
     branches:
       - main
