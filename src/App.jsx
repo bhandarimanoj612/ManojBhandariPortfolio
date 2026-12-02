@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ScrollControls, useProgress } from "@react-three/drei";
+import { ScrollControls } from "@react-three/drei";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { PaperWorld } from "./components/PaperWorld";
@@ -46,25 +46,22 @@ function PaperCursor() {
 
 
 function PortfolioLoader() {
-  const { active, progress } = useProgress();
-  const [minimumTimePassed, setMinimumTimePassed] = useState(false);
-  const [assetsReady, setAssetsReady] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [finished, setFinished] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setMinimumTimePassed(true), 1500);
-    return () => window.clearTimeout(timer);
+    let value = 0;
+    const timer = window.setInterval(() => {
+      value = Math.min(100, value + 4);
+      setProgress(value);
+      if (value >= 100) {
+        window.clearInterval(timer);
+        window.setTimeout(() => setFinished(true), 180);
+      }
+    }, 72);
+    return () => window.clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    if (!active && progress >= 100) setAssetsReady(true);
-  }, [active, progress]);
-
-  useEffect(() => {
-    if (!assetsReady || !minimumTimePassed) return;
-    const timer = window.setTimeout(() => setVisible(false), 350);
-    return () => window.clearTimeout(timer);
-  }, [assetsReady, minimumTimePassed]);
 
   if (!visible) return null;
 
@@ -72,8 +69,11 @@ function PortfolioLoader() {
     <motion.div
       className="portfolio-loader"
       initial={{ opacity: 1 }}
-      animate={{ opacity: assetsReady && minimumTimePassed ? 0 : 1 }}
+      animate={{ opacity: finished ? 0 : 1 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      onAnimationComplete={() => {
+        if (finished) setVisible(false);
+      }}
       aria-label="Loading Manoj Bhandari portfolio"
       role="status"
       aria-live="polite"
@@ -87,7 +87,7 @@ function PortfolioLoader() {
         </div>
         <div className="portfolio-loader-bottom">
           <span>BUILDING A LITTLE WORLD</span>
-          <span className="portfolio-loader-percent">{Math.round(progress)}%</span>
+          <span className="portfolio-loader-percent">{progress}%</span>
         </div>
         <div className="portfolio-loader-track"><span style={{ width: `${Math.max(4, progress)}%` }} /></div>
         <span className="portfolio-loader-location">SCOTLAND · UNITED KINGDOM</span>
