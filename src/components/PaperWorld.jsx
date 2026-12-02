@@ -3,7 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Float, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 
-function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0}) {
+function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0,dragRef}) {
  const forestRef=useRef();
  const [leafVariant,setLeafVariant]=useState(0);
  const leafTone=leafVariant===0?tone:leafVariant===1?"#78964c":"#a36d49";
@@ -14,7 +14,7 @@ function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0}) {
   const distance=Math.abs(scroll.offset-pathT);
   forestRef.current.visible=distance>.052;
  });
- return <group ref={forestRef} position={position} scale={scale} onClick={(e)=>{e.stopPropagation();setLeafVariant(v=>(v+1)%3)}} onPointerOver={(e)=>{e.stopPropagation();forestRef.current?.scale?.setScalar(scale*1.06)}} onPointerOut={()=>forestRef.current?.scale?.setScalar(scale)}>
+ return <group ref={forestRef} position={position} scale={scale} onClick={(e)=>{e.stopPropagation();if(dragRef?.current?.moved)return;setLeafVariant(v=>(v+1)%3)}} onPointerOver={(e)=>{e.stopPropagation();forestRef.current?.scale?.setScalar(scale*1.06)}} onPointerOut={()=>forestRef.current?.scale?.setScalar(scale)}>
  <mesh position={[0,.92,0]} castShadow><cylinderGeometry args={[.1,.18,1.85,7]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[-.28,1.45,0]} rotation={[0,0,-.48]}><cylinderGeometry args={[.045,.065,.92,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[.3,1.55,.02]} rotation={[0,0,.42]}><cylinderGeometry args={[.04,.06,.86,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
@@ -62,7 +62,7 @@ function makeTrailGeometry(curve,width=.56){
  geometry.computeVertexNormals();
  return geometry;
 }
-function Traveller(){
+function Traveller({dragRef}){
  const ref=useRef(),sash=useRef(),sashTail=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),tunic=useRef(),vest=useRef();
  const [frontView,setFrontView]=useState(false);
  const [outfitIndex,setOutfitIndex]=useState(0);
@@ -99,6 +99,7 @@ function Traveller(){
   }
  });
  const interact=()=>{
+  if(dragRef?.current?.moved)return;
   setFrontView(v=>!v);
   setOutfitIndex(v=>(v+1)%outfits.length);
   setWave(v=>!v);
@@ -184,6 +185,7 @@ function Traveller(){
 }
 export function PaperWorld(){
  const scroll=useScroll(),traveller=useRef(),mouseRig=useRef();
+ const dragRef=useRef({active:false,moved:false,lastX:0,lastY:0,x:0,y:0});
  const { size } = useThree();
  const path=useMemo(()=>new THREE.CatmullRomCurve3([new THREE.Vector3(-1.8,.15,3),new THREE.Vector3(1.7,.15,0),new THREE.Vector3(-1.4,.15,-3),new THREE.Vector3(1.8,.15,-6),new THREE.Vector3(-1.6,.15,-9),new THREE.Vector3(1.5,.15,-12),new THREE.Vector3(-1.5,.15,-15),new THREE.Vector3(0,.15,-19)]),[]);
  const trail=useMemo(()=>makeTrailGeometry(path,.56),[path]);
@@ -193,8 +195,8 @@ export function PaperWorld(){
    mouseRig.current.rotation.y += (pointer.x * 0.018 - mouseRig.current.rotation.y) * 0.012;
    mouseRig.current.rotation.x += (-pointer.y * 0.01 - mouseRig.current.rotation.x) * 0.012;
    const sceneOffset = size.width < 760 ? 1.4 : 4.15;
-   mouseRig.current.position.x += (sceneOffset + pointer.x * 0.065 - mouseRig.current.position.x) * 0.012;
-   mouseRig.current.position.y += (-0.42 + pointer.y * 0.035 - mouseRig.current.position.y) * 0.012;
+   mouseRig.current.position.x += (sceneOffset + pointer.x * 0.065 + dragRef.current.x - mouseRig.current.position.x) * 0.012;
+   mouseRig.current.position.y += (-0.42 + pointer.y * 0.035 + dragRef.current.y - mouseRig.current.position.y) * 0.012;
   }
   if(traveller.current){
    const progress=Math.min(.999,t);
@@ -209,7 +211,11 @@ export function PaperWorld(){
    traveller.current.scale.setScalar(scale);
   }
  });
- return <group ref={mouseRig} position={[size.width < 760 ? 1.4 : 4.15,-0.42,0]} scale={0.86}>
+ return <group ref={mouseRig} position={[size.width < 760 ? 1.4 : 4.15,-0.42,0]} scale={0.86}
+  onPointerDown={(e)=>{dragRef.current.active=true;dragRef.current.moved=false;dragRef.current.lastX=e.nativeEvent.clientX;dragRef.current.lastY=e.nativeEvent.clientY;e.target.setPointerCapture?.(e.pointerId);}}
+  onPointerMove={(e)=>{if(!dragRef.current.active)return;const dx=e.nativeEvent.clientX-dragRef.current.lastX,dy=e.nativeEvent.clientY-dragRef.current.lastY;if(Math.abs(dx)+Math.abs(dy)>3)dragRef.current.moved=true;if(dragRef.current.moved){dragRef.current.x+=dx*.009;dragRef.current.y-=dy*.009;}dragRef.current.lastX=e.nativeEvent.clientX;dragRef.current.lastY=e.nativeEvent.clientY;}}
+  onPointerUp={()=>{dragRef.current.active=false;}}
+  onPointerCancel={()=>{dragRef.current.active=false;}}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#284f37"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#244b36"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#31583b"/>
   {/* Layered paper-cut mountain peaks sit behind the trail, keeping the original palette. */}
@@ -228,7 +234,7 @@ export function PaperWorld(){
   </group>;})}
   {/* Lush Nepali forest stays dense at the edges, with a wide open sightline through the middle. */}
   {Array.from({length:15},(_,i)=>{const u=.035+i*.066,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
-   {[-1,1].map((sign,j)=><Tree key={sign} pathT={u} position={[p.x+side.x*sign*(4.45+(i%3)*.42),-.12,p.z+side.z*sign*(4.45+(i%3)*.42)]} scale={.72+((i+j)%3)*.12} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
+   {[-1,1].map((sign,j)=><Tree key={sign} dragRef={dragRef} pathT={u} position={[p.x+side.x*sign*(4.45+(i%3)*.42),-.12,p.z+side.z*sign*(4.45+(i%3)*.42)]} scale={.72+((i+j)%3)*.12} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
    {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?6.8:-6.8),-.12,p.z+side.z*(i%2?6.8:-6.8)]} scale={.58+(i%3)*.08}/>}
   </group>;})}
   {/* Low ferns are fewer, smaller and farther off the walking line so they don't cover the boy. */}
@@ -238,6 +244,6 @@ export function PaperWorld(){
   {Array.from({length:34},(_,i)=>{const u=.035+i*.027,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <mesh key={i} position={[p.x+side.x*sign*.63,p.y+.045,p.z+side.z*sign*.63]} rotation={[.08,i*.7,.12]} scale={[.15+(i%3)*.035,.075,.12+(i%2)*.025]} castShadow><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color={i%2?"#786f5c":"#94836a"} roughness={1} flatShading/></mesh>;})}
   <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/><Cloud position={[6,3.2,-21]} scale={1.5}/>
   <Float speed={1.1} rotationIntensity={.08} floatIntensity={.16}><mesh position={[-3.4,1.9,-2]}><dodecahedronGeometry args={[.52,0]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh></Float>
-  <group ref={traveller}><Traveller/></group><Hill position={[0,-.7,-24]} scale={[12,2.8,7]} color="#35443a"/>
+  <group ref={traveller}><Traveller dragRef={dragRef}/></group><Hill position={[0,-.7,-24]} scale={[12,2.8,7]} color="#35443a"/>
  </group>
 }
