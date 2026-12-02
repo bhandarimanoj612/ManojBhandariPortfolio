@@ -164,7 +164,11 @@ const AboutSection = (props) => {
         <br />
         MSc Information Technology with Web Development · University of the West of Scotland
         <br />
-        Based in Scotland, UK · Sitoula Tech Solution: Frontend Developer (2023–2025) · PL Multimedia: Frontend Intern (2023)
+        Based in Scotland, UK · MSc Information Technology with Web Development
+        <br />
+        Frontend Developer · Sitoula Tech Solution (2023–2025)
+        <br />
+        Frontend Developer Intern · PL Multimedia (2023)
         <br />
       </motion.p>
       <motion.button
@@ -203,14 +207,15 @@ const AboutSection = (props) => {
 
 const skills = [
   { title: "JavaScript", level: 90 },
-  { title: "TypeScript", level: 78 },
-  { title: "React / React Native", level: 86 },
-  { title: "Expo / Tailwind CSS", level: 82 },
-  { title: "Java", level: 72 },
-  { title: "Spring Boot", level: 68 },
-  { title: "REST APIs / PostgreSQL", level: 72 },
-  { title: "C# / ASP.NET Core", level: 68 },
+  { title: "Java", level: 82 },
+  { title: "React", level: 88 },
+  { title: "Spring Boot", level: 78 },
+  { title: "React Native / Expo", level: 84 },
+  { title: "TypeScript", level: 80 },
+  { title: "REST APIs / PostgreSQL", level: 76 },
+  { title: "Tailwind CSS", level: 82 },
   { title: "Zustand / React Query", level: 75 },
+  { title: "C# / ASP.NET Core", level: 68 },
   { title: "Git / GitHub", level: 82 },
 ];
 
