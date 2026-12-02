@@ -936,3 +936,48 @@
 @media(prefers-reduced-motion:reduce){
   .paper-cursor,.paper-cursor-orbit,.paper-cursor-core,.paper-cursor-star{transition:none!important}
 }
+
+/* Match hovered text accents to the custom cursor's contextual colour. */
+.paper-story a,
+.paper-story button,
+.paper-story .skill-tile,
+.paper-story .project-paper,
+.paper-story .paper-doodle,
+.paper-nav a,
+.paper-nav button{
+  transition:color .28s ease,text-shadow .28s ease,border-color .28s ease;
+}
+.paper-story a:hover,
+.paper-story button:hover,
+.paper-nav a:hover,
+.paper-nav button:hover{
+  color:#e39a70;
+  text-shadow:0 0 16px rgba(227,154,112,.16);
+}
+.paper-story .skill-tile:hover,
+.paper-story .skill-tile:hover b,
+.paper-story .skill-tile:hover p,
+.paper-story .skill-tile:hover small{
+  color:#b8d0a8;
+  text-shadow:0 0 14px rgba(184,208,168,.14);
+}
+.paper-story .project-paper:hover h3,
+.paper-story .project-paper:hover .project-lead,
+.paper-story .project-paper:hover .project-detail,
+.paper-story .project-paper:hover .paper-project-links a{
+  color:#e6ad82;
+  text-shadow:0 0 14px rgba(230,173,130,.13);
+}
+.paper-story .paper-doodle:hover{
+  color:#f0c77c;
+  text-shadow:0 0 22px rgba(240,199,124,.28);
+}
+.paper-story .paper-note:hover h2,
+.paper-story .paper-note:hover .paper-signature{
+  color:#b8d0a8;
+}
+@media(prefers-reduced-motion:reduce){
+  .paper-story a,.paper-story button,.paper-story .skill-tile,
+  .paper-story .project-paper,.paper-story .paper-doodle,
+  .paper-nav a,.paper-nav button{transition:none!important}
+}
