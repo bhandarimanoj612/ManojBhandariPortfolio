@@ -2,29 +2,42 @@ import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls } from "@react-three/drei";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { PaperWorld } from "./components/PaperWorld";
 import { PaperStory } from "./components/PaperStory";
 import "./index.css";
 
 
 function PaperCursor() {
+  const [isInteractive, setIsInteractive] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
   const pointerX = useMotionValue(-100);
   const pointerY = useMotionValue(-100);
-  const x = useSpring(pointerX, { stiffness: 190, damping: 25, mass: 0.45 });
-  const y = useSpring(pointerY, { stiffness: 190, damping: 25, mass: 0.45 });
+  const x = useSpring(pointerX, { stiffness: 85, damping: 28, mass: 0.9 });
+  const y = useSpring(pointerY, { stiffness: 85, damping: 28, mass: 0.9 });
 
   useEffect(() => {
     const move = (event) => {
       pointerX.set(event.clientX);
       pointerY.set(event.clientY);
+      setIsInteractive(Boolean(event.target?.closest?.("a, button, input, textarea, select, [role='button']")));
     };
+    const down = () => setIsPressed(true);
+    const up = () => setIsPressed(false);
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
   }, [pointerX, pointerY]);
 
   return (
-    <motion.div className="paper-cursor" style={{ x, y }} aria-hidden="true">
+    <motion.div className={`paper-cursor${isInteractive ? " is-interactive" : ""}${isPressed ? " is-pressed" : ""}`} style={{ x, y }} aria-hidden="true">
       <span className="paper-cursor-orbit" />
       <span className="paper-cursor-star">✳</span>
       <span className="paper-cursor-core" />
