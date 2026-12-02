@@ -164,7 +164,7 @@ const AboutSection = (props) => {
         <br />
         MSc Information Technology with Web Development · University of the West of Scotland
         <br />
-        Based in Scotland, UK · Previously Frontend Developer at Sitoula Tech Solution
+        Based in Scotland, UK · Sitoula Tech Solution: Frontend Developer (2023–2025) · PL Multimedia: Frontend Intern (2023)
         <br />
       </motion.p>
       <motion.button
