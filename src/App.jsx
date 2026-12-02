@@ -159,19 +159,12 @@ function AmbientSound() {
 
   useEffect(() => {
     const audio = audioRef.current;
-    const unlockAudio = (event) => {
-      if (event.target?.closest?.(".paper-sound-toggle")) return;
-      if (!playingRef.current) startTrack();
-    };
 
-    // Attempt autoplay; if the browser blocks it, the first page interaction starts it.
+    // Try autoplay once when the portfolio loads. If the browser blocks it,
+    // the visitor can start music explicitly with the sound button.
     startTrack();
-    window.addEventListener("pointerdown", unlockAudio);
-    window.addEventListener("keydown", unlockAudio);
 
     return () => {
-      window.removeEventListener("pointerdown", unlockAudio);
-      window.removeEventListener("keydown", unlockAudio);
       if (fadeTimerRef.current) window.clearInterval(fadeTimerRef.current);
       audio?.pause();
     };
