@@ -1,23 +1,52 @@
-My Protfolio
+# Manoj Bhandari — Portfolio
 
-Hello Welcome to my profolio
+A rebuilt, immersive developer portfolio using React, Three.js and React Three Fiber. The 3D environment is created procedurally in code; the interface and content are built as accessible React sections layered over the scene.
 
-My website hosted link
-https://manojbhandari.vercel.app/
+## Stack
+- React 18 + Vite
+- Three.js + React Three Fiber + Drei
+- Framer Motion
+- Lucide React
+- Responsive CSS with reduced-motion support
 
-![image](https://github.com/bhandarimanoj612/ManojBhandariPortfolio/assets/105379940/b31901b7-4b27-4c85-82f9-f6d6bc2fbd99)
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
+Create a production build:
+```bash
+npm run build
+npm run preview
+```
 
-![image](https://github.com/bhandarimanoj612/ManojBhandariPortfolio/assets/105379940/5fa596ae-5aa4-4a42-834c-6271d6e5be27)
+## Structure
+```text
+src/
+├── App.jsx
+├── main.jsx
+├── data/
+│   └── portfolio.js
+├── components/
+│   ├── layout/
+│   │   └── Navigation.jsx
+│   ├── scene/
+│   │   └── PortfolioScene.jsx
+│   └── sections/
+│       ├── HeroSection.jsx
+│       ├── AboutSection.jsx
+│       ├── ExperienceSection.jsx
+│       ├── SkillsSection.jsx
+│       ├── ProjectsSection.jsx
+│       └── ContactSection.jsx
+└── index.css
+```
 
+## Content
+Project and profile content is centralised in `src/data/portfolio.js`. Update it there rather than editing the layout components.
 
-![image](https://github.com/bhandarimanoj612/ManojBhandariPortfolio/assets/105379940/dc3a1168-9638-40f5-b9cc-97cf12131903)
+## 3D scene
+The scene uses procedural geometry, animated orbital objects, lights, fog and stars. It is intentionally code-built instead of relying on a pre-made 3D office model, so the scene can evolve alongside the portfolio.
 
-
-![image](https://github.com/bhandarimanoj612/ManojBhandariPortfolio/assets/105379940/a68d6052-3be6-423d-bddf-fa7703afaa14)
-
-
-![image](https://github.com/bhandarimanoj612/ManojBhandariPortfolio/assets/105379940/eb0cfb85-595b-4f53-bb71-4c18e92fd86e)
-
-![image](https://github.com/bhandarimanoj612/ManojBhandariPortfolio/assets/105379940/126f5c7a-2820-4def-9ba9-4460037bbbbd)
-
+Portfolio: https://manojbhandari.vercel.app/
