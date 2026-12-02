@@ -14,7 +14,7 @@ export default function App() {
     </header>
     <div className="paper-scene"><Canvas shadows dpr={[1,1.6]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
       <color attach="background" args={["#e9e0cc"]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
-      <Suspense fallback={null}><ScrollControls pages={5} damping={0.18}><PaperWorld/><PaperStory/></ScrollControls></Suspense>
+      <Suspense fallback={null}><ScrollControls pages={7} damping={0.18}><PaperWorld/><PaperStory/></ScrollControls></Suspense>
     </Canvas></div>
     <div className="paper-fixed-note">A LITTLE WORLD OF<br/>THINGS I'VE BUILT <span>↓</span></div>
     <div className="paper-progress"><span>SCROLL TO EXPLORE</span><i/></div>
