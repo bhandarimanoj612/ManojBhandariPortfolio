@@ -71,21 +71,14 @@ function ProjectsSection() {
   );
 }
 
-export function Interface({ section, setSection }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState(section);
-  useEffect(() => setActiveSection(section), [section]);
-  const navigate = (index) => { setActiveSection(index); setSection(index); setMenuOpen(false); };
+export function Interface({ setSection }) {
   return (
     <div className="interface-shell">
-      <header className="topbar">
-        <a className="brand-mark" href="#home" onClick={(event) => { event.preventDefault(); navigate(0); }}>MB<span>.</span></a>
-        <div className="topbar-meta"><span>FULL-STACK DEVELOPER</span><span>SCOTLAND, UK</span></div>
-        <button className={`menu-toggle ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation"><span /><span /></button>
-      </header>
-      {menuOpen && <motion.nav className="nav-panel" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }}><button onClick={() => navigate(0)}>01 — Home</button><button onClick={() => navigate(1)}>02 — Technology</button><button onClick={() => navigate(2)}>03 — Projects</button></motion.nav>}
-      <div className="section-rail">{["01","02","03"].map((item,index)=><button key={item} className={activeSection===index?"active":""} onClick={()=>navigate(index)}>{item}</button>)}</div>
-      <div className="html-scroll-sections"><HomeSection setSection={navigate} /><SkillsSection /><ProjectsSection /></div>
+      <div className="html-scroll-sections">
+        <HomeSection setSection={setSection} />
+        <SkillsSection />
+        <ProjectsSection />
+      </div>
     </div>
   );
 }
