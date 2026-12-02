@@ -10,7 +10,6 @@ import { useEffect } from "react";
 import { framerMotionConfig } from "../config";
 import { Avatar } from "./Avatar";
 import { Office } from "./Office";
-import { Projects } from "./Projects";
 
 export const Experience = (props) => {
   const {
@@ -186,7 +185,6 @@ export const Experience = (props) => {
           />
         </group>
       </motion.group>
-      <Projects />
     </>
   );
 };
