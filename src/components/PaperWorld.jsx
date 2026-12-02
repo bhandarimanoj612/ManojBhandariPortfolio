@@ -3,7 +3,16 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Float, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 
-function Tree({position,scale=1,tone="#286044",flowering=false}){return <group position={position} scale={scale}>
+function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0}) {
+ const forestRef=useRef();
+ const scroll=useScroll();
+ useFrame(()=>{
+  if(!forestRef.current)return;
+  // Keep a small moving clearing around the traveller so trunks never hide him.
+  const distance=Math.abs(scroll.offset-pathT);
+  forestRef.current.visible=distance>.052;
+ });
+ return <group ref={forestRef} position={position} scale={scale}>
  <mesh position={[0,.92,0]} castShadow><cylinderGeometry args={[.1,.18,1.85,7]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[-.28,1.45,0]} rotation={[0,0,-.48]}><cylinderGeometry args={[.045,.065,.92,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[.3,1.55,.02]} rotation={[0,0,.42]}><cylinderGeometry args={[.04,.06,.86,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
@@ -79,6 +88,9 @@ function Traveller(){
   if(topi.current)topi.current.color.copy(sample(t,"topi"));
  });
  return <group ref={ref} scale={1.03}>
+  {/* A muted paper sun behind the traveller gives the light kurta clear contrast in deep forest. */}
+  <mesh position={[0,.78,-.42]}><circleGeometry args={[.91,24]}/><meshBasicMaterial color="#c6a36b" transparent opacity={.2} depthWrite={false} side={THREE.DoubleSide}/></mesh>
+  <mesh position={[0,.78,-.405]}><ringGeometry args={[.91,.965,24]}/><meshBasicMaterial color="#d9bd83" transparent opacity={.3} depthWrite={false} side={THREE.DoubleSide}/></mesh>
   {/* Dark suruwal trousers and sturdy trekking shoes */}
   <group ref={leftLeg} position={[-.145,.24,0]}>
    <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color="#343d32" roughness={1}/></mesh>
@@ -154,7 +166,18 @@ export function PaperWorld(){
    mouseRig.current.position.x += (sceneOffset + pointer.x * 0.065 - mouseRig.current.position.x) * 0.012;
    mouseRig.current.position.y += (pointer.y * 0.035 - mouseRig.current.position.y) * 0.012;
   }
-  if(traveller.current){const progress=Math.min(.999,t);const p=path.getPointAt(progress);const tangent=path.getTangentAt(progress);traveller.current.position.set(p.x,p.y,p.z);traveller.current.rotation.y=Math.atan2(tangent.x,tangent.z);}
+  if(traveller.current){
+   const progress=Math.min(.999,t);
+   const p=path.getPointAt(progress);
+   const tangent=path.getTangentAt(progress);
+   traveller.current.position.set(p.x,p.y,p.z);
+   traveller.current.rotation.y=Math.atan2(tangent.x,tangent.z);
+   // Keep approximately the same screen size despite travelling away from the fixed camera.
+   const cameraDepth=THREE.MathUtils.clamp((4.6-p.y)*.333+(13-p.z)*.943,10.5,32);
+   const startDepth=(4.6-.15)*.333+(13-3)*.943;
+   const scale=THREE.MathUtils.clamp(cameraDepth/startDepth,1,2.9);
+   traveller.current.scale.setScalar(scale);
+  }
  });
  return <group ref={mouseRig} position={[size.width < 760 ? 1.15 : 3.8,0,0]}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
@@ -175,8 +198,8 @@ export function PaperWorld(){
   </group>;})}
   {/* Nepali subtropical forest: sal-like broadleaf trees and bamboo, kept clear of the trail centre. */}
   {Array.from({length:23},(_,i)=>{const u=.025+i*.041,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
-   {[-1,1].map((sign,j)=><Tree key={sign} position={[p.x+side.x*sign*(3.35+(i%4)*.48),-.12,p.z+side.z*sign*(3.35+(i%4)*.48)]} scale={.9+((i+j)%4)*.16} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
-   {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?5.35:-5.35),-.12,p.z+side.z*(i%2?5.35:-5.35)]} scale={.72+(i%3)*.1}/>}
+   {[-1,1].map((sign,j)=><Tree key={sign} pathT={u} position={[p.x+side.x*sign*(3.75+(i%4)*.48),-.12,p.z+side.z*sign*(3.75+(i%4)*.48)]} scale={.9+((i+j)%4)*.16} tone={(i+j)%2?"#286044":"#347449"} flowering={i%5===0&&j===0}/>)}
+   {i%3===0&&<Bamboo position={[p.x+side.x*(i%2?6.1:-6.1),-.12,p.z+side.z*(i%2?6.1:-6.1)]} scale={.72+(i%3)*.1}/>}
   </group>;})}
   {/* Ferns and low tropical undergrowth frame the path without hiding the traveller. */}
   {Array.from({length:18},(_,i)=>{const u=.035+i*.052,p=path.getPointAt(Math.min(.97,u)),tangent=path.getTangentAt(Math.min(.97,u)),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <Fern key={i} position={[p.x+side.x*sign*1.12,.0,p.z+side.z*sign*1.12]} scale={.48+(i%4)*.09}/>;})}
