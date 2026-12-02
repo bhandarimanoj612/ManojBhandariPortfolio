@@ -126,11 +126,11 @@ export function PaperStory() {
         <div className="paper-story">
           <Chapter index={1} label="A SMALL INTRODUCTION" className="paper-hero">
             <motion.div variants={reveal}>
-              <p className="paper-overline">HELLO, I'M MANOJ</p>
+              <p className="paper-overline">FULL-STACK DEVELOPER <span>·</span> WEB &amp; MOBILE</p>
               <h1>Hi, I am<br/><em>Manoj</em><br/>Bhandari.</h1>
             </motion.div>
             <motion.p className="paper-intro" variants={reveal}>
-              I'm a full-stack developer who enjoys turning thoughtful ideas into useful web and mobile products. Come along — I'll show you what I've been making.
+              I build web and mobile applications, from clean, intuitive interfaces to the APIs and databases behind them. I enjoy solving practical problems and turning ideas into reliable products.
             </motion.p>
             <motion.div className="paper-hero-actions" variants={reveal}>
               <a href="#work">FOLLOW THE PATH <span>↓</span></a>
