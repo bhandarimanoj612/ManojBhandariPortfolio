@@ -92,17 +92,25 @@ function ProjectCard({ project, index, cardRef, isActive }) {
 export function PaperStory() {
   const scroll = useScroll();
   const progress = useRef(null);
-  const projectRefs = useRef([]);
+  const projectGallery = useRef(null);
   const [activeProject, setActiveProject] = useState(0);
 
   const moveProject = (direction) => {
     const nextIndex = (activeProject + direction + projects.length) % projects.length;
+    const gallery = projectGallery.current;
+    if (!gallery) return;
     setActiveProject(nextIndex);
-    projectRefs.current[nextIndex]?.scrollIntoView({
-      behavior: "smooth",
-      block: "center",
-      inline: "nearest"
+    gallery.scrollTo({
+      left: nextIndex * gallery.clientWidth,
+      behavior: "smooth"
     });
+  };
+
+  const syncActiveProject = () => {
+    const gallery = projectGallery.current;
+    if (!gallery) return;
+    const nextIndex = Math.round(gallery.scrollLeft / gallery.clientWidth);
+    setActiveProject(Math.max(0, Math.min(projects.length - 1, nextIndex)));
   };
 
   useFrame(() => {
@@ -166,20 +174,34 @@ export function PaperStory() {
 
           <Chapter index={4} label="SOME THINGS I'VE BUILT" className="paper-work">
             <motion.div className="paper-work-heading" variants={reveal}>
-              <button className="project-arrow project-arrow-left" type="button" onClick={() => moveProject(-1)} aria-label="Previous project">←</button>
-              <div className="project-heading-copy">
+              <div>
                 <p className="paper-overline">SELECTED WORK / 2023—2026</p>
                 <h2>Little ideas.<br/><em>Real projects.</em></h2>
-                <span className="project-count">{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
               </div>
-              <button className="project-arrow project-arrow-right" type="button" onClick={() => moveProject(1)} aria-label="Next project">→</button>
               <p>Academic experiments, professional contributions and products built to solve real problems.</p>
             </motion.div>
-            <motion.div className="paper-project-grid" variants={stagger}>
-              {projects.map((project, index) => (
-                <ProjectCard key={project.name} project={project} index={index} cardRef={(element) => { projectRefs.current[index] = element; }} isActive={activeProject === index}/>
-              ))}
-            </motion.div>
+            <div className="project-gallery-shell">
+              <button className="project-gallery-arrow" type="button" onClick={() => moveProject(-1)} aria-label="Previous project">←</button>
+              <motion.div
+                className="paper-project-grid"
+                variants={stagger}
+                ref={projectGallery}
+                onScroll={syncActiveProject}
+              >
+                {projects.map((project, index) => (
+                  <ProjectCard
+                    key={project.name}
+                    project={project}
+                    index={index}
+                    isActive={activeProject === index}
+                  />
+                ))}
+              </motion.div>
+              <button className="project-gallery-arrow" type="button" onClick={() => moveProject(1)} aria-label="Next project">→</button>
+              <div className="project-gallery-count">
+                {String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}
+              </div>
+            </div>
           </Chapter>
 
           <Chapter index={5} label="THE NEXT CHAPTER" className="paper-contact-chapter">
