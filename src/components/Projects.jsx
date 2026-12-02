@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 export const projects = [
   {
     title: "Sajilo Tayaar",
-    category: "MSc DISSERTATION · FULL-STACK SAAS",
+    category: "MSc DISSERTATION · SAAS",
     url: null,
     initials: "ST",
     accent: "#7c3aed",
@@ -18,7 +18,7 @@ export const projects = [
   },
   {
     title: "Gym Udaan",
-    category: "MOBILE APP · DEVELOPMENT CONTRIBUTION",
+    category: "MOBILE APP · CONTRIBUTION",
     url: "https://udaantechsolution.com/",
     linkLabel: "COMPANY WEBSITE ↗",
     initials: "GU",
@@ -29,7 +29,7 @@ export const projects = [
   },
   {
     title: "Sitoula Restaurant",
-    category: "PROFESSIONAL EXPERIENCE · 2023–2025",
+    category: "PROFESSIONAL · 2023–2025",
     url: null,
     initials: "SR",
     accent: "#ea580c",
