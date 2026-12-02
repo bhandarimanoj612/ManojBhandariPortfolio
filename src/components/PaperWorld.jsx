@@ -192,9 +192,9 @@ export function PaperWorld(){
   if(mouseRig.current){
    mouseRig.current.rotation.y += (pointer.x * 0.018 - mouseRig.current.rotation.y) * 0.012;
    mouseRig.current.rotation.x += (-pointer.y * 0.01 - mouseRig.current.rotation.x) * 0.012;
-   const sceneOffset = size.width < 760 ? 1.15 : 3.8;
+   const sceneOffset = size.width < 760 ? 1.4 : 4.15;
    mouseRig.current.position.x += (sceneOffset + pointer.x * 0.065 - mouseRig.current.position.x) * 0.012;
-   mouseRig.current.position.y += (pointer.y * 0.035 - mouseRig.current.position.y) * 0.012;
+   mouseRig.current.position.y += (-0.42 + pointer.y * 0.035 - mouseRig.current.position.y) * 0.012;
   }
   if(traveller.current){
    const progress=Math.min(.999,t);
@@ -209,7 +209,7 @@ export function PaperWorld(){
    traveller.current.scale.setScalar(scale);
   }
  });
- return <group ref={mouseRig} position={[size.width < 760 ? 1.15 : 3.8,0,0]}>
+ return <group ref={mouseRig} position={[size.width < 760 ? 1.4 : 4.15,-0.42,0]}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#284f37"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#244b36"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#31583b"/>
   {/* Layered paper-cut mountain peaks sit behind the trail, keeping the original palette. */}
