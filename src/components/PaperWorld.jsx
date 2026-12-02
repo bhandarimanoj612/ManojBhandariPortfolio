@@ -7,7 +7,7 @@ function Tree({position,scale=1,tone="#536d5a"}){return <group position={positio
 function Hill({position,scale,color}){return <mesh position={position} scale={scale} castShadow receiveShadow><sphereGeometry args={[1,8,6]}/><meshStandardMaterial color={color} roughness={1} flatShading/></mesh>}
 function Cloud({position,scale=1}){return <group position={position} scale={scale}>{[[0,0,0],[-.42,-.06,0],[.4,-.04,0],[.1,.2,0]].map((p,i)=><mesh key={i} position={p}><sphereGeometry args={[.38,8,6]}/><meshStandardMaterial color="#aeb8a8" roughness={1} flatShading/></mesh>)}</group>}
 function Traveller(){
- const ref=useRef(),coat=useRef(),scarf=useRef(),scarfTail=useRef(),pack=useRef(),hat=useRef(),pole=useRef();
+ const ref=useRef(),coat=useRef(),scarf=useRef(),scarfTail=useRef(),pack=useRef(),hat=useRef(),pole=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
  const scroll=useScroll();
  const stages=[
   {at:0,coat:"#657b68",scarf:"#d58a55",pack:"#9a7952",hat:"#39483d"},
@@ -23,7 +23,12 @@ function Traveller(){
   return new THREE.Color(a[key]).lerp(new THREE.Color(b[key]),k);
  };
  useFrame(({clock})=>{
-  if(ref.current)ref.current.rotation.z=Math.sin(clock.elapsedTime*1.5)*.022;
+  if(ref.current)ref.current.rotation.z=Math.sin(clock.elapsedTime*7)*.018;
+  const gait=Math.sin(clock.elapsedTime*7.5);
+  if(leftLeg.current)leftLeg.current.rotation.x=gait*.32;
+  if(rightLeg.current)rightLeg.current.rotation.x=-gait*.32;
+  if(leftArm.current)leftArm.current.rotation.x=-gait*.2;
+  if(rightArm.current)rightArm.current.rotation.x=gait*.2;
   const t=scroll.offset;
   if(coat.current)coat.current.color.copy(sample(t,"coat"));
   if(scarf.current)scarf.current.color.copy(sample(t,"scarf"));
@@ -84,20 +89,15 @@ export function PaperWorld(){
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#39483d"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#303e38"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#514438"/>
   <mesh geometry={road} receiveShadow><meshStandardMaterial color="#65513d" roughness={1} flatShading/></mesh>
-  {/* Natural mountain cave: rough stone arches and boulders form a rocky passage around the winding trail. */}
-  {Array.from({length:11},(_,i)=>{const u=.345+i*.023;const p=path.getPointAt(u);const tangent=path.getTangentAt(u);return <group key={i} position={[p.x,p.y+1.02,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
-   <mesh castShadow receiveShadow><torusGeometry args={[1.16,.34,7,13,Math.PI]}/><meshStandardMaterial color={i%2?"#626c68":"#737b75"} roughness={1} flatShading/></mesh>
-   {[-1,1].map((side,j)=><group key={side} position={[side*1.05,-.42,0]}>
-    <mesh castShadow receiveShadow scale={[.42,.72,.52]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?"#59645f":"#69736c"} roughness={1} flatShading/></mesh>
-    <mesh position={[side*.08,.48,.08]} castShadow scale={[.34,.38,.42]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#7e857b" roughness={1} flatShading/></mesh>
+  {/* A curved, open-sided rock passage follows the exact bends of the trekking trail. */}
+  {Array.from({length:15},(_,i)=>{const u=.31+i*.021;const p=path.getPointAt(u);const tangent=path.getTangentAt(u);return <group key={i} position={[p.x,p.y+1.02,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
+   <mesh castShadow receiveShadow><torusGeometry args={[1.48,.38,7,14,Math.PI]}/><meshStandardMaterial color={i%2?"#626c68":"#737b75"} roughness={1} flatShading/></mesh>
+   {[-1,1].map((side,j)=><group key={side} position={[side*1.38,-.48,0]}>
+    <mesh castShadow receiveShadow scale={[.48,.82,.62]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?"#59645f":"#69736c"} roughness={1} flatShading/></mesh>
+    <mesh position={[side*.1,.54,.08]} castShadow scale={[.36,.42,.48]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#7e857b" roughness={1} flatShading/></mesh>
    </group>)}
-   {[-.72,-.25,.38,.82].map((x,j)=><mesh key={j} position={[x,1.12+(j%2)*.12,.04]} castShadow scale={[.38,.3,.42]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j%2?"#626d67":"#7b8278"} roughness={1} flatShading/></mesh>)}
+   {[-.82,-.3,.28,.78].map((x,j)=><mesh key={j} position={[x,1.36+(j%2)*.12,.04]} castShadow scale={[.42,.32,.48]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j%2?"#626d67":"#7b8278"} roughness={1} flatShading/></mesh>)}
   </group>;})}
-  {/* Dark depth at the far end makes the opening read as a passage cut through solid mountain. */}
-  <mesh position={[0,.82,-9.15]}><planeGeometry args={[2.05,1.65]}/><meshBasicMaterial color="#111915" side={THREE.DoubleSide}/></mesh>
-  <mesh position={[-1.42,.9,-8.95]} rotation={[0,0,-.12]}><boxGeometry args={[.42,2.35,6.8]}/><meshStandardMaterial color="#3c4741" roughness={1} flatShading/></mesh>
-  <mesh position={[1.42,.9,-8.95]} rotation={[0,0,.12]}><boxGeometry args={[.42,2.35,6.8]}/><meshStandardMaterial color="#3c4741" roughness={1} flatShading/></mesh>
-  <mesh position={[0,2.02,-8.95]}><boxGeometry args={[2.75,.42,6.8]}/><meshStandardMaterial color="#414b45" roughness={1} flatShading/></mesh>
   {Array.from({length:18},(_,i)=><Tree key={i} position={[Math.sin(i*2.4)*5.3,-.1,-i*1.2+2]} scale={.65+(i%3)*.18} tone={i%2?"#536d5a":"#64775d"}/>)}
   <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/>
   <Float speed={1.1} rotationIntensity={.08} floatIntensity={.16}><mesh position={[-3.4,1.9,-2]}><dodecahedronGeometry args={[.52,0]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh></Float>
