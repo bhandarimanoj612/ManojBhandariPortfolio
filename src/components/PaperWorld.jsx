@@ -19,7 +19,7 @@ export function PaperWorld(){
    mouseRig.current.position.x += (pointer.x * 0.065 - mouseRig.current.position.x) * 0.012;
    mouseRig.current.position.y += (pointer.y * 0.035 - mouseRig.current.position.y) * 0.012;
   }
-  if(traveller.current){const progress=Math.min(.999,t);const p=path.getPointAt(progress);const tangent=path.getTangentAt(progress);traveller.current.position.set(p.x,p.y,p.z);traveller.current.rotation.y=Math.atan2(tangent.x,tangent.z)+Math.PI;}
+  if(traveller.current){const progress=Math.min(.999,t);const p=path.getPointAt(progress);const tangent=path.getTangentAt(progress);traveller.current.position.set(p.x,p.y,p.z);traveller.current.rotation.y=Math.atan2(tangent.x,tangent.z);}
  });
  return <group ref={mouseRig}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
