@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { experience, profile, projects } from "../data/portfolio";
+import { experience, profile, projects, skills } from "../data/portfolio";
 
 const ease = [0.22, 1, 0.36, 1];
 function Eyebrow({ children }) { return <p className="eyebrow"><span />{children}</p>; }
@@ -32,12 +32,11 @@ function HomeSection({ setSection }) {
 
 function SkillsSection() {
   const groups = [
-    { title: "Languages", items: ["JavaScript", "Java", "TypeScript"] },
-    { title: "Frontend & Mobile", items: ["React", "React Native", "Expo", "Tailwind CSS"] },
-    { title: "Backend & Data", items: ["Spring Boot", "REST APIs", "PostgreSQL", "JWT"] },
-    { title: "Tools & State", items: ["Git", "GitHub", "Zustand", "React Query"] }
-  ];
-  return (
+    { title: "Languages", items: skills.filter((item) => ["Core language", "Language"].includes(item.group)).map((item) => item.name) },
+    { title: "Frontend & Mobile", items: skills.filter((item) => ["Web", "Mobile", "Frontend"].includes(item.group)).map((item) => item.name) },
+    { title: "Backend & Data", items: skills.filter((item) => ["Backend", "Database"].includes(item.group)).map((item) => item.name) },
+    { title: "Tools & State", items: skills.filter((item) => ["Tools", "State"].includes(item.group)).map((item) => item.name) }
+  ];  return (
     <section className="screen skills-screen">
       <motion.div className="section-content" initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.7, ease }}>
         <Eyebrow>02 / TECHNOLOGY</Eyebrow>
