@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { ScrollControls } from "@react-three/drei";
+import { ScrollControls, useProgress } from "@react-three/drei";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { PaperWorld } from "./components/PaperWorld";
@@ -44,9 +44,62 @@ function PaperCursor() {
   );
 }
 
+
+function PortfolioLoader() {
+  const { active, progress } = useProgress();
+  const [minimumTimePassed, setMinimumTimePassed] = useState(false);
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setMinimumTimePassed(true), 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!active && progress >= 100) setAssetsReady(true);
+  }, [active, progress]);
+
+  useEffect(() => {
+    if (!assetsReady || !minimumTimePassed) return;
+    const timer = window.setTimeout(() => setVisible(false), 350);
+    return () => window.clearTimeout(timer);
+  }, [assetsReady, minimumTimePassed]);
+
+  if (!visible) return null;
+
+  return (
+    <motion.div
+      className="portfolio-loader"
+      initial={{ opacity: 1 }}
+      animate={{ opacity: assetsReady && minimumTimePassed ? 0 : 1 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      aria-label="Loading Manoj Bhandari portfolio"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="portfolio-loader-inner">
+        <span className="portfolio-loader-kicker">INDEPENDENT DEVELOPER <i /> PORTFOLIO</span>
+        <div className="portfolio-loader-name" aria-label="Manoj Bhandari">
+          <svg viewBox="0 0 760 112" role="img" aria-hidden="true">
+            <text x="50%" y="79" textAnchor="middle">MANOJ BHANDARI</text>
+          </svg>
+        </div>
+        <div className="portfolio-loader-bottom">
+          <span>BUILDING A LITTLE WORLD</span>
+          <span className="portfolio-loader-percent">{Math.round(progress)}%</span>
+        </div>
+        <div className="portfolio-loader-track"><span style={{ width: `${Math.max(4, progress)}%` }} /></div>
+        <span className="portfolio-loader-location">SCOTLAND · UNITED KINGDOM</span>
+      </div>
+      <span className="portfolio-loader-mark">MB<span>✳</span></span>
+    </motion.div>
+  );
+}
+
 export default function App() {
   return <main className="paper-app">
-    <PaperCursor/>
+    <PortfolioLoader/>\n    <PaperCursor/>
     <motion.header
       className="paper-nav"
       initial={{ y: -28, opacity: 0 }}
