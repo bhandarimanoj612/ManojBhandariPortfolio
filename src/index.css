@@ -791,3 +791,52 @@
   .project-lead{font-size:11px;line-height:1.6}
   .project-detail{font-size:10px;line-height:1.55}
 }
+
+
+/* Refined name-drawing intro loader */
+.portfolio-loader{
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;
+  overflow:hidden;background:#171c1a;color:#e7e2d5;
+}
+.portfolio-loader:before,.portfolio-loader:after{
+  content:"";position:absolute;width:34vw;height:34vw;min-width:260px;min-height:260px;
+  border:1px solid rgba(184,208,168,.09);border-radius:50%;pointer-events:none;
+}
+.portfolio-loader:after{width:48vw;height:48vw;min-width:360px;min-height:360px}
+.portfolio-loader-inner{position:relative;z-index:1;width:min(760px,84vw)}
+.portfolio-loader-kicker,.portfolio-loader-bottom,.portfolio-loader-location{
+  display:flex;align-items:center;font:9px var(--mono);letter-spacing:.16em;color:#a5aa9d
+}
+.portfolio-loader-kicker{justify-content:center;gap:13px}
+.portfolio-loader-kicker i{width:4px;height:4px;border-radius:50%;background:var(--orange)}
+.portfolio-loader-name{width:100%;margin:25px 0 34px}
+.portfolio-loader-name svg{display:block;width:100%;overflow:visible}
+.portfolio-loader-name text{
+  font:600 76px var(--serif);letter-spacing:1px;fill:transparent;
+  stroke:#b8d0a8;stroke-width:1.15;stroke-dasharray:1100;stroke-dashoffset:1100;
+  paint-order:stroke;animation:loader-name-draw 2.15s cubic-bezier(.65,0,.35,1) forwards;
+}
+.portfolio-loader-bottom{justify-content:space-between;margin-bottom:12px}
+.portfolio-loader-percent{color:#e7e2d5;font-variant-numeric:tabular-nums}
+.portfolio-loader-track{height:1px;width:100%;background:rgba(231,226,213,.16);overflow:hidden}
+.portfolio-loader-track span{display:block;height:100%;background:#b8d0a8;transition:width .35s ease}
+.portfolio-loader-location{justify-content:center;margin-top:26px;font-size:8px;letter-spacing:.2em;color:#778378}
+.portfolio-loader-mark{position:absolute;right:5vw;bottom:4vh;font:700 19px var(--serif);letter-spacing:-.08em;color:#e7e2d5}
+.portfolio-loader-mark span{margin-left:3px;color:var(--orange);font-size:12px;vertical-align:top}
+@keyframes loader-name-draw{
+  0%{stroke-dashoffset:1100;fill:transparent}
+  72%{stroke-dashoffset:0;fill:transparent}
+  100%{stroke-dashoffset:0;fill:#e7e2d5;stroke:rgba(184,208,168,0);fill-opacity:1}
+}
+@media(max-width:600px){
+  .portfolio-loader-inner{width:86vw}
+  .portfolio-loader-name{margin:22px 0 30px}
+  .portfolio-loader-name text{font-size:70px}
+  .portfolio-loader-kicker{font-size:7px;letter-spacing:.12em}
+  .portfolio-loader-bottom{font-size:8px;letter-spacing:.1em}
+  .portfolio-loader-location{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-loader-name text{animation:none;stroke-dashoffset:0;fill:#e7e2d5;stroke:rgba(184,208,168,.35)}
+  .portfolio-loader-track span{transition:none}
+}
