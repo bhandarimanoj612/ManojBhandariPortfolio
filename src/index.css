@@ -439,3 +439,105 @@
   .paper-note{background:rgba(38,49,43,.84)!important}
   .project-paper{background:rgba(36,46,40,.88)!important}
 }
+
+
+/* Compact projects chapter so the heading and selected project fit together. */
+.paper-work{
+  height:100vh;
+  min-height:0;
+  padding:96px 8vw 48px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+}
+.paper-work .paper-chapter-inner{
+  width:min(1080px,100%);
+  max-width:1080px;
+}
+.paper-work-heading{
+  margin-bottom:12px;
+  gap:24px;
+}
+.paper-work-heading h2{
+  font-size:clamp(38px,4.2vw,58px);
+  line-height:.98;
+}
+.paper-work-heading>p{
+  max-width:260px;
+  margin:0 0 4px;
+  font-size:11px;
+  line-height:1.6;
+}
+.project-gallery-shell{
+  grid-template-columns:38px minmax(0,1fr) 38px;
+  gap:12px;
+}
+.paper-project-grid{
+  padding:8px 4px 12px;
+}
+.paper-project-grid>.project-paper{
+  padding:17px 20px 18px;
+}
+.project-image-wrap{
+  aspect-ratio:16/7;
+  max-height:155px;
+  margin:-17px -20px 14px;
+  width:calc(100% + 40px);
+}
+.project-paper-top{
+  padding-bottom:9px;
+  font-size:7px;
+}
+.project-paper-body{
+  grid-template-columns:44px minmax(0,1fr);
+  gap:12px;
+  padding-top:13px;
+}
+.project-stamp{
+  width:40px;
+  height:40px;
+  font-size:13px;
+}
+.project-paper h3{
+  font-size:23px;
+  margin-bottom:7px;
+}
+.project-lead{font-size:11px;line-height:1.5}
+.project-detail{font-size:10px;line-height:1.45;margin:5px 0}
+.paper-tags{gap:5px;margin-top:8px}
+.paper-tags span{padding:4px 6px;font-size:7px}
+.paper-project-links{gap:10px;margin-top:10px}
+.paper-project-links a{font-size:8px}
+.project-gallery-count{margin-top:0}
+@media(max-width:760px){
+  .paper-work{
+    height:100vh;
+    min-height:680px;
+    padding:84px 18px 48px;
+    align-items:center;
+  }
+  .paper-work-heading{margin-bottom:10px}
+  .paper-work-heading h2{font-size:40px}
+  .paper-work-heading>p{font-size:10px;line-height:1.5;margin-top:8px}
+  .project-gallery-shell{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px}
+  .project-gallery-arrow{width:30px;height:30px;font-size:18px}
+  .paper-project-grid{padding:7px 3px 10px}
+  .paper-project-grid>.project-paper{padding:14px 14px 15px}
+  .project-image-wrap{
+    aspect-ratio:16/7;
+    max-height:112px;
+    margin:-14px -14px 11px;
+    width:calc(100% + 28px);
+  }
+  .project-paper-body{grid-template-columns:34px minmax(0,1fr);gap:9px;padding-top:10px}
+  .project-stamp{width:32px;height:32px;font-size:11px}
+  .project-paper h3{font-size:19px}
+  .project-lead{font-size:10px}
+  .project-detail{font-size:9px}
+}
+@media(max-height:720px) and (min-width:761px){
+  .paper-work{padding-top:86px;padding-bottom:34px}
+  .paper-work-heading h2{font-size:38px}
+  .project-image-wrap{max-height:112px}
+  .project-paper-detail{font-size:9px}
+}
