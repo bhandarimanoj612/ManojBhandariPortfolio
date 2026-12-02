@@ -1,22 +1,41 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls } from "@react-three/drei";
+import { motion } from "framer-motion";
 import { PaperWorld } from "./components/PaperWorld";
 import { PaperStory } from "./components/PaperStory";
 import "./index.css";
 
 export default function App() {
   return <main className="paper-app">
-    <header className="paper-nav">
-      <a className="paper-logo" href="#home">MB<span>✳</span></a>
+    <motion.header
+      className="paper-nav"
+      initial={{ y: -28, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <motion.a className="paper-logo" href="#home" whileHover={{ scale: 1.08, rotate: -3 }} whileTap={{ scale: 0.95 }}>
+        MB<span>✳</span>
+      </motion.a>
       <div className="paper-nav-meta"><span>INDEPENDENT DEVELOPER</span><i/><span>SCOTLAND · UK</span></div>
-      <a className="paper-contact" href="mailto:bhandarimanoj612@gmail.com">LET'S TALK <span>↗</span></a>
-    </header>
+      <motion.a
+        className="paper-contact"
+        href="mailto:bhandarimanoj612@gmail.com"
+        whileHover={{ y: -3, borderColor: "rgba(231,226,213,.8)" }}
+        whileTap={{ scale: 0.96 }}
+      >
+        LET'S TALK <span>↗</span>
+      </motion.a>
+    </motion.header>
     <div className="paper-scene"><Canvas shadows dpr={[1,1.6]} camera={{position:[0,4.6,13],fov:38}} gl={{antialias:true,alpha:false}}>
       <color attach="background" args={["#171c1a"]}/><ambientLight intensity={1.5}/><directionalLight castShadow position={[-5,9,7]} intensity={2.2} shadow-mapSize={[2048,2048]}/>
       <Suspense fallback={null}><ScrollControls pages={7} damping={0.18}><PaperWorld/><PaperStory/></ScrollControls></Suspense>
     </Canvas></div>
-    <div className="paper-fixed-note">A LITTLE WORLD OF<br/>THINGS I'VE BUILT <span>↓</span></div>
-    <div className="paper-progress"><span>SCROLL TO EXPLORE</span><i/></div>
+    <motion.div className="paper-fixed-note" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1, duration: 0.8 }}>
+      A LITTLE WORLD OF<br/>THINGS I'VE BUILT <span>↓</span>
+    </motion.div>
+    <motion.div className="paper-progress" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1, duration: 0.7 }}>
+      <span>SCROLL TO EXPLORE</span><i/>
+    </motion.div>
   </main>;
 }
