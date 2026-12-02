@@ -11,8 +11,17 @@ export function PaperWorld(){
  const scroll=useScroll(),traveller=useRef(),mouseRig=useRef();
  const path=useMemo(()=>new THREE.CatmullRomCurve3([new THREE.Vector3(-1.8,.15,3),new THREE.Vector3(1.7,.15,0),new THREE.Vector3(-1.4,.15,-3),new THREE.Vector3(1.8,.15,-6),new THREE.Vector3(-1.6,.15,-9),new THREE.Vector3(1.5,.15,-12),new THREE.Vector3(-1.5,.15,-15),new THREE.Vector3(0,.15,-19)]),[]);
  const road=useMemo(()=>new THREE.TubeGeometry(path,180,.72,8,false),[path]);
- useFrame(({pointer})=>{\n  const t=scroll.offset;\n  if(mouseRig.current){\n   mouseRig.current.rotation.y += (pointer.x * 0.035 - mouseRig.current.rotation.y) * 0.035;\n   mouseRig.current.rotation.x += (-pointer.y * 0.018 - mouseRig.current.rotation.x) * 0.035;\n   mouseRig.current.position.x += (pointer.x * 0.12 - mouseRig.current.position.x) * 0.035;\n   mouseRig.current.position.y += (pointer.y * 0.07 - mouseRig.current.position.y) * 0.035;\n  }\n  if(traveller.current){const p=path.getPointAt(Math.min(.999,t));traveller.current.position.set(p.x,p.y,p.z);traveller.current.rotation.y=Math.sin(t*Math.PI*8)*.12;}\n });
- return <group>
+ useFrame(({pointer})=>{
+  const t=scroll.offset;
+  if(mouseRig.current){
+   mouseRig.current.rotation.y += (pointer.x * 0.035 - mouseRig.current.rotation.y) * 0.035;
+   mouseRig.current.rotation.x += (-pointer.y * 0.018 - mouseRig.current.rotation.x) * 0.035;
+   mouseRig.current.position.x += (pointer.x * 0.12 - mouseRig.current.position.x) * 0.035;
+   mouseRig.current.position.y += (pointer.y * 0.07 - mouseRig.current.position.y) * 0.035;
+  }
+  if(traveller.current){const p=path.getPointAt(Math.min(.999,t));traveller.current.position.set(p.x,p.y,p.z);traveller.current.rotation.y=Math.sin(t*Math.PI*8)*.12;}
+ });
+ return <group ref={mouseRig}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#39483d"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#303e38"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#514438"/>
   <mesh geometry={road} receiveShadow><meshStandardMaterial color="#65513d" roughness={1} flatShading/></mesh>
