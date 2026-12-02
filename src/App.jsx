@@ -1,13 +1,39 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls } from "@react-three/drei";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect } from "react";
 import { PaperWorld } from "./components/PaperWorld";
 import { PaperStory } from "./components/PaperStory";
 import "./index.css";
 
+
+function PaperCursor() {
+  const pointerX = useMotionValue(-100);
+  const pointerY = useMotionValue(-100);
+  const x = useSpring(pointerX, { stiffness: 190, damping: 25, mass: 0.45 });
+  const y = useSpring(pointerY, { stiffness: 190, damping: 25, mass: 0.45 });
+
+  useEffect(() => {
+    const move = (event) => {
+      pointerX.set(event.clientX);
+      pointerY.set(event.clientY);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
+  }, [pointerX, pointerY]);
+
+  return (
+    <motion.div className="paper-cursor" style={{ x, y }} aria-hidden="true">
+      <span className="paper-cursor-orbit" />
+      <span className="paper-cursor-star">✳</span>
+      <span className="paper-cursor-core" />
+    </motion.div>
+  );
+}
+
 export default function App() {
-  return <main className="paper-app">
+  return <main className="paper-app">\n    <PaperCursor/>
     <motion.header
       className="paper-nav"
       initial={{ y: -28, opacity: 0 }}
