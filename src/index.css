@@ -541,3 +541,173 @@
   .project-image-wrap{max-height:112px}
   .project-paper-detail{font-size:9px}
 }
+
+
+/* Responsive layout pass: restore comfortable project sizing and adapt every chapter. */
+.paper-work{
+  height:100vh;
+  min-height:680px;
+  padding:112px 8vw 72px;
+  display:flex;
+  align-items:center;
+  overflow:visible;
+}
+.paper-work .paper-chapter-inner{width:min(1080px,100%);max-width:1080px}
+.paper-work-heading{gap:clamp(22px,4vw,48px);margin-bottom:24px}
+.paper-work-heading h2{font-size:clamp(46px,5.3vw,70px);line-height:.98}
+.paper-work-heading>p{font-size:12px;line-height:1.7}
+.project-gallery-shell{grid-template-columns:44px minmax(0,1fr) 44px;gap:14px}
+.paper-project-grid{padding:12px 5px 18px}
+.paper-project-grid>.project-paper{padding:22px 24px 22px}
+.project-image-wrap{aspect-ratio:16/8;max-height:190px;margin:-22px -24px 18px;width:calc(100% + 48px)}
+.project-paper-body{grid-template-columns:48px minmax(0,1fr);gap:15px;padding-top:16px}
+.project-stamp{width:44px;height:44px}
+.project-paper h3{font-size:clamp(22px,2.2vw,29px)}
+.project-lead{font-size:12px;line-height:1.65}
+.project-detail{font-size:11px;line-height:1.65}
+.paper-tags{gap:6px;margin-top:12px}
+.paper-tags span{font-size:8px;padding:5px 7px}
+.paper-project-links{gap:12px;margin-top:14px}
+.paper-project-links a{font-size:9px}
+
+/* Tablet and compact laptop */
+@media (max-width: 1024px){
+  .paper-nav{height:74px;padding:0 4vw}
+  .paper-chapter{padding-left:7vw;padding-right:7vw}
+  .paper-hero{padding-left:5vw;padding-right:4vw}
+  .paper-hero .paper-chapter-inner{width:min(590px,58vw);padding:clamp(25px,3vw,38px)}
+  .paper-hero h1{font-size:clamp(58px,8vw,88px)}
+  .paper-about,.paper-skills,.paper-contact-chapter{padding-left:8vw}
+  .paper-note{max-width:620px;padding:42px 44px 36px}
+  .paper-skills .paper-chapter-inner{width:100%}
+  .paper-skill-grid{gap:10px}
+  .paper-skill-grid .skill-tile{gap:10px;padding:13px}
+  .paper-work{padding-left:5vw;padding-right:5vw}
+  .paper-work-heading h2{font-size:clamp(44px,5.4vw,60px)}
+  .paper-project-grid>.project-paper{padding:19px 20px}
+  .project-image-wrap{margin:-19px -20px 16px;width:calc(100% + 40px)}
+  .paper-fixed-note{right:3vw}
+  .paper-progress{left:3vw}
+}
+
+/* Phones: sections grow when content needs more room instead of clipping. */
+@media (max-width: 760px){
+  html,body,#root,.paper-app{width:100%;min-width:0}
+  .paper-app{height:100svh;height:100dvh}
+  .paper-nav{height:64px;padding:0 18px}
+  .paper-logo{font-size:24px}
+  .paper-nav-meta{display:none}
+  .paper-contact{padding:9px 12px;font-size:9px}
+  .paper-scroll-progress{top:63px}
+  .paper-story{width:100%;overflow:visible}
+  .paper-chapter{
+    width:100%;
+    height:auto;
+    min-height:100svh;
+    min-height:100dvh;
+    padding:92px 20px 76px;
+    align-items:center;
+  }
+  .paper-chapter-inner{width:100%;max-width:100%}
+  .paper-kicker{font-size:9px;margin-bottom:22px}
+  .paper-chapter-index{right:8px;top:50%;font-size:8px}
+  .paper-hero,.paper-contact-chapter{padding-left:20px;padding-right:20px;justify-content:center}
+  .paper-hero .paper-chapter-inner,
+  .paper-contact-chapter .paper-chapter-inner{
+    width:100%;max-width:100%;padding:26px 22px
+  }
+  .paper-hero .paper-overline{font-size:8px;letter-spacing:.12em;flex-wrap:wrap}
+  .paper-hero h1{font-size:clamp(54px,14vw,82px);line-height:.96}
+  .paper-hero .paper-intro{max-width:100%;font-size:13px;line-height:1.72;margin-top:20px}
+  .paper-hero-actions{gap:18px 22px;margin-top:24px;flex-wrap:wrap}
+  .paper-hero-actions a{font-size:9px}
+  .paper-doodle{right:5%;top:4%;font-size:54px}
+  .paper-about{padding-left:22px;padding-right:22px}
+  .paper-note{width:100%;max-width:100%;padding:36px 26px 30px;transform:rotate(-.6deg)}
+  .paper-note h2,.paper-chapter h2{font-size:clamp(36px,9vw,48px);line-height:1.02}
+  .paper-note>p:not(.paper-overline){font-size:13px;line-height:1.75}
+  .paper-signature{font-size:21px;margin-top:20px}
+  .paper-side-label{display:none}
+  .paper-skills{padding-left:18px;padding-right:18px}
+  .paper-skills .paper-chapter-inner{width:100%;padding:24px 18px}
+  .paper-skills h2{font-size:clamp(36px,9vw,48px);margin-bottom:24px}
+  .paper-skill-grid{grid-template-columns:1fr;gap:9px}
+  .paper-skill-grid .skill-tile{min-height:66px;padding:12px;gap:11px}
+  .paper-skill-grid .skill-tile b{font-size:13px}
+  .paper-skill-grid .skill-tile p{font-size:9px}
+  .paper-skill-grid .skill-tile>small{font-size:7px}
+  .paper-work{
+    height:auto;min-height:100svh;min-height:100dvh;
+    padding:88px 18px 72px;display:flex;align-items:center;overflow:visible
+  }
+  .paper-work .paper-chapter-inner{width:100%;max-width:100%}
+  .paper-work-heading{display:block;margin-bottom:17px}
+  .paper-work-heading h2{font-size:clamp(40px,10vw,54px)}
+  .paper-work-heading>p{max-width:100%;font-size:11px;line-height:1.6;margin:10px 0 0}
+  .project-gallery-shell{grid-template-columns:30px minmax(0,1fr) 30px;gap:6px}
+  .project-gallery-arrow{width:30px;height:30px;font-size:18px}
+  .paper-project-grid{padding:9px 4px 14px}
+  .paper-project-grid>.project-paper{flex-basis:100%;padding:16px 15px}
+  .project-paper:nth-child(even){margin-top:0}
+  .project-image-wrap{aspect-ratio:16/8;max-height:140px;margin:-16px -15px 13px;width:calc(100% + 30px)}
+  .project-paper-top{font-size:7px;padding-bottom:9px}
+  .project-paper-body{grid-template-columns:34px minmax(0,1fr);gap:9px;padding-top:11px}
+  .project-stamp{width:32px;height:32px;font-size:11px}
+  .project-stamp small{font-size:5px}
+  .project-paper h3{font-size:20px;margin-bottom:7px}
+  .project-lead{font-size:10px;line-height:1.55}
+  .project-detail{font-size:9px;line-height:1.5}
+  .paper-tags{gap:5px;margin-top:9px}
+  .paper-tags span{font-size:7px;padding:4px 6px}
+  .paper-project-links{gap:9px;margin-top:11px}
+  .paper-project-links a{font-size:8px}
+  .project-gallery-count{font-size:8px}
+  .paper-contact-chapter h2{font-size:clamp(58px,15vw,82px)}
+  .paper-contact-chapter .paper-intro{font-size:13px;max-width:100%}
+  .paper-big-link{font-size:10px;margin-top:25px}
+  .paper-socials{flex-wrap:wrap;gap:12px 18px;margin-top:30px}
+  .paper-socials a{font-size:8px}
+  .paper-copyright{font-size:7px;margin-top:38px}
+  .paper-fixed-note{right:14px;bottom:14px;font-size:7px;line-height:1.5}
+  .paper-progress{left:14px;bottom:14px;gap:8px;font-size:7px}
+  .paper-progress i{width:24px}
+}
+
+/* Very narrow phones */
+@media (max-width: 380px){
+  .paper-nav{padding:0 13px}
+  .paper-chapter{padding-left:14px;padding-right:14px}
+  .paper-hero,.paper-contact-chapter{padding-left:14px;padding-right:14px}
+  .paper-hero .paper-chapter-inner,.paper-contact-chapter .paper-chapter-inner{padding:22px 17px}
+  .paper-hero h1{font-size:clamp(48px,13.5vw,58px)}
+  .paper-hero .paper-overline{font-size:7px}
+  .paper-work{padding-left:12px;padding-right:12px}
+  .project-gallery-shell{grid-template-columns:26px minmax(0,1fr) 26px;gap:4px}
+  .project-gallery-arrow{width:26px;height:26px}
+  .paper-project-grid>.project-paper{padding:14px 12px}
+  .project-image-wrap{margin:-14px -12px 11px;width:calc(100% + 24px)}
+  .paper-skills .paper-chapter-inner{padding:20px 14px}
+  .paper-skill-grid .skill-tile>small{max-width:70px}
+}
+
+/* Landscape phones and short laptop windows */
+@media (max-height: 650px) and (min-width: 761px){
+  .paper-chapter{min-height:620px;padding-top:90px;padding-bottom:45px}
+  .paper-hero .paper-chapter-inner{padding:22px 28px}
+  .paper-hero h1{font-size:clamp(54px,6vw,76px)}
+  .paper-intro{font-size:12px;margin-top:16px}
+  .paper-hero-actions{margin-top:18px}
+  .paper-work{min-height:620px;padding-top:88px;padding-bottom:38px}
+  .paper-work-heading{margin-bottom:14px}
+  .paper-work-heading h2{font-size:42px}
+  .project-image-wrap{max-height:125px}
+  .paper-note{padding:32px 40px}
+  .paper-socials{margin-top:24px}
+  .paper-copyright{margin-top:28px}
+}
+
+/* Touch devices use comfortable targets and never show the custom cursor. */
+@media (hover:none), (pointer:coarse){
+  .paper-cursor{display:none!important}
+  .project-gallery-arrow{min-width:36px;min-height:36px}
+}
