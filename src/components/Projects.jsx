@@ -141,7 +141,7 @@ const Project = (props) => {
         anchorY="top"
         color="#f3d9ff"
       >
-        {project.category || project.stack}
+        {project.category || "PERSONAL PROJECT"}
       </Text>
 
       {project.stack && (
