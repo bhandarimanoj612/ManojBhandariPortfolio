@@ -14,10 +14,10 @@ export function PaperWorld(){
  useFrame(({pointer})=>{
   const t=scroll.offset;
   if(mouseRig.current){
-   mouseRig.current.rotation.y += (pointer.x * 0.035 - mouseRig.current.rotation.y) * 0.035;
-   mouseRig.current.rotation.x += (-pointer.y * 0.018 - mouseRig.current.rotation.x) * 0.035;
-   mouseRig.current.position.x += (pointer.x * 0.12 - mouseRig.current.position.x) * 0.035;
-   mouseRig.current.position.y += (pointer.y * 0.07 - mouseRig.current.position.y) * 0.035;
+   mouseRig.current.rotation.y += (pointer.x * 0.018 - mouseRig.current.rotation.y) * 0.012;
+   mouseRig.current.rotation.x += (-pointer.y * 0.01 - mouseRig.current.rotation.x) * 0.012;
+   mouseRig.current.position.x += (pointer.x * 0.065 - mouseRig.current.position.x) * 0.012;
+   mouseRig.current.position.y += (pointer.y * 0.035 - mouseRig.current.position.y) * 0.012;
   }
   if(traveller.current){const p=path.getPointAt(Math.min(.999,t));traveller.current.position.set(p.x,p.y,p.z);traveller.current.rotation.y=Math.sin(t*Math.PI*8)*.12;}
  });
