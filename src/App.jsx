@@ -9,17 +9,21 @@ import { PaperStory } from "./components/PaperStory";
 
 function PaperCursor() {
   const [isInteractive, setIsInteractive] = useState(false);
+  const [cursorTone, setCursorTone] = useState("default");
   const [isPressed, setIsPressed] = useState(false);
   const pointerX = useMotionValue(-100);
   const pointerY = useMotionValue(-100);
-  const x = useSpring(pointerX, { stiffness: 85, damping: 28, mass: 0.9 });
-  const y = useSpring(pointerY, { stiffness: 85, damping: 28, mass: 0.9 });
+  // A softer spring makes the cursor follow the pointer about 20% more slowly.
+  const x = useSpring(pointerX, { stiffness: 68, damping: 34, mass: 0.9 });
+  const y = useSpring(pointerY, { stiffness: 68, damping: 34, mass: 0.9 });
 
   useEffect(() => {
     const move = (event) => {
       pointerX.set(event.clientX);
       pointerY.set(event.clientY);
-      setIsInteractive(Boolean(event.target?.closest?.("a, button, input, textarea, select, [role='button'], .project-paper, .skill-tile, .paper-note, .paper-doodle")));
+      const target = event.target?.closest?.("a, button, input, textarea, select, [role='button'], .project-paper, .skill-tile, .paper-note, .paper-doodle, .project-gallery-arrow");
+      setIsInteractive(Boolean(target));
+      setCursorTone(target?.closest?.(".skill-tile") ? "skill" : target?.closest?.(".project-paper") ? "project" : target?.closest?.(".paper-doodle") ? "playful" : target ? "action" : "default");
     };
     const down = () => setIsPressed(true);
     const up = () => setIsPressed(false);
@@ -36,7 +40,7 @@ function PaperCursor() {
   }, [pointerX, pointerY]);
 
   return (
-    <motion.div className={`paper-cursor${isInteractive ? " is-interactive" : ""}${isPressed ? " is-pressed" : ""}`} style={{ x, y }} aria-hidden="true">
+    <motion.div className={`paper-cursor tone-${cursorTone}${isInteractive ? " is-interactive" : ""}${isPressed ? " is-pressed" : ""}`} style={{ x, y }} aria-hidden="true">
       <span className="paper-cursor-orbit" />
       <span className="paper-cursor-star">✳</span>
       <span className="paper-cursor-core" />
