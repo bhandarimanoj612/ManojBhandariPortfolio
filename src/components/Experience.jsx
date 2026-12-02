@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { Office } from "./Office";
 import { TechOrbit } from "./TechOrbit";
 import { ProjectGallery3D } from "./ProjectGallery3D";
+import { Avatar } from "./Avatar";
 
 export function Experience({ section }) {
   const { camera } = useThree();
@@ -42,7 +43,7 @@ export function Experience({ section }) {
       >
         <Office />
       </group>
-      <group visible={section === 1}><TechOrbit /></group>
+      <group visible={section === 1}><TechOrbit /><group position={[0, -2.25, -3.2]} scale={2.15}><Avatar animation="Greeting" wireframe={false} /></group></group>
       <group visible={section === 2}><ProjectGallery3D /></group>
       <Float speed={0.45} rotationIntensity={0.05} floatIntensity={0.08}>
         <mesh position={[0, -4.4, -3]}>
