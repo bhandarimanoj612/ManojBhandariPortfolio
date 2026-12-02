@@ -65,18 +65,14 @@ function makeTrailGeometry(curve,width=.56){
 function Traveller({dragRef}){
  const ref=useRef(),sash=useRef(),sashTail=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),tunic=useRef(),vest=useRef();
  const [frontView,setFrontView]=useState(false);
- const [outfitIndex,setOutfitIndex]=useState(0);
+
  const [hovered,setHovered]=useState(false);
  const [wave,setWave]=useState(false);
- // Three dark, recognisably Newari-inspired Tapalan ensembles; no pale/white clothing.
- const outfits=[
-  {tunic:"#263f38",vest:"#242523",sash:"#9b3541",trousers:"#252b27"},
-  {tunic:"#29394b",vest:"#302521",sash:"#b46a32",trousers:"#292c32"},
-  {tunic:"#3c302b",vest:"#242523",sash:"#9b7335",trousers:"#30352c"}
- ];
+ // One fixed, full-body Newari-inspired boys ensemble: forest-green Tapalan, black bhoto, red patuka, dark suruwal and Bhadgaunle topi.
+ const outfit={tunic:"#294b3b",vest:"#211f1d",sash:"#a52f3b",trousers:"#252a27"};
  const scroll=useScroll();
  useFrame((_,delta)=>{
-  const t=scroll.offset,gait=Math.sin(t*Math.PI*2*28),outfit=outfits[outfitIndex];
+  const t=scroll.offset,gait=Math.sin(t*Math.PI*2*28);
   if(ref.current){
    ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.014;
    ref.current.position.y=Math.abs(gait)*.03 + ((hovered ? 0.055 : 0));
@@ -101,7 +97,6 @@ function Traveller({dragRef}){
  const interact=()=>{
   if(dragRef?.current?.moved)return;
   setFrontView(v=>!v);
-  setOutfitIndex(v=>(v+1)%outfits.length);
   setWave(v=>!v);
  };
  return <group ref={ref} scale={1.03} onClick={(e)=>{e.stopPropagation();interact();}} onPointerOver={(e)=>{e.stopPropagation();setHovered(true);}} onPointerOut={()=>setHovered(false)}>
@@ -111,13 +106,13 @@ function Traveller({dragRef}){
 
   {/* Traditional dark suruwal, gathered at the ankle, with leather jutti-style trekking shoes. */}
   <group ref={leftLeg} position={[-.145,.24,0]}>
-   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.095,.105,.31,8]}/><meshStandardMaterial color={outfits[outfitIndex].trousers} roughness={1}/></mesh>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.095,.105,.31,8]}/><meshStandardMaterial color={outfit.trousers} roughness={1}/></mesh>
    <mesh position={[0,-.19,.015]}><cylinderGeometry args={[.105,.112,.1,8]}/><meshStandardMaterial color="#4b4034" roughness={1}/></mesh>
    <mesh position={[0,-.255,.085]}><boxGeometry args={[.2,.14,.31]}/><meshStandardMaterial color="#493b2e" roughness={1}/></mesh>
    <mesh position={[0,-.18,.125]}><boxGeometry args={[.17,.018,.015]}/><meshStandardMaterial color="#b18a50" roughness={1}/></mesh>
   </group>
   <group ref={rightLeg} position={[.145,.24,0]}>
-   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.095,.105,.31,8]}/><meshStandardMaterial color={outfits[outfitIndex].trousers} roughness={1}/></mesh>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.095,.105,.31,8]}/><meshStandardMaterial color={outfit.trousers} roughness={1}/></mesh>
    <mesh position={[0,-.19,.015]}><cylinderGeometry args={[.105,.112,.1,8]}/><meshStandardMaterial color="#4b4034" roughness={1}/></mesh>
    <mesh position={[0,-.255,.085]}><boxGeometry args={[.2,.14,.31]}/><meshStandardMaterial color="#493b2e" roughness={1}/></mesh>
    <mesh position={[0,-.18,.125]}><boxGeometry args={[.17,.018,.015]}/><meshStandardMaterial color="#b18a50" roughness={1}/></mesh>
@@ -132,6 +127,20 @@ function Traveller({dragRef}){
   <mesh position={[-.105,.65,.292]} rotation={[0,0,-.035]}><boxGeometry args={[.2,.55,.065]}/><meshStandardMaterial ref={vest} color="#242523" roughness={1} flatShading/></mesh>
   <mesh position={[.105,.65,.292]} rotation={[0,0,.035]}><boxGeometry args={[.2,.55,.065]}/><meshStandardMaterial color="#242523" roughness={1} flatShading/></mesh>
   <mesh position={[0,.93,.285]}><boxGeometry args={[.22,.09,.07]}/><meshStandardMaterial color="#242523" roughness={1}/></mesh>
+  {/* Small chest pocket with a clear Nepal double-pennant flag badge. */}
+  <mesh position={[-.115,.79,.347]}><boxGeometry args={[.16,.17,.025]}/><meshStandardMaterial color="#29342d" roughness={1}/></mesh>
+  <mesh position={[-.115,.79,.364]}><boxGeometry args={[.17,.18,.012]}/><meshStandardMaterial color="#c19a55" roughness={1}/></mesh>
+  <mesh position={[-.115,.79,.374]}><boxGeometry args={[.145,.15,.012]}/><meshStandardMaterial color="#29342d" roughness={1}/></mesh>
+  {/* Nepal's crimson double-pennant flag, edged in blue with small white emblems. */}
+  <group position={[-.177,.745,.386]}>
+   <mesh position={[.004,.065,0]}><shapeGeometry args={[new THREE.Shape().moveTo(0,0).lineTo(.105,0).lineTo(0,.073).closePath()]}/><meshBasicMaterial color="#174b9a" side={THREE.DoubleSide}/></mesh>
+   <mesh position={[.004,.065,.002]}><shapeGeometry args={[new THREE.Shape().moveTo(.008,.008).lineTo(.092,.008).lineTo(.008,.063).closePath()]}/><meshBasicMaterial color="#dc2437" side={THREE.DoubleSide}/></mesh>
+   <mesh position={[.004,.005,0]}><shapeGeometry args={[new THREE.Shape().moveTo(0,0).lineTo(.125,0).lineTo(0,.083).closePath()]}/><meshBasicMaterial color="#174b9a" side={THREE.DoubleSide}/></mesh>
+   <mesh position={[.004,.005,.002]}><shapeGeometry args={[new THREE.Shape().moveTo(.008,.008).lineTo(.108,.008).lineTo(.008,.073).closePath()]}/><meshBasicMaterial color="#dc2437" side={THREE.DoubleSide}/></mesh>
+   <mesh position={[.025,.105,.006]}><circleGeometry args={[.012,8]}/><meshBasicMaterial color="#fff2d4"/></mesh>
+   <mesh position={[.028,.031,.006]}><circleGeometry args={[.012,8]}/><meshBasicMaterial color="#fff2d4"/></mesh>
+  </group>
+  <mesh position={[-.115,.885,.365]}><boxGeometry args={[.17,.018,.012]}/><meshStandardMaterial color="#c19a55" roughness={1}/></mesh>
   {/* Gold brocade borders and small metal closures. */}
   {[-.205,.205].map((x,i)=><mesh key={i} position={[x,.65,.333]}><boxGeometry args={[.026,.55,.014]}/><meshStandardMaterial color="#c19a55" roughness={1}/></mesh>)}
   {[.79,.68,.57,.46].map((y,i)=><mesh key={i} position={[0,y,.337]}><sphereGeometry args={[.022,7,6]}/><meshStandardMaterial color="#c39a54" metalness={.28} roughness={.5}/></mesh>)}
@@ -139,16 +148,18 @@ function Traveller({dragRef}){
 
   {/* Long matching sleeves with contrasting cuffs. */}
   <group ref={leftArm} position={[-.32,.82,0]}>
-   <mesh position={[0,-.17,0]} rotation={[0,0,-.08]}><capsuleGeometry args={[.09,.34,4,7]}/><meshStandardMaterial color={outfits[outfitIndex].tunic} roughness={1}/></mesh>
+   <mesh position={[0,-.17,0]} rotation={[0,0,-.08]}><capsuleGeometry args={[.09,.34,4,7]}/><meshStandardMaterial color={outfit.tunic} roughness={1}/></mesh>
    <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
    <mesh position={[0,-.025,.015]}><torusGeometry args={[.088,.022,5,8]}/><meshStandardMaterial color="#c19a55" roughness={1}/></mesh>
   </group>
   <group ref={rightArm} position={[.32,.82,0]}>
-   <mesh position={[0,-.17,0]} rotation={[0,0,.08]}><capsuleGeometry args={[.09,.34,4,7]}/><meshStandardMaterial color={outfits[outfitIndex].tunic} roughness={1}/></mesh>
+   <mesh position={[0,-.17,0]} rotation={[0,0,.08]}><capsuleGeometry args={[.09,.34,4,7]}/><meshStandardMaterial color={outfit.tunic} roughness={1}/></mesh>
    <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
    <mesh position={[0,-.025,.015]}><torusGeometry args={[.088,.022,5,8]}/><meshStandardMaterial color="#c19a55" roughness={1}/></mesh>
   </group>
 
+  {/* Gold embroidered hem details make the long Tapalan read as a complete traditional outfit. */}
+  {[-.24,.24].map((x,i)=><mesh key={i} position={[x,.255,.245]}><boxGeometry args={[.025,.035,.012]}/><meshStandardMaterial color="#c19a55" roughness={1}/></mesh>)}
   {/* Wide patuka wrapped around the waist, tied at the side with a long hanging end. */}
   <mesh position={[0,.37,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.32,.075,7,16]}/><meshStandardMaterial ref={sash} color="#9b3541" roughness={1} flatShading/></mesh>
   <mesh position={[.13,.36,.35]} rotation={[0,0,-.18]}><boxGeometry args={[.43,.15,.05]}/><meshStandardMaterial ref={sashTail} color="#9b3541" roughness={1}/></mesh>
