@@ -166,15 +166,13 @@ export function PaperStory() {
 
           <Chapter index={4} label="SOME THINGS I'VE BUILT" className="paper-work">
             <motion.div className="paper-work-heading" variants={reveal}>
-              <div>
+              <button className="project-arrow project-arrow-left" type="button" onClick={() => moveProject(-1)} aria-label="Previous project">←</button>
+              <div className="project-heading-copy">
                 <p className="paper-overline">SELECTED WORK / 2023—2026</p>
                 <h2>Little ideas.<br/><em>Real projects.</em></h2>
+                <span className="project-count">{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
               </div>
-              <div className="project-side-navigation" aria-label="Project navigation">
-                <span>{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
-                <button type="button" onClick={() => moveProject(-1)} aria-label="Previous project">↑</button>
-                <button type="button" onClick={() => moveProject(1)} aria-label="Next project">↓</button>
-              </div>
+              <button className="project-arrow project-arrow-right" type="button" onClick={() => moveProject(1)} aria-label="Next project">→</button>
               <p>Academic experiments, professional contributions and products built to solve real problems.</p>
             </motion.div>
             <motion.div className="paper-project-grid" variants={stagger}>
