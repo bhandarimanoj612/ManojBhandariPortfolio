@@ -181,7 +181,8 @@ export function PaperWorld(){
    traveller.current.scale.setScalar(scale);
   }
  });
- return <group ref={mouseRig} position={[size.width < 760 ? 1.4 : 4.15,-0.42,0]} scale={0.86}
+ const sceneScale = size.width < 390 ? 0.62 : size.width < 760 ? 0.7 : size.width < 1024 ? 0.78 : 0.86;
+ return <group ref={mouseRig} position={[size.width < 390 ? 0.9 : size.width < 760 ? 1.15 : size.width < 1024 ? 2.7 : 4.15,-0.42,0]} scale={sceneScale}
   onPointerDown={(e)=>{dragRef.current.active=true;dragRef.current.moved=false;dragRef.current.lastX=e.nativeEvent.clientX;dragRef.current.lastY=e.nativeEvent.clientY;e.target.setPointerCapture?.(e.pointerId);}}
   onPointerMove={(e)=>{if(!dragRef.current.active)return;const dx=e.nativeEvent.clientX-dragRef.current.lastX,dy=e.nativeEvent.clientY-dragRef.current.lastY;if(Math.abs(dx)+Math.abs(dy)>3)dragRef.current.moved=true;if(dragRef.current.moved){dragRef.current.x+=dx*.009;dragRef.current.y-=dy*.009;}dragRef.current.lastX=e.nativeEvent.clientX;dragRef.current.lastY=e.nativeEvent.clientY;}}
   onPointerUp={()=>{dragRef.current.active=false;}}
