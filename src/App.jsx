@@ -88,6 +88,12 @@ function PortfolioLoader() {
     audioContextRef.current?.close();
     audioContextRef.current = null;
   }, []);
+
+  useEffect(() => {
+    if (progress >= 100 && soundEnabled && audioContextRef.current) {
+      playChime(audioContextRef.current, audioContextRef.current.currentTime + 0.12);
+    }
+  }, [progress, soundEnabled]);
   const [finished, setFinished] = useState(false);
   const [visible, setVisible] = useState(true);
 
