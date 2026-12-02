@@ -10,7 +10,6 @@ import { useEffect } from "react";
 import { framerMotionConfig } from "../config";
 import { Avatar } from "./Avatar";
 import { Office } from "./Office";
-import { SpringBootFrame } from "./SpringBootFrame";
 import { Projects } from "./Projects";
 
 export const Experience = (props) => {
@@ -130,7 +129,6 @@ export const Experience = (props) => {
         transition={{ duration: 0.6 }}
       >
         <Office section={section} />
-        <SpringBootFrame />
       </motion.group>
 
       {/* SKILLS */}
