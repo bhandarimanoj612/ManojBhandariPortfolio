@@ -7,121 +7,171 @@ import { useEffect, useRef } from "react";
 
 export const projects = [
   {
+    title: "Sajilo Tayaar",
+    category: "FULL-STACK SAAS · MSc PROJECT",
+    url: null,
+    initials: "ST",
+    accent: "#7c3aed",
+    description:
+      "Multi-tenant repair management SaaS for shops, customers and technicians. React, Spring Boot, PostgreSQL and JWT.",
+    stack: "React · Spring Boot · PostgreSQL",
+  },
+  {
+    title: "Gym Udaan",
+    category: "MOBILE APP · CONTRIBUTION",
+    url: "https://udaantechsolution.com/",
+    initials: "GU",
+    accent: "#2563eb",
+    description:
+      "React Native and Expo mobile application for a multi-gym management platform. Company website opens on selection.",
+    stack: "React Native · Expo · Zustand",
+  },
+  {
+    title: "Sitoula Restaurant",
+    category: "PROFESSIONAL PRODUCT",
+    url: null,
+    initials: "SR",
+    accent: "#ea580c",
+    description:
+      "Frontend development contribution to restaurant management software used by businesses in Nepal.",
+    stack: "React · React Native · TypeScript",
+  },
+  {
     title: "SahajYatri",
     url: "https://github.com/bhandarimanoj612/FrontendSahajYatriUserReactNative?tab=readme-ov-file",
     image: "projects/sahajyatri.png",
-    description:
-      "A comprehensive travel app built using React Native, React, Tailwindcss and ASP.NET.",
+    description: "A travel application built with React Native and ASP.NET.",
+    stack: "React Native · ASP.NET",
   },
   {
     title: "YataiEats",
     url: "https://github.com/bhandarimanoj612/YetaiEats-Frontend-React-Native-customer",
     image: "projects/yetai.png",
-    description:
-      "A comprehensive food ordering app built using React Native, React, Tailwindcss and ASP.NET",
+    description: "A food ordering application for customers.",
+    stack: "React Native · ASP.NET",
   },
   {
     title: "Baslerium",
     url: "https://github.com/bhandarimanoj612/BisleriumWebsiteReactJS-",
     image: "projects/Baslerium.png",
-    description:
-      "User can manage blog and reaction similar to reddit.Technology Used:React ,Asp .NET",
+    description: "A community blogging platform with posts and reactions.",
+    stack: "React · ASP.NET",
   },
   {
-    title: "Rc Car",
+    title: "IoT Grass Cutter",
     url: "https://www.linkedin.com/posts/manoj-bhandari-532864276_iot-grass-cutting-car-project-activity-7070087289623699457-1wF3/",
     image: "projects/rc.png",
-    description:
-      "Grass cutting car.Technology Use: ARDUINO IDE, IOT Equipment and C.",
-  },
-  {
-    title: "Clock",
-    url: "https://github.com/bhandarimanoj612/Clock-Project",
-    image: "projects/clock.png",
-    description: "It is a clock that is made using CSS, HTML, and JavaScript.",
-  },
-  {
-    title: "RockSiccor",
-    url: "https://github.com/bhandarimanoj612/Rock-Paper-Siccor",
-    image: "projects/game.png",
-    description:
-      "It is a rock, paper, scissors game that is made using CSS, HTML, and JavaScript.",
-  },
-  {
-    title: "Calculator",
-    url: "https://github.com/bhandarimanoj612/Calculator",
-    image: "projects/calculator.png",
-    description:
-      "It is a calculator that is made using CSS, HTML, and JavaScript.",
+    description: "An IoT grass-cutting car prototype using Arduino and electronics.",
+    stack: "Arduino · C · IoT",
   },
 ];
 
 const Project = (props) => {
   const { project, highlighted } = props;
-
   const background = useRef();
   const bgOpacity = useMotionValue(0.4);
 
   useEffect(() => {
-    animate(bgOpacity, highlighted ? 0.7 : 0.4);
-  }, [highlighted]);
+    animate(bgOpacity, highlighted ? 0.78 : 0.48);
+  }, [highlighted, bgOpacity]);
 
   useFrame(() => {
-    background.current.material.opacity = bgOpacity.get();
+    if (background.current) {
+      background.current.material.opacity = bgOpacity.get();
+    }
   });
+
+  const openProject = () => {
+    if (project.url) window.open(project.url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <group {...props}>
       <mesh
         position-z={-0.001}
-        onClick={() => window.open(project.url, "_blank")}
+        onClick={openProject}
         ref={background}
       >
         <planeGeometry args={[2.2, 2]} />
         <meshBasicMaterial
-          color={
-            highlighted
-              ? "red" // Red color for highlighted projects
-              : "rgba(255, 100, 100, 0.4)" // Slightly transparent red color for non-highlighted projects
-          }
+          color={project.accent || (highlighted ? "#b91c1c" : "#7f1d1d")}
           transparent
         />
       </mesh>
-      <Image
-        scale={[2, 1.2, 1]}
-        url={project.image}
-        toneMapped={false}
-        position-y={0.3}
-      />
-      <mesh position={[-1, -0.4, 0.1]}>
+
+      {project.image ? (
+        <Image
+          scale={[2, 1.05, 1]}
+          url={project.image}
+          toneMapped={false}
+          position-y={0.42}
+          onClick={openProject}
+        />
+      ) : (
         <Text
-          maxWidth={1}
-          fontSize={0.2} // Increased font size for better readability
-          letterSpacing={-0.1} // Adjusted letter spacing for better spacing
+          position={[0, 0.42, 0.08]}
+          fontSize={0.62}
+          anchorX="center"
+          anchorY="middle"
+          color="white"
+          outlineWidth={0.012}
+          outlineColor="#160d20"
+        >
+          {project.initials}
+        </Text>
+      )}
+
+      <Text
+        position={[-1, -0.22, 0.1]}
+        maxWidth={2}
+        fontSize={0.17}
+        anchorX="left"
+        anchorY="top"
+        color="white"
+        letterSpacing={-0.02}
+      >
+        {project.title.toUpperCase()}
+      </Text>
+
+      <Text
+        position={[-1, -0.48, 0.1]}
+        maxWidth={2}
+        fontSize={0.075}
+        anchorX="left"
+        anchorY="top"
+        color="#f3d9ff"
+      >
+        {project.category || project.stack}
+      </Text>
+
+      <Text
+        position={[-1, -0.66, 0.1]}
+        maxWidth={1.95}
+        fontSize={0.082}
+        anchorX="left"
+        anchorY="top"
+        color="white"
+      >
+        {project.description}
+      </Text>
+
+      {project.url && (
+        <Text
+          position={[-1, -0.94, 0.1]}
+          maxWidth={1.95}
+          fontSize={0.07}
           anchorX="left"
           anchorY="top"
-          color={highlighted ? "white" : "rgba(255, 255, 255, 0.9)"} // Adjusted color to match futuristic theme
+          color="#fde68a"
         >
-          {project.title.toUpperCase()}
+          OPEN PROJECT ↗
         </Text>
-      </mesh>
-      <mesh position={[-1, -0.6, 0.1]}>
-        <Text
-          maxWidth={1.8}
-          fontSize={0.1} // Adjusted font size for mobile
-          letterSpacing={-0.02} // Adjusted letter spacing for better spacing
-          anchorX="left"
-          anchorY="top"
-          color={highlighted ? "white" : "rgba(255, 255, 255, 0.9)"} // Adjusted color to match futuristic theme
-        >
-          {project.description}
-        </Text>
-      </mesh>
+      )}
     </group>
   );
 };
 
-export const currentProjectAtom = atom(Math.floor(projects.length / 2));
+export const currentProjectAtom = atom(0);
 
 export const Projects = () => {
   const { viewport } = useThree();
@@ -130,7 +180,7 @@ export const Projects = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentProject((prev) => (prev + 1) % projects.length);
-    }, 3000);
+    }, 4500);
 
     return () => clearInterval(interval);
   }, [setCurrentProject]);
@@ -139,7 +189,7 @@ export const Projects = () => {
     <group position-y={-viewport.height * 2 + 1}>
       {projects.map((project, index) => (
         <motion.group
-          key={"project_" + index}
+          key={project.title}
           position={[index * 2.5, 0, -3]}
           animate={{
             x: 1 + (index - currentProject) * 2,
