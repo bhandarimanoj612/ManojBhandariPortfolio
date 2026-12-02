@@ -11,6 +11,7 @@ import { framerMotionConfig } from "../config";
 import { Avatar } from "./Avatar";
 import { Office } from "./Office";
 import { Projects } from "./Projects";
+import { SpringBootPlaque } from "./SpringBootPlaque";
 
 export const Experience = (props) => {
   const {
@@ -129,6 +130,7 @@ export const Experience = (props) => {
         transition={{ duration: 0.6 }}
       >
         <Office section={section} />
+        {section === 0 && <SpringBootPlaque />}
       </motion.group>
 
       {/* SKILLS */}
