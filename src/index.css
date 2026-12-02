@@ -896,3 +896,43 @@
   .paper-contact{padding:8px 9px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.paper-sound-bars i{animation:none!important}}
+
+
+/* Custom cursor: delayed follow and contextual hover colours. */
+.paper-cursor{
+  position:fixed;left:0;top:0;z-index:3000;
+  width:34px;height:34px;margin:-17px 0 0 -17px;
+  display:grid;place-items:center;pointer-events:none;
+  color:#b8d0a8;opacity:1;
+  transition:color .28s ease,opacity .28s ease;
+  will-change:transform;
+}
+.paper-cursor-orbit{
+  position:absolute;inset:2px;border:1px solid currentColor;border-radius:50%;
+  opacity:.7;transform:scale(.82);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),border-width .25s ease,opacity .25s ease;
+}
+.paper-cursor-core{
+  width:5px;height:5px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 12px currentColor;
+  transition:transform .28s ease,background .28s ease;
+}
+.paper-cursor-star{
+  position:absolute;font-size:10px;line-height:1;color:currentColor;
+  opacity:.72;transform:rotate(0deg) scale(.75);
+  transition:transform .35s ease,opacity .25s ease;
+}
+.paper-cursor.is-interactive{color:#e39a70}
+.paper-cursor.is-interactive .paper-cursor-orbit{transform:scale(1.28);border-width:1.5px;opacity:1}
+.paper-cursor.is-interactive .paper-cursor-core{transform:scale(1.45)}
+.paper-cursor.is-interactive .paper-cursor-star{transform:rotate(45deg) scale(1);opacity:1}
+.paper-cursor.tone-skill{color:#b8d0a8}
+.paper-cursor.tone-project{color:#e6ad82}
+.paper-cursor.tone-playful{color:#f0c77c}
+.paper-cursor.tone-action{color:#e39a70}
+.paper-cursor.is-pressed .paper-cursor-orbit{transform:scale(.72);opacity:.9}
+.paper-cursor.is-pressed .paper-cursor-core{transform:scale(1.8)}
+@media (hover:none), (pointer:coarse){.paper-cursor{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .paper-cursor,.paper-cursor-orbit,.paper-cursor-core,.paper-cursor-star{transition:none!important}
+}
