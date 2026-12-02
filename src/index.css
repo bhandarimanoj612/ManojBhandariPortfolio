@@ -791,3 +791,23 @@
   .project-lead{font-size:11px;line-height:1.6}
   .project-detail{font-size:10px;line-height:1.55}
 }
+
+
+/* Hero typewriter cursor */
+.paper-type-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.82em;
+  margin-left: 5px;
+  vertical-align: -0.04em;
+  background: currentColor;
+  animation: paper-caret-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes paper-caret-blink {
+  to { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-type-caret { animation: none; }
+}
