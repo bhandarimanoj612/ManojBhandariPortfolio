@@ -17,6 +17,7 @@ const featuredProjects = [
       "A mobile application for a gym management platform serving multiple gyms. Focused on a maintainable React Native architecture, app navigation, state management, data fetching and a consistent themed experience.",
     stack: ["React Native", "Expo", "TypeScript", "Zustand", "React Query"],
     status: "IN DEVELOPMENT",
+    website: "https://udaantechsolution.com/",
     accent: "project-accent-blue",
   },
   {
@@ -51,6 +52,16 @@ function ProjectCard({ project }) {
             <span key={technology}>{technology}</span>
           ))}
         </div>
+        {project.website && (
+          <a
+            className="featured-project-link"
+            href={project.website}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Company website <span aria-hidden="true">↗</span>
+          </a>
+        )}
       </div>
     </article>
   );
