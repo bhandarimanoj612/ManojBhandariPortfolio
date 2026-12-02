@@ -4,6 +4,7 @@ import { Scroll, ScrollControls } from "@react-three/drei";
 import { MotionConfig } from "framer-motion";
 import { Experience } from "./components/Experience";
 import { Interface } from "./components/Interface";
+import { Navigation } from "./components/Navigation";
 import { ScrollManager } from "./components/ScrollManager";
 import "./index.css";
 
@@ -16,9 +17,10 @@ export default function App() {
           <ScrollControls pages={3} damping={0.22}>
             <ScrollManager section={section} onSectionChange={setSection} />
             <Scroll><Suspense fallback={null}><Experience section={section} /></Suspense></Scroll>
-            <Scroll html><Interface section={section} setSection={setSection} /></Scroll>
+            <Scroll html><Interface setSection={setSection} /></Scroll>
           </ScrollControls>
         </Canvas>
+        <Navigation section={section} setSection={setSection} />
       </main>
     </MotionConfig>
   );
