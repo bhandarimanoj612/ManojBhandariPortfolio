@@ -14,7 +14,7 @@ function Tree({position,scale=1,tone="#286044",flowering=false,pathT=0}) {
   const distance=Math.abs(scroll.offset-pathT);
   forestRef.current.visible=distance>.052;
  });
- return <group ref={forestRef} position={position} scale={scale} onClick={(e)=>{e.stopPropagation();setLeafVariant(v=>(v+1)%3)}} onPointerOver={(e)=>{e.stopPropagation();e.object?.parent?.scale?.setScalar(scale*1.06)}} onPointerOut={()=>forestRef.current?.scale?.setScalar(scale)}>
+ return <group ref={forestRef} position={position} scale={scale} onClick={(e)=>{e.stopPropagation();setLeafVariant(v=>(v+1)%3)}} onPointerOver={(e)=>{e.stopPropagation();forestRef.current?.scale?.setScalar(scale*1.06)}} onPointerOut={()=>forestRef.current?.scale?.setScalar(scale)}>
  <mesh position={[0,.92,0]} castShadow><cylinderGeometry args={[.1,.18,1.85,7]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[-.28,1.45,0]} rotation={[0,0,-.48]}><cylinderGeometry args={[.045,.065,.92,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
  <mesh position={[.3,1.55,.02]} rotation={[0,0,.42]}><cylinderGeometry args={[.04,.06,.86,6]}/><meshStandardMaterial color="#634b37" roughness={1}/></mesh>
@@ -63,7 +63,7 @@ function makeTrailGeometry(curve,width=.56){
  return geometry;
 }
 function Traveller(){
- const ref=useRef(),sash=useRef(),sashFront=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),kurta=useRef(),trousers=useRef();
+ const ref=useRef(),sash=useRef(),sashFront=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),kurta=useRef();
  const [frontView,setFrontView]=useState(false);
  const [outfitIndex,setOutfitIndex]=useState(0);
  const outfits=[{sash:"#9b3541",topi:"#542d35",kurta:"#e2d5b9",trousers:"#343d32"},{sash:"#35684b",topi:"#a13d38",kurta:"#d7c49b",trousers:"#263a32"},{sash:"#bd8543",topi:"#315b49",kurta:"#eee4ce",trousers:"#4a3930"}];
@@ -86,7 +86,6 @@ function Traveller(){
   if(ref.current){ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.014;ref.current.position.y=Math.abs(gait)*.03;ref.current.rotation.y=THREE.MathUtils.damp(ref.current.rotation.y,frontView?Math.PI:0,5,1/60);}
   const outfit=outfits[outfitIndex];
   if(kurta.current)kurta.current.color.set(outfit.kurta);
-  if(trousers.current)trousers.current.color.set(outfit.trousers);
   if(sash.current)sash.current.color.set(outfit.sash);
   if(sashFront.current)sashFront.current.color.set(outfit.sash);
   if(topi.current)topi.current.color.set(outfit.topi);
@@ -102,7 +101,7 @@ function Traveller(){
   <mesh position={[0,.78,-.405]}><ringGeometry args={[.91,.965,24]}/><meshBasicMaterial color="#d9bd83" transparent opacity={.3} depthWrite={false} side={THREE.DoubleSide}/></mesh>
   {/* Dark suruwal trousers and sturdy trekking shoes */}
   <group ref={leftLeg} position={[-.145,.24,0]}>
-   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial ref={trousers} color="#343d32" roughness={1}/></mesh>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color={outfits[outfitIndex].trousers} roughness={1}/></mesh>
    <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
   </group>
   <group ref={rightLeg} position={[.145,.24,0]}>
