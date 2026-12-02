@@ -105,7 +105,7 @@ function Traveller(){
    <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
   </group>
   <group ref={rightLeg} position={[.145,.24,0]}>
-   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color="#343d32" roughness={1}/></mesh>
+   <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color={outfits[outfitIndex].trousers} roughness={1}/></mesh>
    <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
   </group>
 
@@ -124,7 +124,7 @@ function Traveller(){
   <group ref={leftArm} position={[-.31,.81,0]}>
    <mesh position={[0,-.16,0]} rotation={[0,0,-.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e8dfca" roughness={1}/></mesh>
    <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
-   <mesh position={[0,-.02,.015]}><torusGeometry args={[.083,.018,5,8]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
+   <mesh position={[0,-.02,.015]}><torusGeometry args={[.083,.018,5,8]}/><meshStandardMaterial color="#342d2b" roughness={1}/></mesh>
   </group>
   <group ref={rightArm} position={[.31,.81,0]}>
    <mesh position={[0,-.16,0]} rotation={[0,0,.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e8dfca" roughness={1}/></mesh>
