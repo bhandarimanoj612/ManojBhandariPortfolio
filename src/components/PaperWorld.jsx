@@ -7,7 +7,7 @@ function Tree({position,scale=1,tone="#536d5a"}){return <group position={positio
 function Hill({position,scale,color}){return <mesh position={position} scale={scale} castShadow receiveShadow><sphereGeometry args={[1,8,6]}/><meshStandardMaterial color={color} roughness={1} flatShading/></mesh>}
 function Cloud({position,scale=1}){return <group position={position} scale={scale}>{[[0,0,0],[-.42,-.06,0],[.4,-.04,0],[.1,.2,0]].map((p,i)=><mesh key={i} position={p}><sphereGeometry args={[.38,8,6]}/><meshStandardMaterial color="#aeb8a8" roughness={1} flatShading/></mesh>)}</group>}
 function Traveller(){
- const ref=useRef(),coat=useRef(),scarf=useRef(),pack=useRef(),hat=useRef(),pole=useRef();
+ const ref=useRef(),coat=useRef(),scarf=useRef(),scarfTail=useRef(),pack=useRef(),hat=useRef(),pole=useRef();
  const scroll=useScroll();
  const stages=[
   {at:0,coat:"#657b68",scarf:"#d58a55",pack:"#9a7952",hat:"#39483d"},
@@ -27,6 +27,7 @@ function Traveller(){
   const t=scroll.offset;
   if(coat.current)coat.current.color.copy(sample(t,"coat"));
   if(scarf.current)scarf.current.color.copy(sample(t,"scarf"));
+  if(scarfTail.current)scarfTail.current.color.copy(sample(t,"scarf"));
   if(pack.current)pack.current.color.copy(sample(t,"pack"));
   if(hat.current)hat.current.color.copy(sample(t,"hat"));
   if(pole.current){pole.current.visible=t>.12&&t<.94;pole.current.rotation.z=Math.sin(clock.elapsedTime*2.2)*.035;}
@@ -38,7 +39,7 @@ function Traveller(){
   <mesh position={[0,.82,0]} castShadow><sphereGeometry args={[.245,10,8]}/><meshStandardMaterial color="#f0eee3" roughness={1} flatShading/></mesh>
   {/* A long knitted scarf with a loose end that moves as he walks */}
   <mesh position={[0,.66,.015]} rotation={[0,0,-.08]} castShadow><torusGeometry args={[.255,.075,6,12]}/><meshStandardMaterial ref={scarf} color="#d58a55" roughness={1} flatShading/></mesh>
-  <mesh position={[.19,.49,.13]} rotation={[0,0,-.18]} castShadow><boxGeometry args={[.105,.38,.055]}/><meshStandardMaterial color="#d58a55" roughness={1} flatShading/></mesh>
+  <mesh position={[.19,.49,.13]} rotation={[0,0,-.18]} castShadow><boxGeometry args={[.105,.38,.055]}/><meshStandardMaterial ref={scarfTail} color="#d58a55" roughness={1} flatShading/></mesh>
   <mesh position={[0,1.18,0]} castShadow><cylinderGeometry args={[.19,.19,.12,8]}/><meshStandardMaterial color="#a66f50" roughness={1} flatShading/></mesh>
   {/* Folded hiking beanie */}
   <mesh position={[0,1.34,0]} castShadow><sphereGeometry args={[.18,8,6,0,Math.PI*2,0,Math.PI*.55]}/><meshStandardMaterial ref={hat} color="#39483d" roughness={1} flatShading/></mesh>
