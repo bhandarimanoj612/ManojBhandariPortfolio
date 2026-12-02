@@ -66,3 +66,127 @@
   .paper-hero h1{font-size:clamp(58px,15vw,88px);line-height:.98}
   .paper-intro{color:#d9ded3}
 }
+
+
+/* Framer Motion project gallery and technology tiles */
+.paper-chapter-inner{will-change:transform,opacity}
+.project-paper{
+  overflow:hidden;
+  border-radius:5px;
+  transform-origin:center center;
+  transition:border-color .25s ease,box-shadow .25s ease;
+}
+.project-paper:hover{
+  border-color:rgba(184,208,168,.42);
+  box-shadow:0 20px 48px rgba(0,0,0,.42);
+}
+.project-image-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  margin:-25px -27px 22px;
+  width:calc(100% + 54px);
+  background:#17221d;
+  border-bottom:1px solid rgba(220,230,214,.12);
+}
+.project-image-wrap img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.94;
+}
+.project-image-wrap:after{
+  content:"";
+  position:absolute;
+  inset:45% 0 0;
+  background:linear-gradient(180deg,transparent,rgba(20,27,23,.42));
+  pointer-events:none;
+}
+.project-image-index{
+  position:absolute;
+  z-index:1;
+  right:13px;
+  bottom:12px;
+  padding:7px 9px;
+  color:#f1eee4;
+  background:rgba(15,22,18,.72);
+  border:1px solid rgba(231,226,213,.2);
+  font:8px var(--mono);
+  letter-spacing:.12em;
+}
+.project-paper-top{align-items:center}
+.paper-skill-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  max-width:850px;
+  border:0;
+}
+.paper-skill-grid .skill-tile{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  min-height:82px;
+  padding:16px 18px;
+  border:1px solid rgba(231,226,213,.15);
+  border-radius:4px;
+  background:linear-gradient(135deg,rgba(43,54,47,.96),rgba(29,38,32,.92));
+}
+.skill-number{
+  display:grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border:1px solid rgba(184,208,168,.35);
+  border-radius:50%;
+  color:var(--green);
+  font:9px var(--mono);
+}
+.paper-skill-grid .skill-tile b{
+  display:block;
+  color:#f0eee4;
+  font:600 15px 'DM Sans',sans-serif;
+  letter-spacing:0;
+}
+.paper-skill-grid .skill-tile p{
+  margin:4px 0 0;
+  color:#aeb9ac;
+  font:10px var(--mono);
+}
+.paper-skill-grid .skill-tile>small{
+  margin-left:auto;
+  color:#c2cbbd;
+  font:8px var(--mono);
+  letter-spacing:.04em;
+  text-align:right;
+}
+.paper-skill-grid .skill-featured{
+  border-color:rgba(184,208,168,.42);
+  background:linear-gradient(135deg,rgba(56,76,60,.98),rgba(31,47,37,.96));
+}
+.paper-skill-grid .skill-featured .skill-number{
+  color:#18241b;
+  background:#b8d0a8;
+  border-color:#b8d0a8;
+}
+.paper-skill-grid .skill-featured b{color:#fff}
+.paper-skill-grid .skill-featured p{color:#d0ddca}
+.paper-project-grid{align-items:start}
+@media(max-width:760px){
+  .project-image-wrap{
+    margin:-21px -18px 18px;
+    width:calc(100% + 36px);
+    aspect-ratio:16/10;
+  }
+  .paper-skill-grid{grid-template-columns:1fr;gap:9px}
+  .paper-skill-grid .skill-tile{min-height:70px;padding:13px}
+  .paper-skill-grid .skill-tile b{font-size:14px}
+  .paper-work{padding-left:20px;padding-right:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .paper-chapter-inner{will-change:auto}
+  .project-paper,.project-image-wrap img{transition:none!important}
+}
