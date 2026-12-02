@@ -58,9 +58,12 @@ function Traveller(){
   <mesh position={[0,.65,-.31]} castShadow><cylinderGeometry args={[.075,.075,.42,8]}/><meshStandardMaterial color="#b8a17b" roughness={1} flatShading/></mesh>
   <mesh position={[-.19,.39,.02]} rotation={[0,0,-.18]}><boxGeometry args={[.055,.43,.07]}/><meshStandardMaterial color="#c6b99e" roughness={1}/></mesh>
   <mesh position={[.19,.39,.02]} rotation={[0,0,.18]}><boxGeometry args={[.055,.43,.07]}/><meshStandardMaterial color="#c6b99e" roughness={1}/></mesh>
-  {/* Hiking boots */}
-  <mesh position={[-.16,.04,.02]}><boxGeometry args={[.2,.13,.32]}/><meshStandardMaterial color="#9a7952" roughness={1}/></mesh>
-  <mesh position={[.16,.04,.02]}><boxGeometry args={[.2,.13,.32]}/><meshStandardMaterial color="#9a7952" roughness={1}/></mesh>
+  {/* Hinged legs and boots: the alternating swing makes each step readable. */}
+  <group ref={leftLeg} position={[-.15,.18,0]}><mesh position={[0,-.07,0]}><cylinderGeometry args={[.085,.09,.24,7]}/><meshStandardMaterial color="#596b59" roughness={1}/></mesh><mesh position={[0,-.18,.09]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#9a7952" roughness={1}/></mesh></group>
+  <group ref={rightLeg} position={[.15,.18,0]}><mesh position={[0,-.07,0]}><cylinderGeometry args={[.085,.09,.24,7]}/><meshStandardMaterial color="#596b59" roughness={1}/></mesh><mesh position={[0,-.18,.09]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#9a7952" roughness={1}/></mesh></group>
+  {/* Arms swing opposite to the legs. */}
+  <group ref={leftArm} position={[-.29,.52,0]}><mesh position={[0,-.13,0]} rotation={[0,0,-.2]}><capsuleGeometry args={[.07,.25,4,6]}/><meshStandardMaterial color="#657b68" roughness={1}/></mesh></group>
+  <group ref={rightArm} position={[.29,.52,0]}><mesh position={[0,-.13,0]} rotation={[0,0,.2]}><capsuleGeometry args={[.07,.25,4,6]}/><meshStandardMaterial color="#657b68" roughness={1}/></mesh></group>
   {/* Trekking pole becomes visible as the journey gets underway */}
   <group ref={pole} position={[.43,.36,.04]} rotation={[0,0,-.16]}>
    <mesh position={[0,-.12,0]}><cylinderGeometry args={[.018,.025,.78,6]}/><meshStandardMaterial color="#d8c7a4" roughness={1}/></mesh>
@@ -89,14 +92,13 @@ export function PaperWorld(){
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#39483d"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#303e38"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#514438"/>
   <mesh geometry={road} receiveShadow><meshStandardMaterial color="#65513d" roughness={1} flatShading/></mesh>
-  {/* A curved, open-sided rock passage follows the exact bends of the trekking trail. */}
-  {Array.from({length:15},(_,i)=>{const u=.31+i*.021;const p=path.getPointAt(u);const tangent=path.getTangentAt(u);return <group key={i} position={[p.x,p.y+1.02,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
-   <mesh castShadow receiveShadow><torusGeometry args={[1.48,.38,7,14,Math.PI]}/><meshStandardMaterial color={i%2?"#626c68":"#737b75"} roughness={1} flatShading/></mesh>
-   {[-1,1].map((side,j)=><group key={side} position={[side*1.38,-.48,0]}>
-    <mesh castShadow receiveShadow scale={[.48,.82,.62]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?"#59645f":"#69736c"} roughness={1} flatShading/></mesh>
-    <mesh position={[side*.1,.54,.08]} castShadow scale={[.36,.42,.48]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#7e857b" roughness={1} flatShading/></mesh>
+  {/* Exposed mountain trail: rock faces flank the path, with no arch, roof, or tunnel. */}
+  {Array.from({length:22},(_,i)=>{const u=.12+i*.035;const p=path.getPointAt(Math.min(.98,u));const tangent=path.getTangentAt(Math.min(.98,u));return <group key={i} position={[p.x,p.y,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
+   {[-1,1].map((side,j)=><group key={side} position={[side*(1.65+(i%3)*.12),-.08,0]}>
+    <mesh position={[0,.55,0]} castShadow receiveShadow scale={[.72+(i%2)*.16,1.05+(i%3)*.18,.82]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j?(i%2?"#56645d":"#68766b"):(i%2?"#747b70":"#626e66")} roughness={1} flatShading/></mesh>
+    <mesh position={[side*.35,1.18,-.12]} castShadow scale={[.48,.66,.58]}><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color="#85877a" roughness={1} flatShading/></mesh>
+    <mesh position={[-side*.28,.22,.38]} castShadow scale={[.42,.38,.48]}><icosahedronGeometry args={[1,0]}/><meshStandardMaterial color="#4b5b53" roughness={1} flatShading/></mesh>
    </group>)}
-   {[-.82,-.3,.28,.78].map((x,j)=><mesh key={j} position={[x,1.36+(j%2)*.12,.04]} castShadow scale={[.42,.32,.48]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={j%2?"#626d67":"#7b8278"} roughness={1} flatShading/></mesh>)}
   </group>;})}
   {Array.from({length:18},(_,i)=><Tree key={i} position={[Math.sin(i*2.4)*5.3,-.1,-i*1.2+2]} scale={.65+(i%3)*.18} tone={i%2?"#536d5a":"#64775d"}/>)}
   <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/>
