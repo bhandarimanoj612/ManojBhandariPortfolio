@@ -10,6 +10,7 @@ import { useEffect } from "react";
 import { framerMotionConfig } from "../config";
 import { Avatar } from "./Avatar";
 import { Office } from "./Office";
+import { SpringBootFrame } from "./SpringBootFrame";
 import { Projects } from "./Projects";
 
 export const Experience = (props) => {
@@ -97,9 +98,12 @@ export const Experience = (props) => {
 
   useEffect(() => {
     if (projectsOpened) {
-      animateCamera(-1, 470, 2.3, 6, 5.5, 19);
+      // Keep the camera aligned with the active 3D project card.
+      const projectGroupY = -viewport.height * 2 + 1;
+      const projectCardY = projectGroupY + 1.4;
+      animateCamera(1, 1, projectCardY + 0.9, projectCardY, 5.5, -1);
     }
-  }, [projectsOpened]);
+  }, [projectsOpened, viewport.height]);
 
   useFrame((state) => {
     state.camera.position.x = cameraPositionX.get();
@@ -126,6 +130,7 @@ export const Experience = (props) => {
         transition={{ duration: 0.6 }}
       >
         <Office section={section} />
+        <SpringBootFrame />
       </motion.group>
 
       {/* SKILLS */}
