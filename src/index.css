@@ -147,3 +147,15 @@ footer a { transition:letter-spacing .25s ease; } footer a:hover { letter-spacin
  .experience-strip { padding:10px 0; }
  footer { margin-top:14px; }
 }
+
+.project-links { display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin-top:18px; }
+.project-links .project-link { margin-top:0; }
+.project-related-link { display:inline-block; color:#91a8b9; font:9px var(--mono); border-bottom:1px solid rgba(145,168,185,.25); padding-bottom:5px; transition:color .2s ease,border-color .2s ease; }
+.project-related-link:hover { color:var(--accent); border-color:var(--accent); }
+.project-navigation-row { gap:16px; }
+.project-dots { flex-wrap:wrap; justify-content:flex-start; }
+.project-dots button { width:24px; }
+@media(max-width:760px) {
+ .project-links { gap:12px; margin-top:15px; }
+ .project-related-link { font-size:8px; }
+}
