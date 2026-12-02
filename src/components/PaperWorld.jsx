@@ -64,9 +64,7 @@ function makeTrailGeometry(curve,width=.56){
 }
 function Traveller({dragRef}){
  const ref=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
- const [frontView,setFrontView]=useState(false);
- const [hovered,setHovered]=useState(false);
- const [wave,setWave]=useState(false);
+ const [frontView,setFrontView]=useState(false),[hovered,setHovered]=useState(false),[wave,setWave]=useState(false);
  const scroll=useScroll();
  useFrame((_,delta)=>{
   const t=scroll.offset,gait=Math.sin(t*Math.PI*2*28);
@@ -85,42 +83,56 @@ function Traveller({dragRef}){
    rightArm.current.rotation.z=THREE.MathUtils.damp(rightArm.current.rotation.z,waveAmount?-.72:0,7,delta);
   }
  });
- const interact=()=>{
-  if(dragRef?.current?.moved)return;
-  setFrontView(v=>!v);
-  setWave(v=>!v);
- };
+ const interact=()=>{if(dragRef?.current?.moved)return;setFrontView(v=>!v);setWave(v=>!v);};
  return <group ref={ref} scale={1.03} onClick={(e)=>{e.stopPropagation();interact();}} onPointerOver={(e)=>{e.stopPropagation();setHovered(true);}} onPointerOut={()=>setHovered(false)}>
-  {/* Soft outline keeps the simplified character visible against the forest. */}
+  {/* Soft warm halo keeps the dark traditional outfit readable against the rainforest. */}
   <mesh position={[0,.78,-.42]}><circleGeometry args={[.91,24]}/><meshBasicMaterial color="#b18a50" transparent opacity={.12} depthWrite={false} side={THREE.DoubleSide}/></mesh>
   <mesh position={[0,.78,-.405]}><ringGeometry args={[.91,.965,24]}/><meshBasicMaterial color="#d0a85f" transparent opacity={.22} depthWrite={false} side={THREE.DoubleSide}/></mesh>
 
-  {/* Simple casual shorts; the lower legs remain uncovered. */}
-  <mesh position={[0,.255,0]}><boxGeometry args={[.49,.27,.31]}/><meshStandardMaterial color="#34483d" roughness={1}/></mesh>
-  <mesh position={[-.13,.19,.015]}><boxGeometry args={[.22,.2,.32]}/><meshStandardMaterial color="#34483d" roughness={1}/></mesh>
-  <mesh position={[.13,.19,.015]}><boxGeometry args={[.22,.2,.32]}/><meshStandardMaterial color="#34483d" roughness={1}/></mesh>
-  <group ref={leftLeg} position={[-.145,.12,0]}>
-   <mesh position={[0,-.25,0]}><capsuleGeometry args={[.075,.36,4,7]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
-   <mesh position={[0,-.48,.075]}><boxGeometry args={[.17,.12,.27]}/><meshStandardMaterial color="#e4dfd1" roughness={1}/></mesh>
+  {/* Black Nepali suruwal trousers, tapered and gathered at the ankles. */}
+  <mesh position={[0,.255,0]}><cylinderGeometry args={[.29,.34,.3,9]}/><meshStandardMaterial color="#171918" roughness={1}/></mesh>
+  <group ref={leftLeg} position={[-.145,.17,0]}>
+   <mesh position={[0,-.105,0]}><capsuleGeometry args={[.105,.32,4,7]}/><meshStandardMaterial color="#191b1a" roughness={1}/></mesh>
+   <mesh position={[0,-.285,.015]}><cylinderGeometry args={[.078,.095,.09,8]}/><meshStandardMaterial color="#282b29" roughness={1}/></mesh>
+   <mesh position={[0,-.36,.075]}><boxGeometry args={[.18,.12,.28]}/><meshStandardMaterial color="#292722" roughness={1}/></mesh>
   </group>
-  <group ref={rightLeg} position={[.145,.12,0]}>
-   <mesh position={[0,-.25,0]}><capsuleGeometry args={[.075,.36,4,7]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
-   <mesh position={[0,-.48,.075]}><boxGeometry args={[.17,.12,.27]}/><meshStandardMaterial color="#e4dfd1" roughness={1}/></mesh>
-  </group>
-
-  {/* Plain short-sleeved T-shirt: no waistcoat, badges, patterns or accessories. */}
-  <mesh position={[0,.66,0]} castShadow><cylinderGeometry args={[.27,.32,.66,10]}/><meshStandardMaterial color="#e7e2d5" roughness={1} flatShading/></mesh>
-  <mesh position={[0,.99,0]}><torusGeometry args={[.105,.025,5,10]}/><meshStandardMaterial color="#d2cbbb" roughness={1}/></mesh>
-  <group ref={leftArm} position={[-.3,.83,0]}>
-   <mesh position={[0,-.11,0]} rotation={[0,0,-.12]}><capsuleGeometry args={[.105,.17,4,7]}/><meshStandardMaterial color="#e7e2d5" roughness={1}/></mesh>
-   <mesh position={[0,-.31,.015]}><capsuleGeometry args={[.065,.2,4,7]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
-  </group>
-  <group ref={rightArm} position={[.3,.83,0]}>
-   <mesh position={[0,-.11,0]} rotation={[0,0,.12]}><capsuleGeometry args={[.105,.17,4,7]}/><meshStandardMaterial color="#e7e2d5" roughness={1}/></mesh>
-   <mesh position={[0,-.31,.015]}><capsuleGeometry args={[.065,.2,4,7]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+  <group ref={rightLeg} position={[.145,.17,0]}>
+   <mesh position={[0,-.105,0]}><capsuleGeometry args={[.105,.32,4,7]}/><meshStandardMaterial color="#191b1a" roughness={1}/></mesh>
+   <mesh position={[0,-.285,.015]}><cylinderGeometry args={[.078,.095,.09,8]}/><meshStandardMaterial color="#282b29" roughness={1}/></mesh>
+   <mesh position={[0,-.36,.075]}><boxGeometry args={[.18,.12,.28]}/><meshStandardMaterial color="#292722" roughness={1}/></mesh>
   </group>
 
-  {/* Simple uncovered head, with no hat or headwear. */}
+  {/* Traditional black daura with overlapping cross-over front panels. */}
+  <mesh position={[0,.65,0]} castShadow><cylinderGeometry args={[.275,.32,.69,10]}/><meshStandardMaterial color="#202321" roughness={1} flatShading/></mesh>
+  <mesh position={[-.075,.66,.278]} rotation={[0,0,-.12]}><boxGeometry args={[.22,.61,.045]}/><meshStandardMaterial color="#292c29" roughness={1}/></mesh>
+  <mesh position={[.075,.66,.278]} rotation={[0,0,.12]}><boxGeometry args={[.22,.61,.045]}/><meshStandardMaterial color="#171a18" roughness={1}/></mesh>
+  {/* Subtle antique-gold piping traces the traditional wrap and collar. */}
+  <mesh position={[-.18,.65,.315]} rotation={[0,0,-.12]}><boxGeometry args={[.018,.59,.012]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
+  <mesh position={[.18,.65,.315]} rotation={[0,0,.12]}><boxGeometry args={[.018,.59,.012]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
+  <mesh position={[0,.965,.285]}><torusGeometry args={[.105,.022,5,10]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
+  {/* Traditional daura side ties, kept small and understated. */}
+  {[-1,1].map((side)=><group key={side} position={[side*.22,.78,.23]} rotation={[0,0,side*.2]}>
+   <mesh><cylinderGeometry args={[.012,.012,.17,5]}/><meshStandardMaterial color="#b69a66" roughness={1}/></mesh>
+   <mesh position={[side*.035,-.105,0]} rotation={[0,0,side*.7]}><boxGeometry args={[.09,.025,.018]}/><meshStandardMaterial color="#b69a66" roughness={1}/></mesh>
+  </group>)}
+  {/* Black patuka waist wrap with a short folded end. */}
+  <mesh position={[0,.36,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.315,.065,7,16]}/><meshStandardMaterial color="#111413" roughness={1}/></mesh>
+  <mesh position={[.18,.35,.31]} rotation={[0,0,-.18]}><boxGeometry args={[.3,.12,.045]}/><meshStandardMaterial color="#242725" roughness={1}/></mesh>
+  <mesh position={[0,.293,.32]}><boxGeometry args={[.52,.018,.012]}/><meshStandardMaterial color="#9c814f" roughness={1}/></mesh>
+
+  {/* Long sleeves and visible hands. */}
+  <group ref={leftArm} position={[-.31,.83,0]}>
+   <mesh position={[0,-.13,0]} rotation={[0,0,-.1]}><capsuleGeometry args={[.095,.28,4,7]}/><meshStandardMaterial color="#202321" roughness={1}/></mesh>
+   <mesh position={[0,-.34,.02]}><sphereGeometry args={[.07,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+   <mesh position={[0,-.025,.012]}><torusGeometry args={[.09,.012,5,8]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
+  </group>
+  <group ref={rightArm} position={[.31,.83,0]}>
+   <mesh position={[0,-.13,0]} rotation={[0,0,.1]}><capsuleGeometry args={[.095,.28,4,7]}/><meshStandardMaterial color="#202321" roughness={1}/></mesh>
+   <mesh position={[0,-.34,.02]}><sphereGeometry args={[.07,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
+   <mesh position={[0,-.025,.012]}><torusGeometry args={[.09,.012,5,8]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
+  </group>
+
+  {/* Face, short dark hair and a black Nepali Dhaka-topi-inspired cap. */}
   <mesh position={[0,1.12,0]} castShadow><sphereGeometry args={[.225,12,10]}/><meshStandardMaterial color="#b97852" roughness={1} flatShading/></mesh>
   <mesh position={[-.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
   <mesh position={[.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
@@ -128,7 +140,10 @@ function Traveller({dragRef}){
   <mesh position={[.078,1.14,.194]}><sphereGeometry args={[.022,6,6]}/><meshBasicMaterial color="#20251f"/></mesh>
   <mesh position={[0,1.075,.218]} rotation={[Math.PI/2,0,0]}><coneGeometry args={[.035,.105,6]}/><meshStandardMaterial color="#a96646" roughness={1}/></mesh>
   <mesh position={[0,1.015,.203]}><boxGeometry args={[.075,.012,.014]}/><meshBasicMaterial color="#633d32"/></mesh>
-  <mesh position={[0,1.27,0]}><sphereGeometry args={[.19,9,7,0,Math.PI*2,0,Math.PI*.56]}/><meshStandardMaterial color="#30251f" roughness={1}/></mesh>
+  <mesh position={[0,1.27,0]}><sphereGeometry args={[.19,9,7,0,Math.PI*2,0,Math.PI*.56]}/><meshStandardMaterial color="#211f1d" roughness={1}/></mesh>
+  <mesh position={[0,1.405,0]} rotation={[0,0,-.08]}><cylinderGeometry args={[.105,.17,.18,8]}/><meshStandardMaterial color="#171918" roughness={1} flatShading/></mesh>
+  <mesh position={[0,1.32,0]}><cylinderGeometry args={[.18,.18,.04,8]}/><meshStandardMaterial color="#242725" roughness={1}/></mesh>
+  <mesh position={[0,1.43,.13]} rotation={[0,0,-.08]}><boxGeometry args={[.2,.018,.012]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
  </group>
 }
 export function PaperWorld(){
