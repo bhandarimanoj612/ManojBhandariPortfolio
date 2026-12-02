@@ -1,0 +1,25 @@
+name: Portfolio build
+
+on:
+  push:
+    branches:
+      - portfolio/immersive-rebuild
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+      - name: Build portfolio
+        run: yarn build
