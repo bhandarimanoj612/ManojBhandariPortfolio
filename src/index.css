@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
-@tailwind base;@tailwind components;@tailwind utilities;
+
 :root{font-family:'DM Sans',sans-serif;color:#e7e2d5;background:#171c1a;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--paper:#252d29;--ink:#e7e2d5;--muted:#a5aa9d;--green:#a2b994;--orange:#e39a70;--mono:'DM Mono',monospace;--serif:'Playfair Display',serif}
 *{box-sizing:border-box}html,body,#root{width:100%;min-height:100%;margin:0}body{overflow:hidden}a{color:inherit;text-decoration:none}.paper-app{position:relative;width:100%;height:100svh;overflow:hidden;background:#171c1a}.paper-scene{position:absolute;inset:0}.paper-scene canvas{display:block}
 .paper-nav{position:absolute;z-index:30;top:0;left:0;width:100%;height:82px;padding:0 6.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(220,224,210,.12);background:linear-gradient(180deg,rgba(23,28,26,.96),rgba(23,28,26,.78));backdrop-filter:blur(8px)}
