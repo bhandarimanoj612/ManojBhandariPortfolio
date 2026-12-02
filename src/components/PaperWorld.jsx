@@ -66,7 +66,7 @@ function Traveller(){
  const ref=useRef(),sash=useRef(),sashFront=useRef(),topi=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef(),kurta=useRef();
  const [frontView,setFrontView]=useState(false);
  const [outfitIndex,setOutfitIndex]=useState(0);
- const outfits=[{sash:"#9b3541",topi:"#542d35",kurta:"#e2d5b9",trousers:"#343d32"},{sash:"#35684b",topi:"#a13d38",kurta:"#d7c49b",trousers:"#263a32"},{sash:"#bd8543",topi:"#315b49",kurta:"#eee4ce",trousers:"#4a3930"}];
+ const outfits=[{sash:"#8f303b",topi:"#242522",kurta:"#e8dfca",trousers:"#30332e"},{sash:"#315b43",topi:"#242522",kurta:"#d9c9a8",trousers:"#263b32"},{sash:"#a56b32",topi:"#242522",kurta:"#eee5d2",trousers:"#493a30"}];
  const scroll=useScroll();
  const stages=[
   {at:0,sash:"#9b3541",topi:"#542d35"},
@@ -99,7 +99,7 @@ function Traveller(){
   {/* A muted paper sun behind the traveller gives the light kurta clear contrast in deep forest. */}
   <mesh position={[0,.78,-.42]}><circleGeometry args={[.91,24]}/><meshBasicMaterial color="#c6a36b" transparent opacity={.2} depthWrite={false} side={THREE.DoubleSide}/></mesh>
   <mesh position={[0,.78,-.405]}><ringGeometry args={[.91,.965,24]}/><meshBasicMaterial color="#d9bd83" transparent opacity={.3} depthWrite={false} side={THREE.DoubleSide}/></mesh>
-  {/* Dark suruwal trousers and sturdy trekking shoes */}
+  {/* Dark tapered suruwal trousers and sturdy trekking shoes */}
   <group ref={leftLeg} position={[-.145,.24,0]}>
    <mesh position={[0,-.085,0]}><cylinderGeometry args={[.09,.105,.3,7]}/><meshStandardMaterial color={outfits[outfitIndex].trousers} roughness={1}/></mesh>
    <mesh position={[0,-.22,.085]}><boxGeometry args={[.19,.13,.29]}/><meshStandardMaterial color="#60472f" roughness={1}/></mesh>
@@ -110,30 +110,34 @@ function Traveller(){
   </group>
 
   {/* Off-white daura/kurta tunic with crossover front and stitched edging */}
-  <mesh position={[0,.62,0]} castShadow><cylinderGeometry args={[.285,.34,.68,9]}/><meshStandardMaterial ref={kurta} color="#e2d5b9" roughness={1} flatShading/></mesh>
-  <mesh position={[0,.315,.015]}><cylinderGeometry args={[.345,.35,.12,9]}/><meshStandardMaterial color="#d2c19e" roughness={1}/></mesh>
-  <mesh position={[-.075,.75,.285]} rotation={[0,0,-.42]}><boxGeometry args={[.045,.37,.025]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
-  <mesh position={[.075,.75,.285]} rotation={[0,0,.42]}><boxGeometry args={[.045,.37,.025]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
-  {[.68,.57,.46].map((y,i)=><mesh key={i} position={[.02,y,.305]}><sphereGeometry args={[.018,6,6]}/><meshStandardMaterial color="#a17b45" metalness={.25} roughness={.55}/></mesh>)}
+  <mesh position={[0,.62,0]} castShadow><cylinderGeometry args={[.29,.35,.72,9]}/><meshStandardMaterial ref={kurta} color="#e8dfca" roughness={1} flatShading/></mesh>
+  <mesh position={[0,.315,.015]}><cylinderGeometry args={[.35,.36,.12,9]}/><meshStandardMaterial color="#d2c19e" roughness={1}/></mesh>
+  {/* Newari tapalan details: dark fitted waistcoat, red piping and brass fasteners. */}
+  <mesh position={[-.105,.64,.272]} rotation={[0,0,-.035]}><boxGeometry args={[.19,.55,.055]}/><meshStandardMaterial color="#342d2b" roughness={1} flatShading/></mesh>
+  <mesh position={[.105,.64,.272]} rotation={[0,0,.035]}><boxGeometry args={[.19,.55,.055]}/><meshStandardMaterial color="#342d2b" roughness={1} flatShading/></mesh>
+  <mesh position={[0,.91,.278]}><boxGeometry args={[.18,.09,.045]}/><meshStandardMaterial color="#342d2b" roughness={1}/></mesh>
+  {[-.19,.19].map((x,i)=><mesh key={i} position={[x,.65,.307]}><boxGeometry args={[.025,.5,.018]}/><meshStandardMaterial color="#9b3541" roughness={1}/></mesh>)}
+  {[.78,.66,.54,.42].map((y,i)=><mesh key={i} position={[0,y,.315]}><sphereGeometry args={[.022,7,6]}/><meshStandardMaterial color="#c39a54" metalness={.28} roughness={.5}/></mesh>)}
+  <mesh position={[0,.99,.265]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.095,.025,5,8,Math.PI]}/><meshStandardMaterial color="#9b3541" roughness={1}/></mesh>
 
   {/* Sleeves and hands swing in time with the walking steps */}
   <group ref={leftArm} position={[-.31,.81,0]}>
-   <mesh position={[0,-.16,0]} rotation={[0,0,-.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e2d5b9" roughness={1}/></mesh>
+   <mesh position={[0,-.16,0]} rotation={[0,0,-.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e8dfca" roughness={1}/></mesh>
    <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
    <mesh position={[0,-.02,.015]}><torusGeometry args={[.083,.018,5,8]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
   </group>
   <group ref={rightArm} position={[.31,.81,0]}>
-   <mesh position={[0,-.16,0]} rotation={[0,0,.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e2d5b9" roughness={1}/></mesh>
+   <mesh position={[0,-.16,0]} rotation={[0,0,.08]}><capsuleGeometry args={[.085,.31,4,7]}/><meshStandardMaterial color="#e8dfca" roughness={1}/></mesh>
    <mesh position={[0,-.36,.025]}><sphereGeometry args={[.075,8,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
    <mesh position={[0,-.02,.015]}><torusGeometry args={[.083,.018,5,8]}/><meshStandardMaterial color="#9d3541" roughness={1}/></mesh>
   </group>
 
-  {/* Patuka sash, tied at the waist, with a hanging end */}
+  {/* Red patuka sash over the tapalan, with a woven hanging end */}
   <mesh position={[0,.39,0]} rotation={[Math.PI/2,0,0]}><torusGeometry args={[.3,.065,6,14]}/><meshStandardMaterial ref={sash} color="#9b3541" roughness={1} flatShading/></mesh>
   <mesh position={[.12,.36,.33]} rotation={[0,0,-.18]}><boxGeometry args={[.42,.11,.035]}/><meshStandardMaterial ref={sashFront} color="#9b3541" roughness={1}/></mesh>
   <mesh position={[-.23,.2,.24]} rotation={[0,0,.22]}><boxGeometry args={[.12,.31,.055]}/><meshStandardMaterial color="#9b3541" roughness={1}/></mesh>
 
-  {/* Human face, dark hair and a small patterned Nepali Dhaka topi */}
+  {/* Human face, dark hair and the black rounded Bhadgaunle Newari topi */}
   <mesh position={[0,1.12,0]} castShadow><sphereGeometry args={[.225,12,10]}/><meshStandardMaterial color="#b97852" roughness={1} flatShading/></mesh>
   <mesh position={[-.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
   <mesh position={[.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
@@ -142,14 +146,15 @@ function Traveller(){
   <mesh position={[0,1.075,.218]} rotation={[Math.PI/2,0,0]}><coneGeometry args={[.035,.105,6]}/><meshStandardMaterial color="#a96646" roughness={1}/></mesh>
   <mesh position={[0,1.015,.203]}><boxGeometry args={[.075,.012,.014]}/><meshBasicMaterial color="#633d32"/></mesh>
   <mesh position={[0,1.31,0]}><sphereGeometry args={[.19,9,7,0,Math.PI*2,0,Math.PI*.56]}/><meshStandardMaterial color="#242a23" roughness={1}/></mesh>
-  <mesh position={[0,1.405,0]} rotation={[0,0,-.13]}><cylinderGeometry args={[.105,.178,.18,8]}/><meshStandardMaterial ref={topi} color="#542d35" roughness={1} flatShading/></mesh>
-  <mesh position={[0,1.32,0]}><cylinderGeometry args={[.182,.182,.045,8]}/><meshStandardMaterial color="#b48b50" roughness={1}/></mesh>
-  <mesh position={[0,1.43,.13]} rotation={[0,0,-.13]}><boxGeometry args={[.23,.035,.018]}/><meshStandardMaterial color="#d1a65e" roughness={1}/></mesh>
-  <mesh position={[0,1.43,.145]} rotation={[0,0,-.13]}><boxGeometry args={[.12,.018,.02]}/><meshStandardMaterial color="#47734d" roughness={1}/></mesh>
+  <mesh position={[0,1.405,0]} rotation={[0,0,-.13]}><cylinderGeometry args={[.105,.178,.18,8]}/><meshStandardMaterial ref={topi} color="#242522" roughness={1} flatShading/></mesh>
+  <mesh position={[0,1.32,0]}><cylinderGeometry args={[.182,.182,.045,8]}/><meshStandardMaterial color="#282925" roughness={1}/></mesh>
+  <mesh position={[0,1.43,.13]} rotation={[0,0,-.13]}><boxGeometry args={[.23,.035,.018]}/><meshStandardMaterial color="#b88d50" roughness={1}/></mesh>
+  <mesh position={[0,1.43,.145]} rotation={[0,0,-.13]}><boxGeometry args={[.12,.018,.02]}/><meshStandardMaterial color="#9b3541" roughness={1}/></mesh>
 
-  {/* Small woven shoulder satchel for the forest trek */}
-  <mesh position={[-.29,.48,-.18]} rotation={[0,0,.12]}><boxGeometry args={[.22,.32,.16]}/><meshStandardMaterial color="#586346" roughness={1}/></mesh>
+  {/* Compact trekking backpack with visible shoulder straps, retained over the traditional outfit. */}
+  <mesh position={[-.29,.48,-.18]} rotation={[0,0,.12]}><boxGeometry args={[.25,.36,.19]}/><meshStandardMaterial color="#455640" roughness={1}/></mesh>
   <mesh position={[-.27,.68,-.11]} rotation={[0,0,-.38]}><boxGeometry args={[.055,.62,.035]}/><meshStandardMaterial color="#74583b" roughness={1}/></mesh>
+  <mesh position={[-.29,.3,-.08]}><boxGeometry args={[.19,.08,.2]}/><meshStandardMaterial color="#8a6743" roughness={1}/></mesh>
 
   {/* A sheathed Gorkha khukuri sits safely at the waist as part of the traditional kit. */}
   <group position={[.34,.47,.18]} rotation={[0,0,-.28]}>
