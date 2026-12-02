@@ -37,6 +37,7 @@ src/
 ├── components/
 │   ├── Avatar.jsx              # Original animated avatar model
 │   ├── Experience.jsx          # Three.js scene, lighting and camera transitions
+│   ├── Navigation.jsx          # Fixed responsive site navigation
 │   ├── Office.jsx              # Original 3D office environment
 │   ├── ProjectGallery3D.jsx    # Procedural 3D project panels
 │   ├── ScrollManager.jsx       # GSAP section snapping and scroll state
