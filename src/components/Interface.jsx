@@ -85,7 +85,7 @@ function ProjectsSection() {
               <img src={project.image} alt={`${project.name} product interface concept`} />
               <div className="project-image-shade" />
               <span className="image-corner-label">PROJECT PREVIEW <b>↗</b></span>
-              <span className="image-index">{project.number} / 03</span>
+              <span className="image-index">{project.number} / {String(projects.length).padStart(2, "0")}</span>
             </motion.div>
             <div className="project-details">
               <div className="project-meta-row"><span className="project-type">{project.type}</span><span className="project-number">{project.number}</span></div>
@@ -93,7 +93,7 @@ function ProjectsSection() {
               <p className="project-summary">{project.summary}</p>
               <p className="project-description">{project.details}</p>
               <div className="project-stack">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
-              <motion.a className="project-link" href={project.link} target="_blank" rel="noreferrer" whileHover={{ x: 5 }}>{project.linkLabel} <b>↗</b></motion.a>
+              <div className="project-links"><motion.a className="project-link" href={project.link} target="_blank" rel="noreferrer" whileHover={{ x: 5 }}>{project.linkLabel} <b>↗</b></motion.a>{project.relatedLinks?.map((item) => <motion.a className="project-related-link" key={item.url} href={item.url} target="_blank" rel="noreferrer" whileHover={{ x: 4 }}>{item.label} ↗</motion.a>)}</div>
             </div>
           </motion.article>
         </AnimatePresence>
