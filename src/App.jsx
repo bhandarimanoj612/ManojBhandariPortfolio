@@ -47,7 +47,7 @@ function PaperCursor() {
 
 function PortfolioLoader() {
   const [progress, setProgress] = useState(0);
-  const [soundEnabled, setSoundEnabled] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const audioContextRef = useRef(null);
 
   const playChime = (context, startAt = context.currentTime) => {
@@ -66,27 +66,46 @@ function PortfolioLoader() {
     });
   };
 
-  const toggleSound = async () => {
-    if (soundEnabled) {
-      setSoundEnabled(false);
-      return;
-    }
+  const enableSound = async () => {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
+    if (!AudioContextClass) return false;
     try {
       const context = audioContextRef.current || new AudioContextClass();
       audioContextRef.current = context;
       await context.resume();
-      playChime(context);
-      setSoundEnabled(true);
+      if (context.state === "running") {
+        playChime(context);
+        return true;
+      }
     } catch {
-      setSoundEnabled(false);
+      return false;
     }
+    return false;
   };
 
-  useEffect(() => () => {
-    audioContextRef.current?.close();
-    audioContextRef.current = null;
+  const toggleSound = async () => {
+    if (soundEnabled) {
+      const context = audioContextRef.current;
+      // Browsers may block autoplay until the first interaction.
+      if (!context || context.state !== "running") {
+        await enableSound();
+        return;
+      }
+      setSoundEnabled(false);
+      return;
+    }
+    const enabled = await enableSound();
+    if (enabled) setSoundEnabled(true);
+  };
+
+  useEffect(() => {
+    // Start enabled by default; the browser may require a user gesture
+    // before it allows audio playback.
+    enableSound();
+    return () => {
+      audioContextRef.current?.close();
+      audioContextRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
