@@ -4,7 +4,6 @@ import { Canvas } from "@react-three/fiber";
 import { Scroll, ScrollControls } from "@react-three/drei";
 import { Leva } from "leva";
 import { Experience } from "./components/Experience";
-import { Interface } from "./components/Interface";
 import { Menu } from "./components/Menu";
 import { ScrollManager } from "./components/ScrollManager";
 import { Cursor } from "./components/Cursor";
@@ -12,6 +11,7 @@ import { HouseTour } from "./components/HouseTour";
 import { framerMotionConfig } from "./config";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { HeroSection } from "./components/HeroSection";
+import { PortfolioDetails } from "./components/PortfolioDetails";
 
 function App() {
   const [section, setSection] = useState(0);
@@ -25,7 +25,6 @@ function App() {
   const [headFollow, setHeadFollow] = useState(false);
   const [wireframe, setWireframe] = useState(true);
   const [started, setStarted] = useState(false);
-  const [showLevaControls, setShowLevaControls] = useState(false);
 
   useEffect(() => {
     setMenuOpened(false);
@@ -39,20 +38,19 @@ function App() {
     setProjectsOpened(false);
   }, [section]);
 
-  const toggleLevaVisibility = () => {
-    setShowLevaControls(!showLevaControls);
-  };
-
   return (
     <>
       <HeroSection />
+
       <section id="interactive" className="portfolio-experience">
         <div className="portfolio-experience-heading">
           <p>BEYOND THE SCREEN</p>
           <h2>Take a look around.</h2>
           <span>Explore my interactive 3D workspace.</span>
         </div>
+
         <LoadingScreen started={started} setStarted={setStarted} />
+
         <MotionConfig transition={{ ...framerMotionConfig }}>
           <Canvas shadows camera={{ position: [0, 3, 10], fov: 42 }}>
             <color attach="background" args={["#160f1d"]} />
@@ -73,11 +71,6 @@ function App() {
                   wireframe={wireframe}
                   setWireframe={setWireframe}
                 />
-              </Scroll>
-              <Scroll html>
-                {!tourOpened && (
-                  <Interface tourOpened={tourOpened} setSection={setSection} />
-                )}
               </Scroll>
             </ScrollControls>
           </Canvas>
@@ -134,11 +127,12 @@ function App() {
             </div>
           )}
 
-          {showLevaControls && <Leva hidden />}
           <Cursor />
         </MotionConfig>
         <Leva hidden />
       </section>
+
+      <PortfolioDetails />
     </>
   );
 }
