@@ -285,3 +285,50 @@
   .paper-project-grid{scroll-behavior:auto}
   .project-gallery-arrow{transition:none}
 }
+
+
+/* A tiny paper-star cursor that trails the pointer */
+.paper-cursor{
+  position:fixed;
+  z-index:1000;
+  top:0;
+  left:0;
+  width:38px;
+  height:38px;
+  margin-left:-19px;
+  margin-top:-19px;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  color:#b8d0a8;
+  mix-blend-mode:screen;
+}
+.paper-cursor-orbit{
+  position:absolute;
+  inset:2px;
+  border:1px solid rgba(184,208,168,.62);
+  border-radius:50%;
+  box-shadow:0 0 18px rgba(162,185,148,.12);
+}
+.paper-cursor-star{
+  position:absolute;
+  top:-7px;
+  right:-4px;
+  color:#e39a70;
+  font-size:12px;
+  text-shadow:0 0 12px rgba(227,154,112,.55);
+  animation:paper-cursor-turn 12s linear infinite;
+}
+.paper-cursor-core{
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#e7e2d5;
+  box-shadow:0 0 10px rgba(184,208,168,.85);
+}
+@keyframes paper-cursor-turn{
+  to{transform:rotate(360deg)}
+}
+@media (pointer:coarse), (prefers-reduced-motion:reduce){
+  .paper-cursor{display:none}
+}
