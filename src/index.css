@@ -192,70 +192,96 @@
 }
 
 
-/* Left/right controls framing the project heading */
+/* Horizontal project gallery with controls at the sides */
 .paper-work-heading{
-  display:grid;
-  grid-template-columns:52px minmax(0,1fr) 52px;
-  align-items:center;
-  column-gap:22px;
-  row-gap:16px;
-  margin-bottom:35px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:40px;
+  margin-bottom:30px;
 }
-.project-heading-copy{text-align:center;min-width:0}
-.project-heading-copy h2{margin:0}
-.project-heading-copy .paper-overline{margin-bottom:12px}
-.project-count{
-  display:inline-block;
-  margin-top:13px;
-  color:#aeb9ac;
-  font:9px var(--mono);
-  letter-spacing:.12em;
-}
-.project-count i{color:var(--orange);font-style:normal;padding:0 4px}
-.project-arrow{
-  display:grid;
-  place-items:center;
-  width:48px;
-  height:48px;
-  border:1px solid rgba(184,208,168,.48);
-  border-radius:50%;
-  background:rgba(37,45,41,.9);
-  color:#e7e2d5;
-  font:25px/1 var(--serif);
-  cursor:pointer;
-  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease;
-}
-.project-arrow-left{justify-self:start}
-.project-arrow-right{justify-self:end}
-.project-arrow:hover{
-  background:#b8d0a8;
-  color:#17211a;
-  border-color:#b8d0a8;
-  box-shadow:0 8px 22px rgba(0,0,0,.25);
-}
-.project-arrow-left:hover{transform:translateX(-3px)}
-.project-arrow-right:hover{transform:translateX(3px)}
+.paper-work-heading h2{margin:0}
 .paper-work-heading>p{
-  grid-column:1/-1;
-  justify-self:center;
-  max-width:420px;
-  margin:0;
-  text-align:center;
+  max-width:300px;
+  color:#a5aa9d;
+  font-size:13px;
+  line-height:1.8;
+}
+.project-gallery-shell{
+  position:relative;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr) 48px;
+  align-items:center;
+  gap:16px;
+  width:100%;
+}
+.paper-project-grid{
+  display:flex;
+  gap:0;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:visible;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  overscroll-behavior-x:contain;
+  padding:12px 4px 20px;
+}
+.paper-project-grid::-webkit-scrollbar{display:none}
+.paper-project-grid>.project-paper{
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
 }
 .project-paper-active{
   outline:1px solid rgba(184,208,168,.48);
   outline-offset:3px;
 }
+.project-gallery-arrow{
+  position:relative;
+  z-index:2;
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border:1px solid rgba(184,208,168,.48);
+  border-radius:50%;
+  background:rgba(37,45,41,.94);
+  color:#e7e2d5;
+  font:25px/1 var(--serif);
+  cursor:pointer;
+  transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.project-gallery-arrow:hover{
+  background:#b8d0a8;
+  color:#17211a;
+  border-color:#b8d0a8;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+.project-gallery-arrow:first-child:hover{transform:translateX(-3px)}
+.project-gallery-arrow:nth-of-type(2):hover{transform:translateX(3px)}
+.project-gallery-count{
+  grid-column:2;
+  justify-self:center;
+  margin-top:3px;
+  color:#aeb9ac;
+  font:9px var(--mono);
+  letter-spacing:.12em;
+}
+.project-gallery-count i{color:var(--orange);font-style:normal;padding:0 4px}
 @media(max-width:760px){
-  .paper-work-heading{
-    grid-template-columns:42px minmax(0,1fr) 42px;
-    column-gap:10px;
-    row-gap:14px;
-  }
-  .project-arrow{width:40px;height:40px;font-size:22px}
-  .project-heading-copy h2{font-size:clamp(30px,8vw,48px)}
-  .paper-work-heading>p{grid-column:1/-1}
+  .paper-work-heading{display:block}
+  .paper-work-heading>p{margin-top:16px}
+  .project-gallery-shell{grid-template-columns:34px minmax(0,1fr) 34px;gap:7px}
+  .project-gallery-arrow{width:34px;height:34px;font-size:20px}
+  .paper-project-grid{padding:10px 3px 16px}
+  .paper-project-grid>.project-paper{flex-basis:100%}
+  .project-paper:nth-child(even){margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){
-  .project-arrow{transition:none}
+  .paper-project-grid{scroll-behavior:auto}
+  .project-gallery-arrow{transition:none}
 }
