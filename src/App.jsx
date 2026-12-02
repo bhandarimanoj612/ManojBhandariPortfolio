@@ -5,7 +5,6 @@ import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
 import { PaperWorld } from "./components/PaperWorld";
 import { PaperStory } from "./components/PaperStory";
-import "./index.css";
 
 
 function PaperCursor() {
