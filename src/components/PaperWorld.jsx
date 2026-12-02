@@ -132,6 +132,13 @@ function Traveller({dragRef}){
    <mesh position={[0,-.025,.012]}><torusGeometry args={[.09,.012,5,8]}/><meshStandardMaterial color="#a88952" roughness={1}/></mesh>
   </group>
 
+  {/* Small sheathed Nepali kukri secured at the right hip. */}
+  <group position={[.34,.43,.19]} rotation={[0,0,-.28]}>
+   <mesh position={[0,.105,0]}><cylinderGeometry args={[.04,.045,.2,8]}/><meshStandardMaterial color="#242725" roughness={1}/></mesh>
+   <mesh position={[0,.205,0]}><cylinderGeometry args={[.048,.048,.035,8]}/><meshStandardMaterial color="#b18a50" metalness={.25} roughness={.55}/></mesh>
+   <mesh><tubeGeometry args={[new THREE.CatmullRomCurve3([new THREE.Vector3(0,.02,0),new THREE.Vector3(.025,-.08,0),new THREE.Vector3(.105,-.17,0),new THREE.Vector3(.15,-.28,0),new THREE.Vector3(.085,-.39,0)]),20,.038,7,false]}/><meshStandardMaterial color="#34302a" roughness={1}/></mesh>
+   <mesh position={[0,-.035,.034]}><sphereGeometry args={[.016,6,6]}/><meshStandardMaterial color="#c29a55" metalness={.3} roughness={.5}/></mesh>
+  </group>
   {/* Face, short dark hair and a black Nepali Dhaka-topi-inspired cap. */}
   <mesh position={[0,1.12,0]} castShadow><sphereGeometry args={[.225,12,10]}/><meshStandardMaterial color="#b97852" roughness={1} flatShading/></mesh>
   <mesh position={[-.215,1.1,0]}><sphereGeometry args={[.055,7,6]}/><meshStandardMaterial color="#b97852" roughness={1}/></mesh>
