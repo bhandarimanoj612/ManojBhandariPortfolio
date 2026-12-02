@@ -8,12 +8,12 @@ import { useEffect, useRef } from "react";
 export const projects = [
   {
     title: "Sajilo Tayaar",
-    category: "FULL-STACK SAAS · MSc PROJECT",
+    category: "MSc DISSERTATION · FULL-STACK SAAS",
     url: null,
     initials: "ST",
     accent: "#7c3aed",
     description:
-      "Multi-tenant repair management SaaS for shops, customers and technicians. React, Spring Boot, PostgreSQL and JWT.",
+      "Repair workflows for shops, customers and technicians: bookings, estimates, tracking, invoicing and stock.",
     stack: "React · Spring Boot · PostgreSQL",
   },
   {
@@ -144,10 +144,23 @@ const Project = (props) => {
         {project.category || project.stack}
       </Text>
 
+      {project.stack && (
+        <Text
+          position={[-1, -0.62, 0.1]}
+          maxWidth={1.95}
+          fontSize={0.062}
+          anchorX="left"
+          anchorY="top"
+          color="#d8c5f4"
+        >
+          {project.stack.toUpperCase()}
+        </Text>
+      )}
+
       <Text
-        position={[-1, -0.66, 0.1]}
+        position={[-1, -0.77, 0.1]}
         maxWidth={1.95}
-        fontSize={0.082}
+        fontSize={0.072}
         anchorX="left"
         anchorY="top"
         color="white"
@@ -157,7 +170,7 @@ const Project = (props) => {
 
       {project.url && (
         <Text
-          position={[-1, -0.94, 0.1]}
+          position={[-1, -0.97, 0.1]}
           maxWidth={1.95}
           fontSize={0.07}
           anchorX="left"
