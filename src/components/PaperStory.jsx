@@ -1,7 +1,7 @@
 import { Scroll, useScroll } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { projects, skills } from "../data/portfolio";
 
 const reveal = {
@@ -39,10 +39,13 @@ function Chapter({ index, label, children, className = "" }) {
   );
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, cardRef, isActive }) {
   return (
     <motion.article
-      className="project-paper"
+      ref={cardRef}
+      className={`project-paper ${isActive ? "project-paper-active" : ""}`}
+      animate={isActive ? { y: [0, -7, 0], boxShadow: ["4px 7px 0 rgba(0,0,0,.3)", "0 22px 48px rgba(0,0,0,.42)", "4px 7px 0 rgba(0,0,0,.3)"] } : { y: 0 }}
+      transition={{ duration: 0.65, ease: "easeInOut" }}
       variants={reveal}
       whileHover={{ y: -9, scale: 1.018, transition: { duration: 0.28 } }}
       whileTap={{ scale: 0.99 }}
@@ -89,6 +92,18 @@ function ProjectCard({ project, index }) {
 export function PaperStory() {
   const scroll = useScroll();
   const progress = useRef(null);
+  const projectRefs = useRef([]);
+  const [activeProject, setActiveProject] = useState(0);
+
+  const moveProject = (direction) => {
+    const nextIndex = (activeProject + direction + projects.length) % projects.length;
+    setActiveProject(nextIndex);
+    projectRefs.current[nextIndex]?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+      inline: "nearest"
+    });
+  };
 
   useFrame(() => {
     if (progress.current) {
@@ -155,11 +170,16 @@ export function PaperStory() {
                 <p className="paper-overline">SELECTED WORK / 2023—2026</p>
                 <h2>Little ideas.<br/><em>Real projects.</em></h2>
               </div>
+              <div className="project-side-navigation" aria-label="Project navigation">
+                <span>{String(activeProject + 1).padStart(2, "0")} <i>/</i> {String(projects.length).padStart(2, "0")}</span>
+                <button type="button" onClick={() => moveProject(-1)} aria-label="Previous project">↑</button>
+                <button type="button" onClick={() => moveProject(1)} aria-label="Next project">↓</button>
+              </div>
               <p>Academic experiments, professional contributions and products built to solve real problems.</p>
             </motion.div>
             <motion.div className="paper-project-grid" variants={stagger}>
               {projects.map((project, index) => (
-                <ProjectCard key={project.name} project={project} index={index}/>
+                <ProjectCard key={project.name} project={project} index={index} cardRef={(element) => { projectRefs.current[index] = element; }} isActive={activeProject === index}/>
               ))}
             </motion.div>
           </Chapter>
