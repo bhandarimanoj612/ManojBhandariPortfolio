@@ -175,7 +175,7 @@ function AmbientSound() {
 
   return (
     <>
-      <audio ref={audioRef} src="/audio/jungle.mp3" preload="auto" loop />
+      <audio ref={audioRef} src="/audio/jungle.mp3" preload="auto" autoPlay loop playsInline />
       <button
         className={`paper-sound-toggle${isPlaying ? " is-on" : ""}`}
         type="button"
