@@ -52,10 +52,9 @@ function Chapter({ index, label, children, className = "" }) {
   );
 }
 
-function ProjectCard({ project, index, cardRef, isActive }) {
+function ProjectCard({ project, index, isActive }) {
   return (
     <motion.article
-      ref={cardRef}
       className={`project-paper ${isActive ? "project-paper-active" : ""}`}
       animate={isActive ? { y: [0, -7, 0], boxShadow: ["4px 7px 0 rgba(0,0,0,.3)", "0 22px 48px rgba(0,0,0,.42)", "4px 7px 0 rgba(0,0,0,.3)"] } : { y: 0 }}
       transition={{ duration: 0.65, ease: "easeInOut" }}
