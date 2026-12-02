@@ -24,6 +24,33 @@ const textStagger = {
   visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } }
 };
 
+function TypewriterHeading() {
+  const fullText = "Hi, I am Manoj Bhandari.";
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setTypedText(fullText.slice(0, index));
+      if (index >= fullText.length) window.clearInterval(timer);
+    }, 95);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <motion.h1 variants={reveal} aria-label={fullText}>
+      {typedText.slice(0, 9)}
+      <br />
+      <em>{typedText.slice(9, 14)}</em>
+      <br />
+      {typedText.slice(16)}
+      <span className="paper-type-caret" aria-hidden="true" />
+    </motion.h1>
+  );
+}
+
 const floatIn = {
   hidden: { opacity: 0, y: 18, scale: 0.985, filter: "blur(5px)" },
   visible: {
@@ -143,7 +170,7 @@ export function PaperStory() {
           <Chapter index={1} label="A SMALL INTRODUCTION" className="paper-hero">
             <motion.div variants={textStagger}>
               <motion.p className="paper-overline" variants={floatIn}>FULL-STACK DEVELOPER <span>·</span> WEB &amp; MOBILE</motion.p>
-              <motion.h1 variants={reveal}>Hi, I am<br/><em>Manoj</em><br/>Bhandari.</motion.h1>
+              <TypewriterHeading />
             </motion.div>
             <motion.p className="paper-intro" variants={reveal}>
               I build web and mobile applications, from clean, intuitive interfaces to the APIs and databases behind them. I enjoy solving practical problems and turning ideas into reliable products.
