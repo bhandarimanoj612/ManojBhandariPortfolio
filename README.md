@@ -1,21 +1,23 @@
 # Manoj Bhandari — Papercraft Portfolio
 
-A scroll-driven portfolio world built with React, Three.js and React Three Fiber. The visual direction takes inspiration from handcrafted paper dioramas: warm paper tones, layered cut-out scenery, a small travelling character and editorial project cards.
+An interactive, scroll-driven portfolio built with React, Three.js and React Three Fiber. The experience combines a hand-built paper-cut forest, a travelling Nepali character, animated story chapters and a project gallery.
 
-## Experience
+## Features
 
-- Continuous 3D landscape with layered hills, folded-paper trees, clouds and a winding path.
-- A small paper traveller follows the path as visitors scroll through the story.
-- Five story chapters: introduction, about, toolkit, selected work and contact.
-- Six featured projects with direct links to their repositories.
-- Responsive layout and reduced-motion support.
+- Interactive 3D forest, winding trail, clouds and paper-cut scenery.
+- Nepali traveller wearing traditional Daura Suruwal and topi, with a sheathed khukuri.
+- Scroll-linked scene movement, pointer parallax and draggable world interaction.
+- Animated introduction, about, skills, projects and contact chapters.
+- Horizontal project gallery with navigation controls.
+- Responsive layouts for desktop, tablet and mobile.
+- Reduced-motion styling support.
 
 ## Stack
 
 - React 18 + Vite
 - Three.js + React Three Fiber + Drei
-- ScrollControls / useScroll for scroll-linked 3D movement
-- Custom CSS and editorial typography
+- Framer Motion
+- CSS
 
 ## Run locally
 
@@ -24,8 +26,17 @@ yarn install
 yarn dev
 ```
 
-Production build: `yarn build`.
+Create a production build:
 
-## Design reference
+```bash
+yarn build
+```
 
-Inspired by the scroll-led papercraft storytelling of [Aimee's Papercraft World](https://aimees-papercraft-world.com/). This implementation uses an original scene, character, layout and project presentation rather than copying its assets.
+## Project structure
+
+- `src/App.jsx` — application shell, 3D canvas and navigation.
+- `src/components/PaperWorld.jsx` — interactive 3D landscape and traveller.
+- `src/components/PaperStory.jsx` — scroll-driven story and project gallery.
+- `src/data/portfolio.js` — skills and featured project content.
+- `src/index.css` — portfolio styling and responsive layouts.
+- `public/images/` — project cover artwork.
