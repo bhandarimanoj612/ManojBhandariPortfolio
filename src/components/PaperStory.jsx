@@ -16,7 +16,20 @@ const reveal = {
 
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.11, delayChildren: 0.08 } }
+  visible: { transition: { staggerChildren: 0.14, delayChildren: 0.1 } }
+};
+
+const textStagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.055, delayChildren: 0.04 } }
+};
+
+const floatIn = {
+  hidden: { opacity: 0, y: 18, scale: 0.985, filter: "blur(5px)" },
+  visible: {
+    opacity: 1, y: 0, scale: 1, filter: "blur(0px)",
+    transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] }
+  }
 };
 
 function Chapter({ index, label, children, className = "" }) {
@@ -70,18 +83,22 @@ function ProjectCard({ project, index, cardRef, isActive }) {
           <small>PROJECT</small>
         </div>
         <div>
-          <h3>{project.name}</h3>
-          <p className="project-lead">{project.summary}</p>
-          <p className="project-detail">{project.details}</p>
-          <div className="paper-tags">
-            {project.stack.map(tag => <span key={tag}>{tag}</span>)}
-          </div>
-          <div className="paper-project-links">
-            <a href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} ↗</a>
-            {project.relatedLinks?.map(link => (
-              <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</a>
-            ))}
-          </div>
+          <motion.div variants={textStagger} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.25 }}>
+            <motion.h3 variants={floatIn}>{project.name}</motion.h3>
+            <motion.p className="project-lead" variants={floatIn}>{project.summary}</motion.p>
+            <motion.p className="project-detail" variants={floatIn}>{project.details}</motion.p>
+            <motion.div className="paper-tags" variants={textStagger}>
+              {project.stack.map((tag, tagIndex) => (
+                <motion.span key={tag} variants={floatIn} whileHover={{ y: -3, scale: 1.06, rotate: tagIndex % 2 ? 1 : -1 }}>{tag}</motion.span>
+              ))}
+            </motion.div>
+            <motion.div className="paper-project-links" variants={textStagger}>
+              <motion.a variants={floatIn} whileHover={{ x: 4 }} href={project.link} target="_blank" rel="noreferrer">{project.linkLabel} ↗</motion.a>
+              {project.relatedLinks?.map(link => (
+                <motion.a variants={floatIn} whileHover={{ x: 4 }} key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label} ↗</motion.a>
+              ))}
+            </motion.div>
+          </motion.div>
         </div>
       </div>
       <div className="paper-tape" />
@@ -125,9 +142,9 @@ export function PaperStory() {
         <div className="paper-scroll-progress" ref={progress} />
         <div className="paper-story">
           <Chapter index={1} label="A SMALL INTRODUCTION" className="paper-hero">
-            <motion.div variants={reveal}>
-              <p className="paper-overline">FULL-STACK DEVELOPER <span>·</span> WEB &amp; MOBILE</p>
-              <h1>Hi, I am<br/><em>Manoj</em><br/>Bhandari.</h1>
+            <motion.div variants={textStagger}>
+              <motion.p className="paper-overline" variants={floatIn}>FULL-STACK DEVELOPER <span>·</span> WEB &amp; MOBILE</motion.p>
+              <motion.h1 variants={reveal}>Hi, I am<br/><em>Manoj</em><br/>Bhandari.</motion.h1>
             </motion.div>
             <motion.p className="paper-intro" variants={reveal}>
               I build web and mobile applications, from clean, intuitive interfaces to the APIs and databases behind them. I enjoy solving practical problems and turning ideas into reliable products.
@@ -158,15 +175,15 @@ export function PaperStory() {
                   className={`skill-tile ${["JavaScript", "Java"].includes(skill.name) ? "skill-featured" : ""}`}
                   key={skill.name}
                   variants={reveal}
-                  whileHover={{ y: -5, scale: 1.025 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ y: -8, scale: 1.035, rotate: index % 2 ? 0.7 : -0.7, boxShadow: "0 16px 32px rgba(0,0,0,.28)" }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <span className="skill-number">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <b>{skill.name}</b>
-                    <p>{skill.group}</p>
-                  </div>
-                  <small>{skill.level}</small>
+                  <motion.div variants={textStagger}>
+                    <motion.b variants={floatIn}>{skill.name}</motion.b>
+                    <motion.p variants={floatIn}>{skill.group}</motion.p>
+                  </motion.div>
+                  <motion.small variants={floatIn}>{skill.level}</motion.small>
                 </motion.div>
               ))}
             </motion.div>
@@ -174,11 +191,11 @@ export function PaperStory() {
 
           <Chapter index={4} label="SOME THINGS I'VE BUILT" className="paper-work">
             <motion.div className="paper-work-heading" variants={reveal}>
-              <div>
-                <p className="paper-overline">SELECTED WORK / 2023—2026</p>
-                <h2>Little ideas.<br/><em>Real projects.</em></h2>
-              </div>
-              <p>Academic experiments, professional contributions and products built to solve real problems.</p>
+              <motion.div variants={textStagger}>
+                <motion.p className="paper-overline" variants={floatIn}>SELECTED WORK / 2023—2026</motion.p>
+                <motion.h2 variants={reveal}>Little ideas.<br/><em>Real projects.</em></motion.h2>
+              </motion.div>
+              <motion.p variants={floatIn}>Academic experiments, professional contributions and products built to solve real problems.</motion.p>
             </motion.div>
             <div className="project-gallery-shell">
               <button className="project-gallery-arrow" type="button" onClick={() => moveProject(-1)} aria-label="Previous project">←</button>
@@ -206,8 +223,8 @@ export function PaperStory() {
 
           <Chapter index={5} label="THE NEXT CHAPTER" className="paper-contact-chapter">
             <motion.div variants={reveal}>
-              <p className="paper-overline">THE PATH DOESN'T END HERE</p>
-              <h2>Have a good<br/><em>idea?</em></h2>
+              <motion.p className="paper-overline" variants={floatIn}>THE PATH DOESN'T END HERE</motion.p>
+              <motion.h2 variants={reveal}>Have a good<br/><em>idea?</em></motion.h2>
             </motion.div>
             <motion.p className="paper-intro" variants={reveal}>
               I'm open to software development opportunities, collaborations and conversations about building useful things.
