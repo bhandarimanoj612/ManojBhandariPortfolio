@@ -5,18 +5,20 @@ import { useEffect, useRef } from "react";
 
 export const ScrollManager = (props) => {
   const { section, onSectionChange } = props;
-
   const data = useScroll();
-  const lastScroll = useRef(0);
+  const tween = useRef(null);
   const isAnimating = useRef(false);
 
   data.fill.classList.add("top-0");
   data.fill.classList.add("absolute");
 
   useEffect(() => {
-    gsap.to(data.el, {
-      duration: 1,
+    tween.current?.kill();
+    tween.current = gsap.to(data.el, {
+      duration: 1.05,
       scrollTop: section * data.el.clientHeight,
+      ease: "power3.inOut",
+      overwrite: "auto",
       onStart: () => {
         isAnimating.current = true;
       },
@@ -24,25 +26,26 @@ export const ScrollManager = (props) => {
         isAnimating.current = false;
       },
     });
-  }, [section]);
+
+    return () => {
+      tween.current?.kill();
+      isAnimating.current = false;
+    };
+  }, [section, data.el]);
 
   useFrame(() => {
-    if (isAnimating.current) {
-      lastScroll.current = data.scroll.current;
-      return;
-    }
+    if (isAnimating.current) return;
 
-    const curSection = Math.floor(data.scroll.current * data.pages);
-    if (data.scroll.current > lastScroll.current && curSection === 0) {
-      onSectionChange(1);
+    // Drei normalises scroll progress from 0 to 1 across all pages.
+    // Round against pages - 1 so the final page is reachable as section 2.
+    const currentSection = Math.min(
+      data.pages - 1,
+      Math.max(0, Math.round(data.scroll.current * (data.pages - 1)))
+    );
+
+    if (currentSection !== section) {
+      onSectionChange(currentSection);
     }
-    if (
-      data.scroll.current < lastScroll.current &&
-      data.scroll.current < 1 / (data.pages - 1)
-    ) {
-      onSectionChange(0);
-    }
-    lastScroll.current = data.scroll.current;
   });
 
   return null;
