@@ -3,47 +3,30 @@ import { useFrame } from "@react-three/fiber";
 import { gsap } from "gsap";
 import { useEffect, useRef } from "react";
 
-export const ScrollManager = (props) => {
-  const { section, onSectionChange } = props;
-
-  const data = useScroll();
-  const lastScroll = useRef(0);
-  const isAnimating = useRef(false);
-
-  data.fill.classList.add("top-0");
-  data.fill.classList.add("absolute");
+export function ScrollManager({ section, onSectionChange }) {
+  const scroll = useScroll();
+  const activeTween = useRef(null);
+  const lastSection = useRef(section);
 
   useEffect(() => {
-    gsap.to(data.el, {
-      duration: 1,
-      scrollTop: section * data.el.clientHeight,
-      onStart: () => {
-        isAnimating.current = true;
-      },
-      onComplete: () => {
-        isAnimating.current = false;
-      },
+    const target = section / 2;
+    activeTween.current?.kill();
+    activeTween.current = gsap.to(scroll.el, {
+      scrollTop: target * (scroll.el.scrollHeight - scroll.el.clientHeight),
+      duration: 1.15,
+      ease: "power3.inOut",
+      overwrite: true
     });
-  }, [section]);
+    return () => activeTween.current?.kill();
+  }, [section, scroll]);
 
   useFrame(() => {
-    if (isAnimating.current) {
-      lastScroll.current = data.scroll.current;
-      return;
+    const next = Math.min(2, Math.round(scroll.offset * 2));
+    if (next !== lastSection.current) {
+      lastSection.current = next;
+      onSectionChange(next);
     }
-
-    const curSection = Math.floor(data.scroll.current * data.pages);
-    if (data.scroll.current > lastScroll.current && curSection === 0) {
-      onSectionChange(1);
-    }
-    if (
-      data.scroll.current < lastScroll.current &&
-      data.scroll.current < 1 / (data.pages - 1)
-    ) {
-      onSectionChange(0);
-    }
-    lastScroll.current = data.scroll.current;
   });
 
   return null;
-};
+}
