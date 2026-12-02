@@ -6,6 +6,26 @@ import * as THREE from "three";
 function Tree({position,scale=1,tone="#536d5a"}){return <group position={position} scale={scale}><mesh position={[0,.48,0]} castShadow><cylinderGeometry args={[.07,.11,.95,5]}/><meshStandardMaterial color="#80634f" roughness={1}/></mesh><mesh position={[0,1.12,0]} castShadow><coneGeometry args={[.62,1.15,6]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh><mesh position={[0,1.55,.02]}><coneGeometry args={[.43,.88,6]}/><meshStandardMaterial color="#647c68" roughness={1} flatShading/></mesh></group>}
 function Hill({position,scale,color}){return <mesh position={position} scale={scale} castShadow receiveShadow><sphereGeometry args={[1,8,6]}/><meshStandardMaterial color={color} roughness={1} flatShading/></mesh>}
 function Cloud({position,scale=1}){return <group position={position} scale={scale}>{[[0,0,0],[-.42,-.06,0],[.4,-.04,0],[.1,.2,0]].map((p,i)=><mesh key={i} position={p}><sphereGeometry args={[.38,8,6]}/><meshStandardMaterial color="#aeb8a8" roughness={1} flatShading/></mesh>)}</group>}
+function MountainPeak({position,scale=1,tone="#43564c"}){return <group position={position} scale={scale}>
+ <mesh position={[0,1.05,0]} castShadow receiveShadow><coneGeometry args={[2.25,3.9,5]}/><meshStandardMaterial color={tone} roughness={1} flatShading/></mesh>
+ <mesh position={[-1.12,.58,.28]} castShadow receiveShadow><coneGeometry args={[1.45,2.65,5]}/><meshStandardMaterial color="#526457" roughness={1} flatShading/></mesh>
+ <mesh position={[0,2.58,.015]} castShadow><coneGeometry args={[.82,1.12,5]}/><meshStandardMaterial color="#c9d0c2" roughness={1} flatShading/></mesh>
+</group>}
+function makeTrailGeometry(curve,width=.56){
+ const segments=260,positions=[],indices=[];
+ for(let i=0;i<=segments;i++){
+  const t=i/segments,p=curve.getPointAt(t),tangent=curve.getTangentAt(t).normalize();
+  const side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();
+  positions.push(p.x+side.x*width,p.y+.025,p.z+side.z*width);
+  positions.push(p.x-side.x*width,p.y+.025,p.z-side.z*width);
+  if(i<segments){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));
+ geometry.setIndex(indices);
+ geometry.computeVertexNormals();
+ return geometry;
+}
 function Traveller(){
  const ref=useRef(),coat=useRef(),scarf=useRef(),scarfTail=useRef(),pack=useRef(),hat=useRef(),pole=useRef(),leftLeg=useRef(),rightLeg=useRef(),leftArm=useRef(),rightArm=useRef();
  const scroll=useScroll();
@@ -22,20 +42,20 @@ function Traveller(){
   const k=THREE.MathUtils.clamp((t-a.at)/(b.at-a.at),0,1);
   return new THREE.Color(a[key]).lerp(new THREE.Color(b[key]),k);
  };
- useFrame(({clock})=>{
-  if(ref.current)ref.current.rotation.z=Math.sin(clock.elapsedTime*7)*.018;
-  const gait=Math.sin(clock.elapsedTime*7.5);
+ useFrame(()=>{
+  const t=scroll.offset;
+  const gait=Math.sin(t*Math.PI*2*28);
+  if(ref.current){ref.current.rotation.z=Math.sin(t*Math.PI*2*56)*.018;ref.current.position.y=Math.abs(gait)*.035;}
   if(leftLeg.current)leftLeg.current.rotation.x=gait*.32;
   if(rightLeg.current)rightLeg.current.rotation.x=-gait*.32;
   if(leftArm.current)leftArm.current.rotation.x=-gait*.2;
   if(rightArm.current)rightArm.current.rotation.x=gait*.2;
-  const t=scroll.offset;
   if(coat.current)coat.current.color.copy(sample(t,"coat"));
   if(scarf.current)scarf.current.color.copy(sample(t,"scarf"));
   if(scarfTail.current)scarfTail.current.color.copy(sample(t,"scarf"));
   if(pack.current)pack.current.color.copy(sample(t,"pack"));
   if(hat.current)hat.current.color.copy(sample(t,"hat"));
-  if(pole.current){pole.current.visible=t>.12&&t<.94;pole.current.rotation.z=Math.sin(clock.elapsedTime*2.2)*.035;}
+  if(pole.current){pole.current.visible=t>.12&&t<.94;pole.current.rotation.z=Math.sin(t*Math.PI*2*14)*.05;}
  });
  return <group ref={ref}>
   {/* Snow body with a padded trekking jacket layered over it */}
@@ -76,7 +96,7 @@ export function PaperWorld(){
  const scroll=useScroll(),traveller=useRef(),mouseRig=useRef();
  const { size } = useThree();
  const path=useMemo(()=>new THREE.CatmullRomCurve3([new THREE.Vector3(-1.8,.15,3),new THREE.Vector3(1.7,.15,0),new THREE.Vector3(-1.4,.15,-3),new THREE.Vector3(1.8,.15,-6),new THREE.Vector3(-1.6,.15,-9),new THREE.Vector3(1.5,.15,-12),new THREE.Vector3(-1.5,.15,-15),new THREE.Vector3(0,.15,-19)]),[]);
- const road=useMemo(()=>new THREE.TubeGeometry(path,180,.72,8,false),[path]);
+ const trail=useMemo(()=>makeTrailGeometry(path,.56),[path]);
  useFrame(({pointer})=>{
   const t=scroll.offset;
   if(mouseRig.current){
@@ -91,7 +111,12 @@ export function PaperWorld(){
  return <group ref={mouseRig} position={[size.width < 760 ? 1.15 : 3.8,0,0]}>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-8]} receiveShadow><planeGeometry args={[200,200]}/><meshStandardMaterial color="#202824" roughness={1}/></mesh>
   <Hill position={[-6,-.35,-5]} scale={[4,1.6,5]} color="#39483d"/><Hill position={[6,-.4,-10]} scale={[5,2,6]} color="#303e38"/><Hill position={[-5,-.6,-17]} scale={[5,2,5]} color="#514438"/>
-  <mesh geometry={road} receiveShadow><meshStandardMaterial color="#65513d" roughness={1} flatShading/></mesh>
+  {/* Layered paper-cut mountain peaks sit behind the trail, keeping the original palette. */}
+  <MountainPeak position={[-6.8,-.65,-8.2]} scale={[1.6,1.15,1.35]} tone="#435449"/>
+  <MountainPeak position={[5.5,-.72,-11.8]} scale={[1.9,1.35,1.55]} tone="#3d5147"/>
+  <MountainPeak position={[-5.4,-.78,-17.5]} scale={[2.05,1.45,1.7]} tone="#4b594b"/>
+  <MountainPeak position={[5.9,-.8,-19.2]} scale={[2.2,1.5,1.8]} tone="#465649"/>
+  <mesh geometry={trail} receiveShadow><meshStandardMaterial color="#8b6b4b" roughness={1} side={THREE.DoubleSide} flatShading/></mesh>
   {/* Exposed mountain trail: rock faces flank the path, with no arch, roof, or tunnel. */}
   {Array.from({length:22},(_,i)=>{const u=.12+i*.035;const p=path.getPointAt(Math.min(.98,u));const tangent=path.getTangentAt(Math.min(.98,u));return <group key={i} position={[p.x,p.y,p.z]} rotation={[0,Math.atan2(tangent.x,tangent.z),0]}>
    {[-1,1].map((side,j)=><group key={side} position={[side*(1.65+(i%3)*.12),-.08,0]}>
@@ -100,7 +125,13 @@ export function PaperWorld(){
     <mesh position={[-side*.28,.22,.38]} castShadow scale={[.42,.38,.48]}><icosahedronGeometry args={[1,0]}/><meshStandardMaterial color="#4b5b53" roughness={1} flatShading/></mesh>
    </group>)}
   </group>;})}
-  {Array.from({length:18},(_,i)=><Tree key={i} position={[Math.sin(i*2.4)*5.3,-.1,-i*1.2+2]} scale={.65+(i%3)*.18} tone={i%2?"#536d5a":"#64775d"}/>)}
+  {/* Dense conifers follow both sides of the winding path like a mountain forest. */}
+  {Array.from({length:27},(_,i)=>{const u=.025+i*.035,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize();return <group key={i}>
+   {[-1,1].map((sign,j)=><Tree key={sign} position={[p.x+side.x*sign*(2.75+(i%4)*.42),-.1,p.z+side.z*sign*(2.75+(i%4)*.42)]} scale={.72+((i+j)%4)*.16} tone={(i+j)%2?"#536d5a":"#64775d"}/>)}
+   {i%3===0&&<Tree position={[p.x+side.x*(i%2?4.65:-4.65),-.12,p.z+side.z*(i%2?4.65:-4.65)]} scale={.62+(i%4)*.12} tone="#536d5a"/>}
+  </group>;})}
+  {/* Small trail-edge stones make the route read as a footpath rather than a tube. */}
+  {Array.from({length:34},(_,i)=>{const u=.035+i*.027,p=path.getPointAt(u),tangent=path.getTangentAt(u),side=new THREE.Vector3(tangent.z,0,-tangent.x).normalize(),sign=i%2?1:-1;return <mesh key={i} position={[p.x+side.x*sign*.63,p.y+.045,p.z+side.z*sign*.63]} rotation={[.08,i*.7,.12]} scale={[.15+(i%3)*.035,.075,.12+(i%2)*.025]} castShadow><dodecahedronGeometry args={[1,0]}/><meshStandardMaterial color={i%2?"#786f5c":"#94836a"} roughness={1} flatShading/></mesh>;})}
   <Cloud position={[-4,4,-3]} scale={1.1}/><Cloud position={[4.5,5,-9]} scale={.8}/><Cloud position={[-3.5,4.5,-16]} scale={1.2}/>
   <Float speed={1.1} rotationIntensity={.08} floatIntensity={.16}><mesh position={[-3.4,1.9,-2]}><dodecahedronGeometry args={[.52,0]}/><meshStandardMaterial color="#b89a60" roughness={1} flatShading/></mesh></Float>
   <group ref={traveller}><Traveller/></group><Hill position={[0,-.7,-24]} scale={[12,2.8,7]} color="#35443a"/>
